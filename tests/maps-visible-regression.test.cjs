@@ -13,7 +13,7 @@ test('DL map node classes have matching local stylesheet and 17-unit map',()=>{
 test('ML 4-unit map has visible nodes and direct-link navigation',()=>{
  assert.match(ml,/meowde-node-grid/);
  assert.match(ml,/meowde-node-card/);
- assert.match(ml,/tab=learn&unit=/);
+ assert.match(ml,/mlUrl\('learn'\)\+'&unit='/);
  assert.match(css,/\.meowde-node-ball/);
  assert.match(css,/min-height:110px/);
 });

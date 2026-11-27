@@ -37,7 +37,7 @@ load();render();$('again').onclick=()=>{const previous=[state.current,state.stag
 </script><script>
 (function(){
  const q=new URLSearchParams(location.search),requested=units.findIndex(u=>u.id===q.get('unit'));
- const tab=['home','learn','deepen','my'].includes(q.get('tab'))?q.get('tab'):'learn';
+ const tab=['home','learn','deepen','my'].includes(q.get('tab'))?q.get('tab'):(q.has('unit')?'learn':'home');
  const lesson=$('lesson'),finish=$('finish'),map=$('units').parentElement;
  if(tab==='learn'&&requested>=0){
   if(state.current!==requested){state.current=requested;state.stage=state.completed.has(units[requested].id)?3:0;render();}

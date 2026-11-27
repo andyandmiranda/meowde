@@ -15,5 +15,5 @@ test('ML map cannot show a lesson, but unit URL permits existing grading engine'
  assert.match(ml,/classList.add\('ml-lesson-only'\)/);
  assert.match(shared,/body.ml-map-only #lesson/);
  assert.match(shared,/body.ml-lesson-only #units/);
- assert.match(ml,/tab=learn&unit=/);
+ assert.match(ml,/mlUrl\('learn'\)\+'&unit='/);
 });

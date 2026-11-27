@@ -4,7 +4,7 @@ const html=fs.readFileSync('index.html','utf8');
 const hotfix=fs.readFileSync('v412-hotfix.js','utf8');
 function harness(){
  const scripts=[];
- const context={Promise,Error,console:{error(){}},pyReady:false,pyLoading:false,pyodide:null,S:{screen:'lesson'}};
+ const context={Promise,Error,setTimeout,clearTimeout,console:{error(){}},pyReady:false,pyLoading:false,pyodide:null,S:{screen:'lesson'}};
  context.document={getElementById:id=>scripts.find(s=>s.id===id&&!s.removed),createElement:()=>({events:{},addEventListener(type,fn){this.events[type]=fn},remove(){this.removed=true}}),head:{append:s=>scripts.push(s)}};
  vm.createContext(context);
  vm.runInContext(html.slice(html.indexOf('let pyodideScriptPromise=null;'),html.indexOf('\nasync function warmPy()')),context);

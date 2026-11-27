@@ -96,7 +96,7 @@ try{
 }catch(error){storageReadProblem=error instanceof SyntaxError||error.message==='invalid learning record'?'corrupt':'unreadable'}
 const S=Object.assign({lang:'ko',screen:'home',unit:0,done:[],next:0,xp:0,churu:120,streak:1,milk:5,cat:'a',idx:0,queue:[],lessonIndex:0,combo:0,maxCombo:0,firstTotal:0,firstCorrect:0,xpEarned:0,daily:false,sel:null,fill:null,checked:false,correct:false,loading:false,hint:false,output:'',write:''}, rawState);
 function hasLessonProgress(){return Array.isArray(S.queue)&&S.queue.length>0&&S.idx>=0&&S.idx<S.queue.length&&Number.isInteger(S.lessonIndex)}
-function restoreLessonProgress(){const p=rawState.inProgress;if(!p||!Array.isArray(p.queue)||!p.queue.length)return;S.lang=DATA[p.lang]?p.lang:S.lang;S.lessonIndex=Math.max(0,Math.min(Number(p.lessonIndex)||0,lessons().length-1));S.queue=p.queue;S.idx=Math.max(0,Math.min(Number(p.idx)||0,S.queue.length-1));S.combo=Number(p.combo)||0;S.maxCombo=Number(p.maxCombo)||0;S.firstTotal=Number(p.firstTotal)||S.queue.filter(e=>e.type!=='concept').length;S.firstCorrect=Number(p.firstCorrect)||0;S.xpEarned=Number(p.xpEarned)||0;S.daily=!!p.daily;S.sel=p.sel??null;S.fill=p.fill??null;S.checked=!!p.checked;S.correct=!!p.correct;S.hint=!!p.hint;S.output=p.output||'';S.write=p.write||'';S.loading=false}
+function restoreLessonProgress(){const p=rawState.inProgress;if(!p||!Array.isArray(p.queue)||!p.queue.length)return;S.lang=DATA[p.lang]?p.lang:S.lang;S.lessonIndex=Math.max(0,Math.min(Number(p.lessonIndex)||0,lessons().length-1));S.queue=p.queue;S.idx=Math.max(0,Math.min(Number(p.idx)||0,S.queue.length-1));S.combo=Number(p.combo)||0;S.maxCombo=Number(p.maxCombo)||0;S.firstTotal=Number(p.firstTotal)||S.queue.filter(e=>e.type!=='concept').length;S.firstCorrect=Number(p.firstCorrect)||0;S.xpEarned=Number(p.xpEarned)||0;S.daily=!!p.daily;S.sel=p.sel??null;S.fill=p.fill??null;S.checked=!!p.checked;S.correct=!!p.correct;S.hint=!!p.hint;S.output=p.output||'';S.write=p.write||'';S.v414Mode=p.mode||'';S.v414DailyKey=p.dailyKey||'';S.v414MistakeId=p.mistakeId||'';S.v414ResumeKey=p.resumeKey||'';S.stdinExerciseId=p.stdinExerciseId||'';S.stdinValue=typeof p.stdinValue==='string'?p.stdinValue:'';S.loading=false}
 restoreLessonProgress();
 function preserveDeferredLessonState(state){
  // The base shell has only 30 lessons. Keep later sessions intact on disk until
@@ -111,7 +111,7 @@ function save(transform){
  // Never replace an unreadable or malformed learner record with fresh defaults.
  if(storageReadProblem){lessonSaveFailed=true;return false}
  const state=Object.assign({},rawState,{lang:S.lang,done:S.done,next:S.next,xp:S.xp,churu:S.churu,streak:S.streak,milk:S.milk,cat:S.cat,unit:S.unit});
- if(hasLessonProgress())state.inProgress={lang:S.lang,lessonIndex:S.lessonIndex,idx:S.idx,queue:S.queue,combo:S.combo,maxCombo:S.maxCombo,firstTotal:S.firstTotal,firstCorrect:S.firstCorrect,xpEarned:S.xpEarned,daily:S.daily,sel:S.sel,fill:S.fill,checked:S.checked,correct:S.correct,hint:S.hint,output:S.output||'',write:S.write||''};
+ if(hasLessonProgress())state.inProgress={lang:S.lang,lessonIndex:S.lessonIndex,idx:S.idx,queue:S.queue,combo:S.combo,maxCombo:S.maxCombo,firstTotal:S.firstTotal,firstCorrect:S.firstCorrect,xpEarned:S.xpEarned,daily:S.daily,sel:S.sel,fill:S.fill,checked:S.checked,correct:S.correct,hint:S.hint,output:S.output||'',write:S.write||'',mode:S.v414Mode||'',dailyKey:S.v414DailyKey||'',mistakeId:S.v414MistakeId||'',resumeKey:S.v414ResumeKey||'',stdinExerciseId:S.stdinExerciseId||'',stdinValue:typeof S.stdinValue==='string'?S.stdinValue:''};
  else delete state.inProgress; // Completing a lesson must clear ordinary pending progress.
  try{
   const next=preserveDeferredLessonState(state);
@@ -213,8 +213,10 @@ function ensurePyodideLoader(){
   if(script)script.remove();
   script=document.createElement('script');script.id='meowde-pyodide-loader';
   script.src='https://cdn.jsdelivr.net/pyodide/v0.28.0/full/pyodide.js';script.async=true;
-  const failed=()=>{script.remove();reject(new Error('Pyodide loader unavailable'))};
-  script.addEventListener('load',()=>typeof loadPyodide!=='undefined'?resolve():failed(),{once:true});
+  let timer;
+  const failed=()=>{clearTimeout(timer);script.remove();reject(new Error('Pyodide loader unavailable'))};
+  script.addEventListener('load',()=>{clearTimeout(timer);if(typeof loadPyodide!=='undefined')resolve();else failed()},{once:true});
+  timer=setTimeout(failed,15000);
   script.addEventListener('error',failed,{once:true});
   document.head.append(script);
  });
