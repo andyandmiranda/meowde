@@ -44,20 +44,11 @@ if(tab==='learn'){
   if(lesson)lesson.hidden=true;
   if(nav){
    const progress=document.createElement('p');progress.className='ml-map-progress';progress.textContent=tr('완료 ','Completed ')+done+' / '+units.length;
-   nav.before(progress);nav.classList.add('meowde-node-grid');
+   nav.before(progress);nav.className='md-path-host';
    const completed=new Set();
    try{const raw=localStorage.getItem('meowde-ml-foundations-v1');const saved=raw&&JSON.parse(raw);if(Array.isArray(saved?.done))saved.done.forEach(id=>completed.add(id));}catch{}
    let nextIndex=units.findIndex(unit=>!completed.has(unit.id));if(nextIndex<0)nextIndex=units.length-1;
-   Array.from(nav.children).forEach((button,index)=>{
-    const unit=units[index];if(!unit)return;
-    const complete=completed.has(unit.id);
-    button.className='meowde-node-card'+(complete?' complete':index===nextIndex?' current':'');
-    const ball=document.createElement('span');ball.className='meowde-node-ball';ball.textContent=complete?'✓':String(index+1).padStart(2,'0');
-    const title=document.createElement('strong');title.textContent=unit.title.replace(/^\d+\.\s*/, '');
-    button.replaceChildren(ball,title);
-    button.setAttribute('aria-label',unit.title+' · '+(complete?tr('완료','Completed'):index===nextIndex?tr('현재 학습','Current unit'):tr('학습하기','Start learning')));
-    button.onclick=()=>location.assign(mlUrl('learn')+'&unit='+encodeURIComponent(unit.id));
-   });
+   nav.innerHTML=MeowdeSurface.path(units.map((unit,index)=>({title:unit.title.replace(/^\d+\.\s*/,''),number:index+1,done:completed.has(unit.id),current:!completed.has(unit.id)&&index===nextIndex,href:mlUrl('learn')+'&unit='+encodeURIComponent(unit.id)})));
   }
  }
  // The engine owns status, including storage errors; do not replace it here.

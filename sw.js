@@ -1,5 +1,5 @@
 const CACHE_PREFIX = "meowde-";
-const CACHE_NAME = "meowde-v493-l1-shell-visual";
+const CACHE_NAME = "meowde-v493-l1-structural";
 
 const REQUIRED_ASSETS = [
   "/assets/meowde-pink-unified.css",
@@ -153,6 +153,8 @@ const REQUIRED_ASSETS = [
   "/assets/ml-shell-view.js",
   "/assets/meowde-unified-app-shell.js",
   "/assets/meowde-unified-app-shell.css",
+  "/assets/meowde-surface.js",
+  "/assets/meowde-surface.css",
   "/assets/shared-five-tab-shell.css",
   "/assets/ml-shell-view.css",
   "/assets/app-shell-icons.js",
@@ -164,7 +166,7 @@ const REQUIRED_ASSETS = [
 
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(REQUIRED_ASSETS.map(asset =>
-    asset === "/assets/meowde-unified-app-shell.css" || asset === "/" || asset.endsWith(".html")
+    asset === "/" || /\.(html|js|css)$/.test(asset)
       ? new Request(new URL(asset, self.location.origin), { cache: "reload" })
       : asset
   ))).then(() => self.skipWaiting()));
