@@ -103,7 +103,7 @@
     if(host.id!=='app'&&header.parentElement!==root.document.body)root.document.body.prepend(header);
     const content=host.id==='app'?host.querySelector('.screen>.scroll'):root.document.querySelector('main');
     root.MeowdeSurface?.frame(content,t);
-    if(content&&content.querySelector('[data-md-layout="home"],[data-md-layout="my"]'))content.classList.add('md-overview-host');
+    if(content)content.classList.toggle('md-overview-host',!!content.querySelector('[data-md-layout="home"],[data-md-layout="my"]'));
     let nav=root.document.querySelector('.meowde-unified-tabs');
     if(!nav){
       nav=root.document.querySelector('.meowde-lab-tabbar,.linux-tabbar,.tabbar,.meowde-tabbar');

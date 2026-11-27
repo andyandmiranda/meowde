@@ -1,5 +1,5 @@
 const CACHE_PREFIX = "meowde-";
-const CACHE_NAME = "meowde-v493-l1-structural";
+const CACHE_NAME = "meowde-v493-l1-structural-isolated";
 
 const REQUIRED_ASSETS = [
   "/assets/meowde-pink-unified.css",
@@ -155,6 +155,8 @@ const REQUIRED_ASSETS = [
   "/assets/meowde-unified-app-shell.css",
   "/assets/meowde-surface.js",
   "/assets/meowde-surface.css",
+  "/assets/learning-surface-ui.css",
+  "/assets/practice-theme-unified.css",
   "/assets/linux-learning-map.js",
   "/assets/linux-home-view.js",
   "/assets/subject-surface-canonical.css",

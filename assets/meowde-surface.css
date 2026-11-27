@@ -1,7 +1,7 @@
 /* Shared Python-derived presentation primitives. No legacy course class aliases. */
 .md-page{box-sizing:border-box;width:100%;max-width:430px;margin-inline:auto}
 main.md-page{margin:0 auto;padding:12px 16px 104px}
-main.md-overview-host{padding-inline:0}
+main.md-overview-host,main.md-page:has(> .md-deepen, > .md-subject-overview > .md-deepen){padding-inline:0}
 main.md-overview-host>.md-subject-overview{margin:0;padding:0}
 .md-home,.md-my,.md-deepen{display:grid;gap:12px;padding:0 16px 20px;box-sizing:border-box;color:#38343a;font:400 14px/1.55 system-ui,-apple-system,sans-serif}
 .md-home .md-kicker,.md-card .md-kicker{margin:0;color:#80556a;font-size:12px;font-weight:750}
@@ -28,6 +28,8 @@ main.md-overview-host>.md-subject-overview{margin:0;padding:0}
 .md-path-stop:focus-visible,.md-action:focus-visible{outline:3px solid #80556a;outline-offset:3px}
 .md-path-host{display:block;width:100%;min-width:0}
 #app .md-path{width:calc(100% - 32px);margin-inline:16px}
+#app .scroll.md-overview-host{padding-top:12px}
+.md-path-host>.md-path{width:100%;margin-inline:0}
 @media(max-width:359px){.md-home,.md-my,.md-deepen{padding-inline:12px}.md-path-row .md-path-stop{width:min(104px,36%)}.md-path-stop .md-path-label{font-size:11px}}
 
 .md-practice-list{display:grid;gap:8px}

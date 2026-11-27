@@ -48,7 +48,7 @@ body.linux-five-tabs :is(.lesson-card,.card) p{
 body :is(.meowde-subject-card,.ml-shell-page article) small,
 body.linux-five-tabs :is(.meta,.pill){font-size:12px;line-height:1.55;color:var(--subject-muted)}
 body :is(.meowde-subject-primary,.ml-shell-page a.unit),
-body.linux-five-tabs main :is(a.primary,button:not(.outline)){
+body.linux-five-tabs main :is(a.primary,button:not(.outline):not(:where(.md-action,.md-path-stop))){
  display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 14px;
  border:1px solid #D9A7B9;border-radius:15px;background:var(--subject-action);color:var(--subject-ink);
  font:750 14px/1.4 "Pretendard Variable",Pretendard,system-ui,sans-serif;text-decoration:none;box-shadow:none
@@ -105,7 +105,7 @@ body.linux-five-tabs :is(.lesson-card,.card) p{
  color:var(--subject-muted)!important;word-break:keep-all
 }
 body :is(.meowde-subject-primary,.ml-shell-page a.unit),
-body.linux-five-tabs main :is(a.primary,button:not(.outline):not(.hint):not(.back-step)),
+body.linux-five-tabs main :is(a.primary,button:not(.outline):not(:where(.md-action,.md-path-stop)):not(.hint):not(.back-step)),
 body .phase1-home-primary .btn{
  min-height:48px!important;border-radius:15px!important;background:var(--subject-action)!important;
  color:var(--subject-ink)!important;border:1px solid #D9A7B9!important;box-shadow:none!important
