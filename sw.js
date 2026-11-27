@@ -1,5 +1,5 @@
 const CACHE_PREFIX = "meowde-";
-const CACHE_NAME = "meowde-v493-unified-recovery";
+const CACHE_NAME = "meowde-v493-l1-shell-visual";
 
 const REQUIRED_ASSETS = [
   "/assets/meowde-pink-unified.css",
@@ -157,11 +157,17 @@ const REQUIRED_ASSETS = [
   "/assets/ml-shell-view.css",
   "/assets/app-shell-icons.js",
   "/ml-foundations.html",
-  "/deep-learning.html"
+  "/deep-learning.html",
+  "/together.html",
+  "/linux-course.html"
 ];
 
 self.addEventListener("install", event => {
-  event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(REQUIRED_ASSETS)).then(() => self.skipWaiting()));
+  event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(REQUIRED_ASSETS.map(asset =>
+    asset === "/assets/meowde-unified-app-shell.css" || asset === "/" || asset.endsWith(".html")
+      ? new Request(new URL(asset, self.location.origin), { cache: "reload" })
+      : asset
+  ))).then(() => self.skipWaiting()));
 });
 
 self.addEventListener("activate", event => {
