@@ -67,9 +67,10 @@ test('active subjects and future subject catalog share one canonical surface con
  const mlHtml=read('ml-foundations.html');
  const mlView=read('assets/ml-shell-view.js');
  assert.match(mlHtml,/subject-surface-canonical\.css/);
- assert.match(mlView,/meowde-subject-page/);
- assert.match(mlView,/meowde-subject-card/);
- assert.match(mlView,/meowde-subject-primary/);
+ assert.match(mlHtml,/meowde-surface\.css/);
+ assert.match(mlView,/MeowdeSurface\.home\(/);
+ assert.match(mlView,/MeowdeSurface\.my\(/);
+ assert.match(mlView,/MeowdeSurface\.path\(/);
 
  const subjects=read('subjects.html');
  assert.match(subjects,/meowde-subject-page/);

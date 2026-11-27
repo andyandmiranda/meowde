@@ -23,7 +23,7 @@ test('desktop practice and Linux use widened frames but preserve mobile breakpoi
  assert.match(linux,/@media\(min-width:900px\)/);
  assert.match(linux,/max-width:760px/);
  assert.match(python,/main#lab\{max-width:430px/);
- assert.match(linux,/\.shell,body\.linux-five-tabs \.app\{width:min\(100%,430px\)/);
+ assert.match(linux,/\.shell:not\(\.md-page\),body\.linux-five-tabs \.app:not\(\.md-page\)\{width:min\(100%,430px\)/);
 });
 test('Linux course pages load the shared navigation without changing course storage keys',()=>{
  for(const page of ['linux-home.html','linux-start.html','linux-review.html','linux-crash-course.html']){

@@ -111,6 +111,7 @@
     }
     if(nav.dataset.meowdeUnifiedTabs!==key||!nav.querySelector('.meowde-unified-tab')){
       nav.className='meowde-unified-tabs';
+      nav.setAttribute('role','navigation');
       nav.setAttribute('aria-label','메인 메뉴');
       nav.innerHTML=tabMarkup(s,t);
       nav.dataset.meowdeUnifiedTabs=key;

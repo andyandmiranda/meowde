@@ -1,19 +1,4 @@
-const test=require('node:test');
-const assert=require('node:assert/strict');
-const fs=require('node:fs');
-const dl=fs.readFileSync('deep-learning.html','utf8');
-const ml=fs.readFileSync('assets/ml-shell-view.js','utf8');
-const css=fs.readFileSync('assets/shared-five-tab-shell.css','utf8');
-test('DL map node classes have matching local stylesheet and 17-unit map',()=>{
- assert.match(dl,/id="dl-map-node-style"/);
- for(const name of ['dl-learning-trail','dl-learning-node','dl-learning-ball'])assert.match(dl,new RegExp(name));
- assert.match(dl,/tab==='learn'/);
- assert.match(dl,/units\.forEach/);
-});
-test('ML 4-unit map has visible nodes and direct-link navigation',()=>{
- assert.match(ml,/meowde-node-grid/);
- assert.match(ml,/meowde-node-card/);
- assert.match(ml,/mlUrl\('learn'\)\+'&unit='/);
- assert.match(css,/\.meowde-node-ball/);
- assert.match(css,/min-height:110px/);
-});
+const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs');
+const dl=fs.readFileSync('deep-learning.html','utf8'),ml=fs.readFileSync('assets/ml-shell-view.js','utf8'),css=fs.readFileSync('assets/meowde-surface.css','utf8');
+test('DL keeps the 17-unit curriculum and uses the shared connected map',()=>{const data=JSON.parse(dl.match(/const units=(\[[^\n]+\]);/)[1]);assert.equal(data.length,17);assert.equal(new Set(data.map(x=>x.id)).size,17);assert.match(dl,/tab==='learn'/);assert.match(dl,/MeowdeSurface\.path\(units\.map/);assert.match(css,/\.md-path-connector/);});
+test('ML map has visible shared nodes and direct-link navigation',()=>{assert.match(ml,/MeowdeSurface\.path\(units\.map/);assert.match(ml,/mlUrl\('learn'\)\+'&unit='/);assert.match(css,/\.md-path-ball/);assert.match(css,/min-height:94px/);});

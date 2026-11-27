@@ -35,7 +35,7 @@ test('shared shell exposes six subjects and uses distinct Together/My icons',()=
  const together=fs.readFileSync('together.html','utf8');assert.match(together,/meowde-subject-selector\.js/);
  const icons=fs.readFileSync('assets/app-shell-icons.js','utf8');
  const togetherPath=icons.match(/'함께':'([^']+)'/)[1],myPath=icons.match(/'마이':'([^']+)'/)[1];assert.notEqual(togetherPath,myPath);
- const linuxMap=fs.readFileSync('assets/linux-learning-map.js','utf8');assert.match(linuxMap,/classList\.add\('linux-python-trail'\)/);
+ const linuxMap=fs.readFileSync('assets/linux-learning-map.js','utf8');assert.match(linuxMap,/MeowdeSurface\.path\(/);assert.doesNotMatch(linuxMap,/linux-python-trail/);
 });
 test('Python runtime loader is lazy so first paint does not wait on Pyodide',()=>{
  const html=fs.readFileSync('index.html','utf8');
