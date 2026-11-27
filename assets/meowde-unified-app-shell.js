@@ -102,8 +102,10 @@
     // Standalone headers live above the course body, not inside its padding.
     if(host.id!=='app'&&header.parentElement!==root.document.body)root.document.body.prepend(header);
     const content=host.id==='app'?host.querySelector('.screen>.scroll'):root.document.querySelector('main');
-    root.MeowdeSurface?.frame(content,t);
-    if(content)content.classList.toggle('md-overview-host',!!content.querySelector('[data-md-layout="home"],[data-md-layout="my"]'));
+    if(s!=='python'||t==='together'){
+      root.MeowdeSurface?.frame(content,t);
+      if(content)content.classList.toggle('md-overview-host',!!content.querySelector('[data-md-layout="home"],[data-md-layout="my"]'));
+    }
     let nav=root.document.querySelector('.meowde-unified-tabs');
     if(!nav){
       nav=root.document.querySelector('.meowde-lab-tabbar,.linux-tabbar,.tabbar,.meowde-tabbar');

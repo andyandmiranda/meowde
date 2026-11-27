@@ -15,7 +15,7 @@
     const end=Math.min(start+size,lessons().length);
     let done=0;
     for(let index=start;index<end;index++)if(Array.isArray(S.done)&&S.done.includes(index))done++;
-    const names=S.lang==='ko'?['Python 기초','입력과 조건','컬렉션·반복·함수','문자열·딕셔너리·데이터','예외·모듈·파일','객체·상태·프로젝트']:['Python Basics','Input & Decisions','Collections, Loops & Functions','Strings, Dictionaries & Data','Exceptions, Modules & Files','Objects, State & Projects'];
+    const names=S.lang==='ko'?['Python 기초','입력과 조건','컬렉션·반복·함수','문자열·딕셔너리·데이터']:['Python Basics','Input & Decisions','Collections, Loops & Functions','Strings, Dictionaries & Data'];
     return {unit,start,end,total:Math.max(0,end-start),done,name:names[unit]||(S.lang==='ko'?`유닛 ${unit+1}`:`Unit ${unit+1}`)};
   }
   function dailyCard(){
@@ -61,12 +61,7 @@
     const sub=hasProgress?(ko?`문제 ${Math.min(S.idx+1,S.queue.length)} / ${S.queue.length}에서 이어집니다.`:`Resume at step ${Math.min(S.idx+1,S.queue.length)} of ${S.queue.length}.`):L.description;
     const unit=currentUnit();
     const streak=Math.max(0,Number(S.streak)||0);
-    const home=MeowdeSurface.home({today:(ko?'오늘의 학습':'Today')+(streak?' · 🔥 '+streak+(ko?'일':'d'):''),
-      title:L.title,copy:`Lesson ${String(lessonIndex+1).padStart(2,'0')} · ${unit.name} · ${sub}`,primary:{label:actionLabel,onclick:action},
-      map:{label:ko?'전체 학습 경로 보기':'See learning path',onclick:`S.unit=${unit.unit};save();renderMap()`},
-      course:{kicker:ko?'현재 과정':'Current unit',title:unit.name,copy:`${unit.done} / ${unit.total}`,progress:{done:unit.done,total:unit.total},actions:[{label:ko?'학습 지도':'Learning map',onclick:`S.unit=${unit.unit};save();renderMap()`}]},
-      practice:{kicker:ko?'심화 학습':'Deepen learning',title:ko?'코딩 실습 시작':'Start coding practice',copy:ko?'직접 코드를 쓰며 연습해요. 개념과 힌트도 함께 확인할 수 있어요.':'Practice writing code, with concepts and hints alongside.',actions:[{label:ko?'심화 열기':'Practice',href:'/python-lab.html#values'}]},extra:contactMarkup()});
-    app.innerHTML=`<div class="screen phase1-home">${homeBrand()}<div class="scroll">${home}</div>${canonicalTabs('home')}</div>`;
+    app.innerHTML=`<div class="screen phase1-home">${homeBrand()}<div class="phase1-home-meta"><span>${ko?'오늘의 학습':'Today'}</span>${streak?`<span>🔥 ${streak}${ko?'일':'d'}</span>`:''}</div><div class="scroll"><section class="card hero phase1-hero"><div class="hero-main">${homeHeroCharacter()}<div class="hero-copy"><div class="section-kicker">Lesson ${String(lessonIndex+1).padStart(2,'0')} · ${esc(unit.name)}</div><h2>${esc(L.title)}</h2><p>${esc(sub)}</p></div></div><button class="btn" onclick="${action}">${icon('play')}${actionLabel}</button><div class="home-secondary"><button class="text-link" onclick="S.unit=${unit.unit};save();renderMap()">${ko?'전체 학습 경로 보기':'See learning path'} →</button></div></section>${unitCard()}<section class="card phase1-unit-card phase1-deepen-card" aria-label="${ko?'심화 학습 진입':'Deepen learning entry'}"><a class="phase1-unit-button phase1-deepen-button" href="/python-lab.html#values"><span class="phase1-unit-copy"><span class="section-kicker">${ko?'심화 학습':'Deepen learning'}</span><b>${ko?'코딩 실습 시작':'Start coding practice'}</b><small>${ko?'직접 코드를 쓰며 연습해요. 개념과 힌트도 함께 확인할 수 있어요.':'Practice writing code, with concepts and hints alongside.'}</small></span><strong aria-hidden="true">→</strong></a></section>${contactMarkup()}</div>${canonicalTabs('home')}</div>`;
     document.documentElement.dataset.homeRenderer='canonical-v414';
     document.documentElement.dataset.navigation='phase1-four-tabs';
   };

@@ -35,7 +35,7 @@ if(brand&&!header.querySelector('.meowde-compact-subject')){
 /* Preserve the original back link, but use the same top-row hierarchy as Python. */
 if(header&&brand&&!header.querySelector('.meowde-linux-mark')){
  const back=header.querySelector('a:not(.meowde-linux-title)');
- if(back){back.classList.add('meowde-linux-back');header.insertAdjacentElement('afterend',back);}
+ if(back){if(path.endsWith('/linux-home.html'))back.remove();else{back.classList.add('meowde-linux-back');header.insertAdjacentElement('afterend',back);}}
  Array.from(brand.childNodes).filter(node=>node.nodeType===3).forEach(node=>node.remove());
  const mark=document.createElement('img');mark.className='meowde-linux-mark';mark.src='/assets/meowde-approved-base.svg?v=450';mark.alt='';
  const name=document.createElement('span');name.className='meowde-linux-name';
