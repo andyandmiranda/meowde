@@ -53,8 +53,11 @@ load();render();$('again').onclick=()=>{const previous=[state.current,state.stag
   return;
  }
  map.hidden=true;
- const panel=el('section','card'),heading=el('h2','',tab==='home'?'딥러닝 · 오늘 학습':tab==='my'?'딥러닝 학습 기록':'딥러닝 심화');
- const copy=el('p','muted',tab==='deepen'?'실제 모델 훈련과 심화 실습은 아직 제공하지 않아요.':tab==='my'?$('progress-label').textContent:'17개 입문 단원을 이해·적용·회상으로 공부해요.');
- const action=el('a','primary','학습 지도 보기 →');action.href='/deep-learning.html?tab=learn';panel.append(heading,copy,action);map.before(panel);
+ const panel=el('section','md-subject-overview');
+ const title=document.querySelector('main>h1'),description=document.querySelector('main>h1+p');if(title)title.hidden=true;if(description)description.hidden=true;
+ if(tab==='home')panel.innerHTML=MeowdeSurface.home({today:'오늘 학습',title:units[state.current].title,copy:'17개 입문 단원을 이해·적용·회상으로 공부해요.',primary:{label:'학습 이어하기 →',href:'/deep-learning.html?tab=learn&unit='+encodeURIComponent(units[state.current].id)},map:{label:'학습 지도 보기',href:'/deep-learning.html?tab=learn'},course:{kicker:'현재 과정',title:'딥러닝 첫걸음',copy:$('progress-label').textContent,progress:{done:state.completed.size,total:units.length},actions:[{label:'학습 지도',href:'/deep-learning.html?tab=learn'}]},practice:{kicker:'준비 중',title:'심화 학습',copy:'실제 모델 훈련과 심화 실습은 아직 제공하지 않아요.'}});
+ else if(tab==='my')panel.innerHTML=MeowdeSurface.my({title:'마이',copy:'딥러닝 학습 기록',progress:{title:'학습 진도',copy:$('progress-label').textContent,progress:{done:state.completed.size,total:units.length},actions:[{label:'학습 지도 보기 →',href:'/deep-learning.html?tab=learn'}]}});
+ else panel.innerHTML=MeowdeSurface.card({title:'딥러닝 심화',copy:'실제 모델 훈련과 심화 실습은 아직 제공하지 않아요.',actions:[{label:'학습 지도 보기 →',href:'/deep-learning.html?tab=learn'}]});
+ map.before(panel);
 })();
 </script><script src="/assets/app-shell-icons.js?v=1"></script><script src="/assets/meowde-subject-selector.js?v=2"></script><script src="/assets/meowde-unified-app-shell.js?v=2"></script></body></html>
