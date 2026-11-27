@@ -85,7 +85,7 @@
     }
     const key=s+':'+t+':'+language(s);
     if(header.dataset.meowdeUnifiedHeader!==key||!header.querySelector('.meowde-unified-subject')){
-      header.className='meowde-unified-top';
+      if(s==='python')header.classList.add('meowde-unified-top');else header.className='meowde-unified-top';
       header.setAttribute('aria-label','공통 상단 메뉴');
       header.innerHTML=headerMarkup(s,t);
       header.dataset.meowdeUnifiedHeader=key;
@@ -112,7 +112,7 @@
       if(!nav){nav=root.document.createElement('nav');root.document.body.append(nav);}
     }
     if(nav.dataset.meowdeUnifiedTabs!==key||!nav.querySelector('.meowde-unified-tab')){
-      nav.className='meowde-unified-tabs';
+      if(s==='python')nav.classList.add('meowde-unified-tabs');else nav.className='meowde-unified-tabs';
       nav.setAttribute('role','navigation');
       nav.setAttribute('aria-label','메인 메뉴');
       nav.innerHTML=tabMarkup(s,t);

@@ -1,24 +1,94 @@
-/* One structural shell. Legacy classes are removed at mount; no override stack. */
-.meowde-unified-top{box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;max-width:430px;height:68px;min-height:68px;flex:none;margin:0 auto;padding:12px 12px 10px;background:#fff;color:#38343a;border:0;-webkit-text-size-adjust:100%}
-.meowde-unified-top .meowde-unified-brand{display:flex;align-items:center;gap:7px;min-width:0;flex:1;height:44px;margin:0;padding:0;text-decoration:none;color:#38343a}
-.meowde-unified-top .meowde-unified-brand img{width:42px;height:42px;object-fit:contain;flex:none}
+/* One reusable header and five-tab navigation across Python, Linux, ML and DL. */
+.meowde-unified-top{box-sizing:border-box!important;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:8px!important;width:100%!important;max-width:430px!important;min-height:68px!important;margin:0 auto!important;padding:12px 12px 10px!important;background:#fff!important;color:#38343a!important;border:0!important;}
+.meowde-unified-top .meowde-unified-brand{display:flex;align-items:center;gap:7px;min-width:0;flex:1;text-decoration:none;color:#38343a}
+.meowde-unified-top .meowde-unified-brand img{width:42px;height:42px;object-fit:contain;flex-shrink:0}
 .meowde-unified-top .meowde-unified-brand span{display:flex;flex-direction:column;min-width:0}
-.meowde-unified-top .meowde-unified-brand strong{font:900 21px/1.1 system-ui,-apple-system,sans-serif;letter-spacing:-.035em;white-space:nowrap;color:#38343a}
-.meowde-unified-top .meowde-unified-brand small{font:700 10px/1.3 system-ui,-apple-system,sans-serif;color:#716877;margin:3px 0 0;white-space:nowrap}
+.meowde-unified-top .meowde-unified-brand strong{font:900 21px/1.1 system-ui,-apple-system,sans-serif;letter-spacing:-.035em;white-space:nowrap}
+.meowde-unified-top .meowde-unified-brand small{font:700 10px/1.3 system-ui,-apple-system,sans-serif;color:#716877;margin-top:3px;white-space:nowrap}
 .meowde-unified-top .meowde-unified-actions{display:flex;align-items:center;gap:6px;min-width:0;flex:none}
-.meowde-unified-top .meowde-unified-select-label{display:block;min-width:0;margin:0;padding:0}
-.meowde-unified-top .meowde-unified-subject{box-sizing:border-box;display:block;width:126px;max-width:126px;min-width:0;height:44px;min-height:44px;margin:0;padding:8px 19px 8px 8px;border:1px solid #e9d7e0;border-radius:14px;background:#fff;font:750 12px/1.35 system-ui,-apple-system,sans-serif;color:#38343a}
-.meowde-unified-top .meowde-unified-ko{box-sizing:border-box;display:grid;place-items:center;width:44px;height:44px;min-width:44px;min-height:44px;margin:0;padding:0;border:1px solid #e9d7e0;border-radius:50%;background:#fff;color:#80556a;font:800 12px/1 system-ui,-apple-system,sans-serif;opacity:1}
+.meowde-unified-top .meowde-unified-select-label{display:block;min-width:0}
+.meowde-unified-top .meowde-unified-subject{box-sizing:border-box;display:block;max-width:130px;width:126px;min-width:0;min-height:44px;padding:8px 19px 8px 8px;border:1px solid #e9d7e0;border-radius:14px;background:#fff;font-size:12px;font-weight:750;color:#38343a}
+.meowde-unified-top .meowde-unified-ko{box-sizing:border-box;min-height:44px;min-width:44px;margin:0;padding:7px;border:1px solid #e9d7e0;border-radius:999px;background:#fff;color:#80556a;font:800 12px/1 system-ui,-apple-system,sans-serif;opacity:1;}
 .meowde-unified-top .meowde-unified-ko:disabled{color:#827480;cursor:default}
-.meowde-unified-tabs{box-sizing:border-box;position:fixed;z-index:400;left:50%;right:auto;bottom:0;transform:translateX(-50%);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;width:100%;max-width:430px;margin:0;padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px));min-height:72px;border:0;border-top:1px solid #eee7ec;border-radius:0;background:#fff;box-shadow:none;-webkit-text-size-adjust:100%}
-.meowde-unified-tabs .meowde-unified-tab{box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-width:0;min-height:52px;height:52px;margin:0;padding:0;text-decoration:none;border-radius:14px;border:1px solid transparent;background:transparent;color:#716877;font:750 11px/1.1 system-ui,-apple-system,sans-serif}
-.meowde-unified-tabs .meowde-unified-tab[aria-current="page"]{border-color:#ebd0df;background:#faf2f7;color:#80556a}
-.meowde-unified-tabs .meowde-unified-tab>span{display:block;font:inherit}
-.meowde-unified-tabs .meowde-unified-tab>svg{display:block;width:24px;height:24px;flex:none;margin:0}
+.meowde-unified-tabs{box-sizing:border-box!important;position:fixed!important;z-index:400!important;left:50%!important;right:auto!important;bottom:0!important;transform:translateX(-50%)!important;display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:3px!important;width:100%!important;max-width:430px!important;margin:0!important;padding:8px 8px calc(8px + env(safe-area-inset-bottom))!important;min-height:72px!important;border-top:1px solid #eee7ec!important;background:rgba(255,255,255,.98)!important;box-shadow:none!important;}
+.meowde-unified-tabs .meowde-unified-tab{box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-width:0;min-height:52px;text-decoration:none!important;border-radius:14px;border:1px solid transparent;background:transparent;color:#716877!important;font:750 11px/1.1 system-ui,-apple-system,sans-serif;}
+.meowde-unified-tabs .meowde-unified-tab[aria-current="page"]{border-color:#ebd0df;background:#faf2f7;color:#80556a!important}
+.meowde-unified-tabs .meowde-unified-icon{display:block;font:700 24px/1 system-ui,-apple-system,sans-serif;}
 .meowde-unified-tabs .meowde-unified-disabled{opacity:.4;cursor:not-allowed}
-.meowde-unified-shell main{box-sizing:border-box;padding-bottom:max(96px,calc(88px + env(safe-area-inset-bottom,0px)))}
-.meowde-unified-shell #app{box-sizing:border-box}
-.meowde-unified-shell #app .screen>.scroll{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
+.meowde-unified-shell main,.meowde-unified-shell #app{box-sizing:border-box}
+.meowde-unified-shell main{padding-bottom:max(96px,calc(88px + env(safe-area-inset-bottom)))}
+.meowde-unified-shell .meowde-course-home{max-width:430px;width:100%}
 .meowde-unified-top .meowde-unified-subject:focus-visible,.meowde-unified-top .meowde-unified-ko:focus-visible,.meowde-unified-tabs .meowde-unified-tab:focus-visible{outline:3px solid #80556a;outline-offset:2px}
 .meowde-unified-top .sr-only{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
-@media(max-width:359px){.meowde-unified-top{padding-inline:9px;gap:5px}.meowde-unified-top .meowde-unified-brand img{width:36px;height:36px}.meowde-unified-top .meowde-unified-brand strong{font-size:19px}.meowde-unified-top .meowde-unified-subject{width:112px;max-width:112px;font-size:11px}.meowde-unified-tabs{padding-inline:4px}}
+@media(max-width:359px){.meowde-unified-top{padding-inline:9px!important;gap:5px!important}.meowde-unified-top .meowde-unified-brand img{width:36px;height:36px}.meowde-unified-top .meowde-unified-brand strong{font-size:19px}.meowde-unified-top .meowde-unified-subject{width:112px;max-width:112px;font-size:11px}.meowde-unified-top .meowde-unified-ko{min-width:44px}.meowde-unified-tabs{padding-inline:4px!important}}
+
+/* Shell isolation: legacy course selectors must not change shell geometry or type.
+   Keep the existing DOM and all course engine/navigation handlers intact. */
+html:has(body.meowde-unified-shell),body.meowde-unified-shell{background:#fff!important}
+body.meowde-unified-shell .meowde-unified-top{
+  height:68px!important;min-height:68px!important;max-height:68px!important;
+  margin:0 auto!important;padding:12px 12px 10px!important;gap:8px!important;
+  flex:none!important;border:0!important;box-shadow:none!important;
+  -webkit-text-size-adjust:100%;
+}
+/* Linux places the same header inside its padded main; standalone ML/DL do not. */
+body.linux-five-tabs.meowde-unified-shell main:is(.shell,.app):has(> .meowde-unified-top){
+  --shell-parent-inset:18px;padding-top:0!important;padding-inline:var(--shell-parent-inset)!important;
+}
+body.linux-five-tabs.meowde-unified-shell main:is(.shell,.app)> .meowde-unified-top{
+  width:calc(100% + 2 * var(--shell-parent-inset))!important;max-width:none!important;
+  margin-inline:calc(-1 * var(--shell-parent-inset))!important;
+}
+body.meowde-unified-shell .meowde-unified-top .meowde-unified-brand{
+  height:44px!important;min-height:44px!important;padding:0!important;margin:0!important;
+  color:#38343a!important;gap:7px!important;text-decoration:none!important;
+}
+body.meowde-unified-shell .meowde-unified-top .meowde-unified-brand img{width:42px!important;height:42px!important;margin:0!important}
+body.meowde-unified-shell .meowde-unified-top .meowde-unified-brand strong{font:900 21px/1.1 system-ui,-apple-system,sans-serif!important;color:#38343a!important;letter-spacing:-.035em!important}
+body.meowde-unified-shell .meowde-unified-top .meowde-unified-brand small{font:700 10px/1.3 system-ui,-apple-system,sans-serif!important;color:#716877!important;margin:3px 0 0!important}
+body.meowde-unified-shell .meowde-unified-top .meowde-unified-actions{margin:0!important;gap:6px!important}
+body.meowde-unified-shell .meowde-unified-top .meowde-unified-select-label{padding:0!important;margin:0!important}
+body.meowde-unified-shell .meowde-unified-top .meowde-unified-subject{
+  width:126px!important;max-width:126px!important;height:44px!important;min-height:44px!important;
+  margin:0!important;padding:8px 19px 8px 8px!important;border:1px solid #e9d7e0!important;
+  border-radius:14px!important;background:#fff!important;color:#38343a!important;
+  font:750 12px/1.35 system-ui,-apple-system,sans-serif!important;box-shadow:none!important;
+}
+body.meowde-unified-shell .meowde-unified-top .meowde-unified-actions button.meowde-unified-ko[type="button"]{
+  display:grid!important;place-items:center!important;width:44px!important;height:44px!important;
+  min-width:44px!important;min-height:44px!important;max-width:44px!important;max-height:44px!important;
+  margin:0!important;padding:0!important;border:1px solid #e9d7e0!important;border-radius:999px!important;
+  background:#fff!important;color:#80556a!important;font:800 12px/1 system-ui,-apple-system,sans-serif!important;
+  box-shadow:none!important;opacity:1!important;
+}
+body.meowde-unified-shell .meowde-unified-top .meowde-unified-actions button.meowde-unified-ko[type="button"]:disabled{color:#827480!important;cursor:default}
+body.meowde-unified-shell .meowde-unified-tabs{
+  height:auto!important;min-height:72px!important;max-width:430px!important;
+  padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px))!important;
+  gap:3px!important;border:0!important;border-top:1px solid #eee7ec!important;border-radius:0!important;
+  background:#fff!important;box-shadow:none!important;-webkit-text-size-adjust:100%;
+}
+body.meowde-unified-shell .meowde-unified-tabs .meowde-unified-tab{
+  display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;
+  min-height:52px!important;height:52px!important;max-height:52px!important;padding:0!important;margin:0!important;gap:4px!important;
+  border:1px solid transparent!important;border-radius:14px!important;background:transparent!important;color:#716877!important;
+  font:750 11px/1.1 system-ui,-apple-system,sans-serif!important;box-shadow:none!important;text-decoration:none!important;
+}
+body.meowde-unified-shell .meowde-unified-tabs .meowde-unified-tab[aria-current="page"]{
+  border-color:#ebd0df!important;background:#faf2f7!important;color:#80556a!important;
+}
+body.meowde-unified-shell .meowde-unified-tabs .meowde-unified-tab > span{
+  display:block!important;font:750 11px/1.1 system-ui,-apple-system,sans-serif!important;
+  min-height:0!important;margin:0!important;padding:0!important;color:inherit!important;
+}
+body.meowde-unified-shell .meowde-unified-tabs .meowde-unified-tab > svg{
+  display:block!important;width:24px!important;height:24px!important;flex:none!important;margin:0!important;
+}
+@media(max-width:359px){
+  body.meowde-unified-shell .meowde-unified-top{padding-inline:9px!important;gap:5px!important}
+  body.linux-five-tabs.meowde-unified-shell main:is(.shell,.app):has(> .meowde-unified-top){--shell-parent-inset:14px}
+  body.meowde-unified-shell .meowde-unified-top .meowde-unified-brand img{width:36px!important;height:36px!important}
+  body.meowde-unified-shell .meowde-unified-top .meowde-unified-brand strong{font-size:19px!important}
+  body.meowde-unified-shell .meowde-unified-top .meowde-unified-subject{width:112px!important;max-width:112px!important;font-size:11px!important}
+  body.meowde-unified-shell .meowde-unified-tabs{padding-inline:4px!important}
+}

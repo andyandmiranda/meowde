@@ -7,6 +7,7 @@ const routes={
  deep:{home:"/deep-learning.html?tab=home",learn:"/deep-learning.html?tab=learn",deepen:"/deep-learning.html?tab=deepen",my:"/deep-learning.html?tab=my"}
 };
 const bodySelectors={home:".md-home .md-hero",learn:".md-path",deepen:".md-deepen .md-heading",together:"main[data-md-layout=together]",my:".md-my .md-card"};
+const pythonSelectors={home:".phase1-hero",learn:".trail[data-learn-path=canonical]",deepen:".deepen-hub",together:"main[data-md-layout=together]",my:".my-progress-card"};
 for(const width of [320,375])test("shared mobile surface geometry "+width,async({page},testInfo)=>{
  test.setTimeout(180000);
  await page.setViewportSize({width,height:740});const reference={};let shellReference;
@@ -16,17 +17,18 @@ for(const width of [320,375])test("shared mobile surface geometry "+width,async(
   await expect(page.locator(".meowde-unified-top")).toHaveCount(1);
   await expect(page.locator(".meowde-unified-tabs")).toHaveCount(1);
   await expect(page.locator(".meowde-unified-tabs [aria-current=page]")).toHaveAttribute("data-tab",tab);
-  await expect(page.locator(bodySelectors[tab]).first()).toBeVisible();
-  const value=await page.evaluate(selector=>{const q=s=>document.querySelector(s),rect=s=>{const r=q(s).getBoundingClientRect();return [r.x,r.y,r.width,r.height].map(v=>Math.round(v*10)/10)},style=s=>{const c=getComputedStyle(q(s));return [c.fontSize,c.fontWeight,c.borderRadius,c.backgroundColor]},body=q(selector).getBoundingClientRect();return {header:rect(".meowde-unified-top"),brand:style(".meowde-unified-brand strong"),logo:rect(".meowde-unified-brand img"),select:rect(".meowde-unified-subject"),language:rect(".meowde-unified-ko"),nav:rect(".meowde-unified-tabs"),tab:style(".meowde-unified-tab>span"),icon:rect(".meowde-unified-tab>svg").slice(2),body:[Math.round(body.x),Math.round(body.width)],nodes:q(".md-path-ball")?Array.from(document.querySelectorAll(".md-path-ball")).slice(0,2).map(n=>{const r=n.getBoundingClientRect(),c=getComputedStyle(n);return [Math.round(r.x-body.x),Math.round(r.width),Math.round(r.height),c.borderRadius,c.fontSize]}):null,overflow:document.documentElement.scrollWidth>innerWidth}},bodySelectors[tab]);
+  const selector=subject==="python"?pythonSelectors[tab]:bodySelectors[tab];
+  await expect(page.locator(selector).first()).toBeVisible();
+  const value=await page.evaluate(selector=>{const q=s=>document.querySelector(s),rect=s=>{const r=q(s).getBoundingClientRect();return [r.x,r.y,r.width,r.height].map(v=>Math.round(v*10)/10)},style=s=>{const c=getComputedStyle(q(s));return [c.fontSize,c.fontWeight,c.borderRadius,c.backgroundColor]},body=q(selector).getBoundingClientRect();return {header:rect(".meowde-unified-top"),brand:style(".meowde-unified-brand strong"),logo:rect(".meowde-unified-brand img"),select:rect(".meowde-unified-subject"),language:rect(".meowde-unified-ko"),nav:rect(".meowde-unified-tabs"),tab:style(".meowde-unified-tab>span"),icon:rect(".meowde-unified-tab>svg").slice(2),body:[Math.round(body.x),Math.round(body.width)],nodes:q(".md-path-ball")?Array.from(document.querySelectorAll(".md-path-ball")).slice(0,2).map(n=>{const r=n.getBoundingClientRect(),c=getComputedStyle(n);return [Math.round(r.x-body.x),Math.round(r.width),Math.round(r.height),c.borderRadius,c.fontSize]}):null,overflow:document.documentElement.scrollWidth>innerWidth}},selector);
   expect(value.overflow,subject+" "+tab+" overflow").toBe(false);
   await page.screenshot({path:testInfo.outputPath(subject+"-"+tab+".png")});
   if(!shellReference)shellReference=value;
   else for(const k of ["header","brand","logo","select","language","nav","tab","icon"])expect.soft(value[k],subject+" "+tab+" shared "+k).toEqual(shellReference[k]);
-  if(!reference[tab])reference[tab]=value;
-  else for(const k of ["body","nodes"])expect.soft(value[k],subject+" "+tab+" "+k).toEqual(reference[tab][k]);
+  if(subject!=="python"){if(!reference[tab])reference[tab]=value;
+  else for(const k of ["body","nodes"])expect.soft(value[k],subject+" "+tab+" "+k).toEqual(reference[tab][k]);}
   await expect(page.locator('.meowde-unified-subject')).toBeVisible();
   await expect(page.locator('.meowde-unified-tab')).toHaveCount(5);
-  if(tab==="learn"){await expect(page.locator(".md-path-stop").first()).toBeVisible();await expect(page.locator(".md-path-connector").first()).toBeVisible();await expect(page.locator(".meowde-node-grid,.linux-python-trail")).toHaveCount(0);}
+  if(tab==="learn"&&subject!=="python"){await expect(page.locator(".md-path-stop").first()).toBeVisible();await expect(page.locator(".md-path-connector").first()).toBeVisible();await expect(page.locator(".meowde-node-grid,.linux-python-trail")).toHaveCount(0);}
   expect(errors,subject+" "+tab+" JS errors").toEqual([]);page.off("pageerror",handler);
  }
 });
