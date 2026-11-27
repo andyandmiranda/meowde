@@ -48,6 +48,7 @@ load();render();$('again').onclick=()=>{const previous=[state.current,state.stag
  lesson.hidden=true;finish.hidden=true;
  if(tab==='learn'){
   document.querySelector('main>h1').textContent='딥러닝 학습 지도';
+  map.classList.remove('card');
   $('units').className='md-path-host';
   $('units').innerHTML=MeowdeSurface.path(units.map((u,i)=>({title:u.title,number:i+1,done:state.completed.has(u.id),current:!state.completed.has(u.id)&&i===state.current,ariaLabel:u.title+(state.legacyDone.has(u.id)&&!state.completed.has(u.id)?' · 기존 기록':''),href:'/deep-learning.html?tab=learn&unit='+encodeURIComponent(u.id)})));
   return;

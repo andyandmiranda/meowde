@@ -6,8 +6,8 @@
  --subject-action:#F5DDE5;--subject-radius:20px;
 }
 body .meowde-subject-page,
-body.linux-five-tabs main.shell,
-body.linux-five-tabs main.app,
+body.linux-five-tabs main.shell:not(.md-page),
+body.linux-five-tabs main.app:not(.md-page),
 body:has(.meowde-shell-header) main{
  width:min(100%,var(--subject-width));max-width:var(--subject-width);margin-inline:auto;
  padding-left:18px;padding-right:18px;color:var(--subject-ink);box-sizing:border-box
@@ -48,7 +48,7 @@ body.linux-five-tabs :is(.lesson-card,.card) p{
 body :is(.meowde-subject-card,.ml-shell-page article) small,
 body.linux-five-tabs :is(.meta,.pill){font-size:12px;line-height:1.55;color:var(--subject-muted)}
 body :is(.meowde-subject-primary,.ml-shell-page a.unit),
-body.linux-five-tabs :is(a.primary,button:not(.outline)){
+body.linux-five-tabs main :is(a.primary,button:not(.outline)){
  display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 14px;
  border:1px solid #D9A7B9;border-radius:15px;background:var(--subject-action);color:var(--subject-ink);
  font:750 14px/1.4 "Pretendard Variable",Pretendard,system-ui,sans-serif;text-decoration:none;box-shadow:none
@@ -70,14 +70,14 @@ body.linux-five-tabs .lessons{gap:8px}
 body.linux-five-tabs .lessons button{min-height:48px;border-radius:14px}
 body.linux-five-tabs pre{border-radius:14px;line-height:1.62}
 @media(max-width:359px){
- body .meowde-subject-page,body.linux-five-tabs main.shell,body.linux-five-tabs main.app,body:has(.meowde-shell-header) main{padding-left:14px;padding-right:14px}
+ body .meowde-subject-page,body.linux-five-tabs main.shell:not(.md-page),body.linux-five-tabs main.app:not(.md-page),body:has(.meowde-shell-header) main{padding-left:14px;padding-right:14px}
  body :is(.meowde-subject-card,.ml-shell-page article),body.linux-five-tabs :is(.lesson-card,.card){padding:14px}
 }
 
 /* Final convergence layer: shared roles must render identically despite legacy subject CSS. */
 body .meowde-subject-page,
-body.linux-five-tabs main.shell,
-body.linux-five-tabs main.app,
+body.linux-five-tabs main.shell:not(.md-page),
+body.linux-five-tabs main.app:not(.md-page),
 body:has(.meowde-shell-header) main{
  width:min(100%,430px)!important;max-width:430px!important;padding-left:18px!important;padding-right:18px!important
 }
@@ -105,7 +105,7 @@ body.linux-five-tabs :is(.lesson-card,.card) p{
  color:var(--subject-muted)!important;word-break:keep-all
 }
 body :is(.meowde-subject-primary,.ml-shell-page a.unit),
-body.linux-five-tabs :is(a.primary,button:not(.outline):not(.hint):not(.back-step)),
+body.linux-five-tabs main :is(a.primary,button:not(.outline):not(.hint):not(.back-step)),
 body .phase1-home-primary .btn{
  min-height:48px!important;border-radius:15px!important;background:var(--subject-action)!important;
  color:var(--subject-ink)!important;border:1px solid #D9A7B9!important;box-shadow:none!important
@@ -130,8 +130,8 @@ body .linux-feedback.bad,body .feedback.no,body .ml-lesson-card #feedback.bad{
 }
 @media(max-width:359px){
  body .meowde-subject-page,
- body.linux-five-tabs main.shell,
- body.linux-five-tabs main.app,
+ body.linux-five-tabs main.shell:not(.md-page),
+ body.linux-five-tabs main.app:not(.md-page),
  body:has(.meowde-shell-header) main{padding-left:14px!important;padding-right:14px!important}
  body :is(.meowde-subject-card,.ml-shell-page article),body.linux-five-tabs :is(.lesson-card,.card){padding:14px!important}
 }

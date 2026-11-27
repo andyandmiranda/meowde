@@ -77,7 +77,7 @@
     if(!root.document.body)return;
     const s=subject(),t=tab();
     const host=root.document.getElementById('app')||root.document.querySelector('main')||root.document.body;
-    const oldHeader=root.document.querySelector('body > .meowde-shell-header')||host.querySelector('.meowde-unified-top')||host.querySelector('.top, .meowde-shell-header, .meowde-canonical-top');
+    const oldHeader=root.document.querySelector('body > .meowde-unified-top, body > .meowde-shell-header')||host.querySelector('.meowde-unified-top')||host.querySelector('.top, .meowde-shell-header, .meowde-canonical-top');
     let header=oldHeader;
     if(!header){
       header=root.document.createElement('header');
@@ -85,7 +85,7 @@
     }
     const key=s+':'+t+':'+language(s);
     if(header.dataset.meowdeUnifiedHeader!==key||!header.querySelector('.meowde-unified-subject')){
-      header.classList.add('meowde-unified-top');
+      header.className='meowde-unified-top';
       header.setAttribute('aria-label','공통 상단 메뉴');
       header.innerHTML=headerMarkup(s,t);
       header.dataset.meowdeUnifiedHeader=key;
@@ -99,13 +99,18 @@
       });
       header.querySelector('.meowde-unified-brand')?.addEventListener('click',e=>{if(!canDepart())e.preventDefault();});
     }
+    // Standalone headers live above the course body, not inside its padding.
+    if(host.id!=='app'&&header.parentElement!==root.document.body)root.document.body.prepend(header);
+    const content=host.id==='app'?host.querySelector('.screen>.scroll'):root.document.querySelector('main');
+    root.MeowdeSurface?.frame(content,t);
+    if(content&&content.querySelector('[data-md-layout="home"],[data-md-layout="my"]'))content.classList.add('md-overview-host');
     let nav=root.document.querySelector('.meowde-unified-tabs');
     if(!nav){
       nav=root.document.querySelector('.meowde-lab-tabbar,.linux-tabbar,.tabbar,.meowde-tabbar');
       if(!nav){nav=root.document.createElement('nav');root.document.body.append(nav);}
     }
     if(nav.dataset.meowdeUnifiedTabs!==key||!nav.querySelector('.meowde-unified-tab')){
-      nav.classList.add('meowde-unified-tabs');
+      nav.className='meowde-unified-tabs';
       nav.setAttribute('aria-label','메인 메뉴');
       nav.innerHTML=tabMarkup(s,t);
       nav.dataset.meowdeUnifiedTabs=key;

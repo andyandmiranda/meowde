@@ -54,6 +54,8 @@
     normalizeMapState();
     if(!state()||state().screen!=="map")return false;
     activateMapTab();
+    const sharedPath=document.querySelector('.md-path[data-learn-path="canonical"]');
+    if(sharedPath){document.documentElement.dataset.mapTouchSurface="native-shared-path";return true;}
     const trail=document.querySelector(".trail");
     if(!trail)return false;
     trail.classList.add("v442-map-ready");
