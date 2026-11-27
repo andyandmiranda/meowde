@@ -45,7 +45,7 @@ function routes(subject){
  if(subject==="linux")return {
   home:"/linux-home.html?tab=home",
   learn:"/linux-home.html?tab=learn",
-  deepen:"/linux-crash-course.html?view=concept",
+  deepen:"/linux-crash-course.html?view=overview",
   together:"/together.html?subject=linux",
   my:"/linux-home.html?tab=my"
  };

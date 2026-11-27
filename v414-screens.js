@@ -15,7 +15,7 @@
     const end=Math.min(start+size,lessons().length);
     let done=0;
     for(let index=start;index<end;index++)if(Array.isArray(S.done)&&S.done.includes(index))done++;
-    const names=S.lang==='ko'?['Python 기초','입력과 조건','컬렉션·반복·함수','문자열·딕셔너리·데이터']:['Python Basics','Input & Decisions','Collections, Loops & Functions','Strings, Dictionaries & Data'];
+    const names=S.lang==='ko'?['Python 기초','입력과 조건','컬렉션·반복·함수','문자열·딕셔너리·데이터','예외·모듈·파일','객체·상태·프로젝트']:['Python Basics','Input & Decisions','Collections, Loops & Functions','Strings, Dictionaries & Data','Exceptions, Modules & Files','Objects, State & Projects'];
     return {unit,start,end,total:Math.max(0,end-start),done,name:names[unit]||(S.lang==='ko'?`유닛 ${unit+1}`:`Unit ${unit+1}`)};
   }
   function dailyCard(){
@@ -62,7 +62,7 @@
     const unit=currentUnit();
     const streak=Math.max(0,Number(S.streak)||0);
     const home=MeowdeSurface.home({today:(ko?'오늘의 학습':'Today')+(streak?' · 🔥 '+streak+(ko?'일':'d'):''),
-      title:L.title,copy:sub,primary:{label:actionLabel,onclick:action},
+      title:L.title,copy:`Lesson ${String(lessonIndex+1).padStart(2,'0')} · ${unit.name} · ${sub}`,primary:{label:actionLabel,onclick:action},
       map:{label:ko?'전체 학습 경로 보기':'See learning path',onclick:`S.unit=${unit.unit};save();renderMap()`},
       course:{kicker:ko?'현재 과정':'Current unit',title:unit.name,copy:`${unit.done} / ${unit.total}`,progress:{done:unit.done,total:unit.total},actions:[{label:ko?'학습 지도':'Learning map',onclick:`S.unit=${unit.unit};save();renderMap()`}]},
       practice:{kicker:ko?'심화 학습':'Deepen learning',title:ko?'코딩 실습 시작':'Start coding practice',copy:ko?'직접 코드를 쓰며 연습해요. 개념과 힌트도 함께 확인할 수 있어요.':'Practice writing code, with concepts and hints alongside.',actions:[{label:ko?'심화 열기':'Practice',href:'/python-lab.html#values'}]},extra:contactMarkup()});

@@ -3,7 +3,7 @@
 main.md-page{margin:0 auto;padding:12px 16px 104px}
 main.md-overview-host{padding-inline:0}
 main.md-overview-host>.md-subject-overview{margin:0;padding:0}
-.md-home,.md-my{display:grid;gap:12px;padding:0 16px 20px;box-sizing:border-box;color:#38343a;font:400 14px/1.55 system-ui,-apple-system,sans-serif}
+.md-home,.md-my,.md-deepen{display:grid;gap:12px;padding:0 16px 20px;box-sizing:border-box;color:#38343a;font:400 14px/1.55 system-ui,-apple-system,sans-serif}
 .md-home .md-kicker,.md-card .md-kicker{margin:0;color:#80556a;font-size:12px;font-weight:750}
 .md-hero,.md-card{box-sizing:border-box;border:1px solid #eee7ec;border-radius:22px;background:#fff;padding:16px;min-width:0}
 .md-hero{display:grid;grid-template-columns:84px minmax(0,1fr);gap:12px;align-items:center;background:linear-gradient(145deg,#fff,#faf5f7)}
@@ -28,4 +28,9 @@ main.md-overview-host>.md-subject-overview{margin:0;padding:0}
 .md-path-stop:focus-visible,.md-action:focus-visible{outline:3px solid #80556a;outline-offset:3px}
 .md-path-host{display:block;width:100%;min-width:0}
 #app .md-path{width:calc(100% - 32px);margin-inline:16px}
-@media(max-width:359px){.md-home,.md-my{padding-inline:12px}.md-path-row .md-path-stop{width:min(104px,36%)}.md-path-stop .md-path-label{font-size:11px}}
+@media(max-width:359px){.md-home,.md-my,.md-deepen{padding-inline:12px}.md-path-row .md-path-stop{width:min(104px,36%)}.md-path-stop .md-path-label{font-size:11px}}
+
+.md-practice-list{display:grid;gap:8px}
+.md-practice-row{display:grid;grid-template-columns:36px minmax(0,1fr) auto;align-items:center;gap:10px;padding:10px;border:1px solid #eee7ec;border-radius:15px;background:#fff;color:#38343a}
+.md-practice-row>span{font-weight:800;color:#80556a}.md-practice-row strong,.md-practice-row small{display:block}.md-practice-row small{color:#716877;font-size:12px}.md-practice-row .md-action{display:grid;place-items:center;min-height:44px;min-width:44px;border-radius:12px;color:#80556a;text-decoration:none;background:#faf5f7}
+.md-deepen details{padding:12px 14px;border:1px solid #eee7ec;border-radius:15px}.md-deepen details nav{display:grid;gap:8px;padding:8px 0}.md-deepen details a{min-height:44px;display:flex;align-items:center;color:#80556a}

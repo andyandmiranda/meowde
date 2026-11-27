@@ -8,7 +8,7 @@
   const tabs=[['home','홈','⌂'],['learn','학습','▤'],['deepen','심화','⌘'],['together','함께','✧'],['my','마이','♧']];
   const routeTable={
     python:{home:'/?tab=home',learn:'/?tab=map',deepen:'/python-lab.html?view=overview',together:'/together.html?subject=python',my:'/?tab=my'},
-    linux:{home:'/linux-home.html?tab=home',learn:'/linux-home.html?tab=learn',deepen:'/linux-crash-course.html?view=concept',together:'/together.html?subject=linux',my:'/linux-home.html?tab=my'},
+    linux:{home:'/linux-home.html?tab=home',learn:'/linux-home.html?tab=learn',deepen:'/linux-crash-course.html?view=overview',together:'/together.html?subject=linux',my:'/linux-home.html?tab=my'},
     ml:{home:'/ml-foundations.html?tab=home',learn:'/ml-foundations.html?tab=learn',deepen:'/ml-foundations.html?tab=deepen',together:'/together.html?subject=ml',my:'/ml-foundations.html?tab=my'},
     deep:{home:'/deep-learning.html?tab=home',learn:'/deep-learning.html?tab=learn',deepen:'/deep-learning.html?tab=deepen',together:'/together.html',my:'/deep-learning.html?tab=my'}
   };

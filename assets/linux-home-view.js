@@ -16,6 +16,6 @@ const section=document.createElement("section");section.className="linux-home-da
 section.innerHTML=MeowdeSurface.home({today:'오늘 학습',title:units[nextIndex],copy:units[nextIndex]+'부터 이어서 학습해요.',
  primary:{label:courseDone||course.step?'이어하기 →':'시작하기 →',href:'/linux-course.html?unit='+(nextIndex+1)},map:{label:'지도 보기',href:'/linux-home.html?tab=learn'},
  course:{kicker:'현재 과정',title:'Linux 기초',copy:courseDone+' / 12단원 완료',progress:{done:courseDone,total:12},actions:[{label:'학습 지도',href:'/linux-home.html?tab=learn'}]},
- practice:{kicker:'기록 '+oldDone+'개 보존',title:'심화 학습',copy:'Exercise와 터미널·Bash 실습을 이어가요.',actions:[{label:'심화 열기 →',href:'/linux-crash-course.html?view=concept'}]},extra:'<a class="legal" href="/content-notice.html">학습 콘텐츠 안내</a>'});
+ practice:{kicker:'기록 '+oldDone+'개 보존',title:'심화 학습',copy:'Exercise와 터미널·Bash 실습을 이어가요.',actions:[{label:'심화 열기 →',href:'/linux-crash-course.html?view=overview'}]},extra:'<a class="legal" href="/content-notice.html">학습 콘텐츠 안내</a>'});
 main.replaceChildren(header,section);
 })();

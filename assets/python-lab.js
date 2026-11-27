@@ -332,12 +332,10 @@
       {title:"4회독 · 혼자 해결",description:"도움 없이 직접 풀어봐요",hash:"#function-slots/challenge"},
       {title:"5회독 · 응용",description:"새 입력과 실전형 문제에 적용해요",hash:"#function-slots/challenge"}
     ];
-    root.innerHTML='<section class="deepen-hub" aria-label="심화 학습 시작">'
-      +'<p class="deepen-hub-kicker">PYTHON · 심화 학습</p><h2 id="unit-title" tabindex="-1">이해하고, 직접 풀고, 응용해요</h2>'
-      +'<p class="deepen-hub-intro">개념부터 코딩까지 내 속도로 학습해요. 각 화면에서는 한 문제에 집중하고 채점 후 다음으로 이동할 수 있어요.</p>'
-      +'<section class="deepen-resume"><h3>'+(valuesCompleted?'학습 완료 · 복습 확인':hasHistory?'이어서 학습하기':'첫 심화 학습 시작')+'</h3><p>'+escape(resume.title)+'</p><a class="primary" href="'+resume.hash+'">'+(valuesCompleted?'복습 시점 확인':hasHistory?'학습 이어하기':'학습 시작하기')+'</a></section>'
-      +'<p class="deepen-stage-caption">한 번에 조금씩 · 핵심 → 반복 → 따라 코딩 → 혼자 해결 → 응용</p><nav class="deepen-stage-list" aria-label="함수 심화 학습 방식">'+stages.map((s,i)=>'<a href="'+s.hash+'"><span class="deepen-stage-number">0'+(i+1)+'</span><span><strong>'+s.title+'</strong><small>'+s.description+'</small></span><span aria-hidden="true">›</span></a>').join('')+'</nav>'
-      +'<details class="deepen-unit-list"><summary>모든 심화 단원 보기 · '+data.units.length+'개</summary><nav aria-label="심화 단원 목록">'+data.units.map(u=>'<a href="#'+encodeURIComponent(u.id)+'">'+escape(u.title)+'</a>').join('')+'</nav></details></section>';
+    root.innerHTML=MeowdeSurface.deepen({title:"이해하고, 직접 풀고, 응용해요",headingId:"unit-title",copy:"개념부터 코딩까지 내 속도로 학습해요. 각 화면에서는 한 문제에 집중하고 채점 후 다음으로 이동할 수 있어요.",
+      resume:{title:valuesCompleted?"학습 완료 · 복습 확인":hasHistory?"이어서 학습하기":"첫 심화 학습 시작",copy:resume.title,actions:[{label:valuesCompleted?"복습 시점 확인":hasHistory?"학습 이어하기":"학습 시작하기",href:resume.hash}]},
+      entries:stages.map(s=>({title:s.title,description:s.description,href:s.hash})),
+      extra:'<details class="deepen-unit-list"><summary>모든 심화 단원 보기 · '+data.units.length+'개</summary><nav aria-label="심화 단원 목록">'+data.units.map(u=>'<a href="#'+encodeURIComponent(u.id)+'">'+escape(u.title)+'</a>').join('')+'</nav></details>'});
   }
   try{
     const response=await fetch("/assets/python-lab-content.json?v=2");if(!response.ok)throw new Error("학습 내용 응답 "+response.status);

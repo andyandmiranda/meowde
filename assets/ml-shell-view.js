@@ -53,7 +53,7 @@ if(tab==='learn'){
  }
  // The engine owns status, including storage errors; do not replace it here.
 }
-if(tab==='deepen')main.innerHTML='<section class="ml-shell-page"><h1>머신러닝 심화</h1><p>심화 콘텐츠는 준비 중이에요.</p><p><a class="unit" href="/ml-foundations.html?tab=learn">4단원 학습 지도로 돌아가기</a></p></section>';
+if(tab==='deepen')main.innerHTML=MeowdeSurface.deepen({title:tr('머신러닝 심화','Advanced ML'),copy:tr('심화 콘텐츠는 준비 중이에요.','Advanced content is coming soon.'),resume:{title:tr('ML 핵심 개념','ML core concepts'),copy:tr('4개 입문 단원을 먼저 연습할 수 있어요.','Practice the four available introductory units first.'),actions:[{label:tr('학습 지도 보기','Open learning path'),href:mlUrl('learn')}]}});
 if(tab==='my')main.innerHTML=MeowdeSurface.my({title:tr('마이','My'),copy:tr('머신러닝 학습 기록과 설정을 확인해요.','View ML progress and settings.'),progress:{title:tr('학습 진도','Learning progress'),copy:done+' / 4',progress:{done,total:4},actions:[{label:tr('학습 이어하기 →','Resume learning →'),href:mlUrl('learn')}]},extra:MeowdeSurface.card({title:tr('ML 첫걸음','ML Foundations'),copy:tr('4개 입문 개념을 제공해요. 심화 과정은 준비 중이에요.','Four introductory concepts are available; advanced lessons are coming soon.')})+'<a class="ml-settings" href="/?tab=my">'+tr('공통 프로필·설정','Shared profile and settings')+'</a>'});
 if(locale==='en'&&(tab==='home'||tab==='my'||tab==='deepen')){
  const pairs=[
