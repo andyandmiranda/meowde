@@ -1,5 +1,5 @@
 const CACHE_PREFIX = "meowde-";
-const CACHE_NAME = "meowde-v493-python-design-freeze";
+const CACHE_NAME = "meowde-v493-wordmark-notice";
 
 const REQUIRED_ASSETS = [
   "/assets/meowde-pink-unified.css",

@@ -25,3 +25,9 @@
 ## 남은 PO·권리 확인
 
 기존 캐릭터 원본과 이용 권한의 증빙 위치를 확인하여 이 문서에 연결한다. 증빙이 없다는 이유로 임의 캐릭터로 교체하지 않는다. 유료·공개 상용 홍보 전 필요한 권리 확인을 마친다.
+
+## 2026-11-28 — 기존 사용자 확인 및 권리 고지 보완
+
+프로젝트 소유자는 기존 MEOWDE 고양이 마스코트 최초 원본을 ChatGPT에서 직접 생성했음을 확인했다. 기존 `docs/character-cutouts-20261029.md`의 AI 편집 기록 및 `docs/THIRD_PARTY_ASSET_REGISTER.md`의 PO 제작자 확인과 함께 보존한다. 기존 SVG·WebP·아이콘은 변경하지 않는다. 증빙 유형은 프로젝트 소유자의 직접 확인이며, 원본 생성 세션·제3자 권리 비침해·독점적 저작권은 별도 확인되지 않았다. 적용 약관: https://openai.com/policies/terms-of-use/.
+
+공통 셸에는 기존 `v423-brand.css`의 Fraunces 웹폰트 참조와 700 굵기를 재사용한다. Fraunces·JetBrains Mono의 공식 OFL 1.1 원문 및 기존 QR Code Generator MIT 전문을 `content-notice.html`에서 안내한다. 외부 CDN 제공과 직접 재배포를 구분하며, Pyodide 0.28.0의 실제 배포 lockfile 및 전체 전이 의존성·바이너리 고지 검증은 미완료로 남긴다. 이 변경은 전체 권리 감사 PASS 또는 출시 승인이 아니다.
