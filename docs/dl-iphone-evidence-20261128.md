@@ -1,0 +1,8 @@
+# MEOWDE — iPhone visual evidence and DL copy correction
+
+Base: 9614ad8ddab6444d1aab2d7fa874567d69088619; Preview dpl_7k9VooCS2m3BG2mmqEVhsFpKdPbJ, meowde-kswfj3kk1-andyandmiranda.vercel.app.
+User-provided actual iPhone screenshots: IMG_3173.png (DL Learn, SHA-256 9dd359642f646cefe656d1bcd40077ece2d8b2649e06d66a9bdc3b4cdc0221f4), IMG_3174.png (DL My, SHA-256 af737300a94f55eabd05cdf14800e849511404c6d5c7ccf58a6aba00894868ca). Original attachments remain in chat; hashes identify evidence, images not committed. Visual PASS for serif wordmark appearance, existing mascot, common header and selected navigation on these two screens only; actual loaded font face, all other screens and owner's whole-app visual approval remain unverified. No pixel-baseline contract change.
+
+Confirmed defects: overlong DL Learn subtitle, DL My storage-status left inset and verbose developer footer, misleading first lesson title '전체 지도'. Change subtitle to '딥러닝 입문 · 17개 단원'; title to '학습과 추론' while preserving unit ID map, all 17 units and all questions; align status with existing My inset and shorten footer to user-facing browser storage disclosure. Keep actual storage warning and role=status. No JS engine/storage key changes, no new design or feature.
+
+Prior evidence: e1cdb9a historical 27/27 remains historical; 9614ad8d isolated SW 6/6 reported, real installed PWA upgrade NOT RUN. Worker and shared shell unchanged by this candidate. No duplicate QA; new source scope and syntax only. Pyodide actual distribution lock and complete binary/transitive notices pending. Production HOLD. New DL screenshot confirmation and explicit design freeze baseline approval pending.
