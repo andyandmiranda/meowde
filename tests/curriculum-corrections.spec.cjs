@@ -133,8 +133,9 @@ test('unreadable Python and Linux quiz progress is preserved after opening or an
  expect(await page.evaluate(()=>localStorage.getItem('meowde-v410-state'))).toBe(raw);
  expect(await page.evaluate(()=>localStorage.getItem('meowde-v425-state-backup'))).toBe('existing backup');
  await page.goto(base+'/linux-crash-course.html');
- await page.locator('#more-learning > summary').click();
- await page.locator('#lesson .answers button').first().click();
+ await page.getByRole('button',{name:'예제 보기 →'}).click();
+ await page.getByRole('button',{name:'직접 연습하기 →'}).click();
+ await expect(page.locator('.linux-stage-panel')).toHaveAttribute('data-stage','2');
  await expect(page.locator('#library-storage-status')).toContainText('원본은 보존');
  expect(await page.evaluate(()=>localStorage.getItem('meowde-linux-cram-v1'))).toBe(raw);
  expect(await page.evaluate(()=>localStorage.getItem('meowde-v410-state'))).toBe(raw);

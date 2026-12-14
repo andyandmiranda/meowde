@@ -31,7 +31,7 @@ function saveStage(nextStage=stage,nextIndex=index){
  const previousIndex=index,previousStage=stage,previousStages=saved.stageByLesson;
  index=nextIndex;stage=nextStage;
  saved.stageByLesson={...(previousStages&&typeof previousStages==="object"&&!Array.isArray(previousStages)?previousStages:{}),[index]:stage};
- if(persist())return true;
+ if(persist()||!canPersist)return true;
  index=previousIndex;stage=previousStage;saved.stageByLesson=previousStages;
  return false;
 }
@@ -81,7 +81,7 @@ function renderPath(focus=false){
   lesson.choices.forEach((choice,i)=>{const b=make("button",choice);b.onclick=()=>{
    if(i===lesson.answer){
     const wasDone=done[index]===true;done[index]=true;
-     if(!persist()){if(!wasDone)delete done[index];feedback.className="linux-feedback bad";feedback.textContent="정답이지만 완료 기록을 저장하지 못했어요. 다시 시도해 주세요.";return;}
+     if(!persist()&&canPersist){if(!wasDone)delete done[index];feedback.className="linux-feedback bad";feedback.textContent="정답이지만 완료 기록을 저장하지 못했어요. 다시 시도해 주세요.";return;}
      wrongAttempts=0;feedback.className="linux-feedback good";feedback.textContent="정답이에요. "+lesson.why;
     answers.querySelectorAll("button").forEach(x=>x.disabled=true);
     const next=make("button",index<8?"다음 단원 →":"학습 지도로 →","linux-next");next.onclick=()=>{if(index===8){location.href="/linux-home.html?tab=learn";return;}if(!saveStage(0,index+1))return;show();window.scrollTo(0,0);};feedback.after(next);
