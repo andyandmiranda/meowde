@@ -5,7 +5,8 @@ const params=new URLSearchParams(location.search);
 const subject=['linux','ml'].includes(params.get('subject'))?params.get('subject'):'python';
 const linux=subject==='linux',ml=subject==='ml',course=linux?'Linux 기초':ml?'ML 첫걸음':'Python 기초';
 const status=document.getElementById('status'),link=document.getElementById('link');
-const inviteURL=new URL('/together.html',location.origin);
+// The iOS app runs at a private app origin, so its invitations use the public web address.
+const inviteURL=new URL('/together.html',window.MEOWDE_PUBLIC_ORIGIN||location.origin);
 inviteURL.searchParams.set('invite','1');
 if(subject!=='python')inviteURL.searchParams.set('subject',subject);
 document.querySelector('.meowde-shell-subject').value=subject;

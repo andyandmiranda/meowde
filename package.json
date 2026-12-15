@@ -27,13 +27,27 @@
     "test:browser": "playwright test",
     "validate:lesson-quality": "node tools/validate-lesson-quality.js",
     "validate:python-lab": "node tools/validate-python-lab.js",
-    "test:python-lab": "node tests/python-lab.browser.cjs"
+    "test:python-lab": "node tests/python-lab.browser.cjs",
+    "native:web": "node tools/native/build-native-web.cjs",
+    "native:sync": "node tools/native/build-native-web.cjs && cap sync ios",
+    "validate:native": "node --test native/tests/build-native-web.test.cjs",
+    "test:native": "playwright test -c native/playwright.native.config.cjs",
+    "ios:assets": "python3 tools/native/generate-ios-assets.py"
   },
   "engines": {
     "node": ">=20"
   },
   "devDependencies": {
-    "playwright": "1.62.1"
+    "@capacitor/cli": "9.2.0",
+    "@capacitor/core": "9.2.0",
+    "@capacitor/haptics": "9.0.0",
+    "@capacitor/ios": "9.2.0",
+    "@capacitor/local-notifications": "9.0.0",
+    "@capacitor/share": "9.0.2",
+    "@capacitor/splash-screen": "9.0.2",
+    "@capacitor/status-bar": "9.0.2",
+    "playwright": "1.62.1",
+    "pyodide": "0.28.0"
   },
   "packageManager": "pnpm@11.25.0"
 }

@@ -1,0 +1,27 @@
+{
+  "appId": "com.amisos.meowde",
+  "appName": "Meowde",
+  "webDir": "native-web",
+  "loggingBehavior": "debug",
+  "ios": {
+    "scheme": "Meowde",
+    "contentInset": "always",
+    "backgroundColor": "#fff8fb",
+    "preferredContentMode": "mobile",
+    "limitsNavigationsToAppBoundDomains": false
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 600,
+      "launchAutoHide": true,
+      "backgroundColor": "#fff8fb",
+      "showSpinner": false
+    },
+    "LocalNotifications": {
+      "presentationOptions": [
+        "banner",
+        "sound"
+      ]
+    }
+  }
+}
