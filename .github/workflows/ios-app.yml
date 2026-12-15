@@ -107,14 +107,14 @@ jobs:
           xcrun simctl boot "${{ steps.sim.outputs.udid }}"
           xcrun simctl bootstatus "${{ steps.sim.outputs.udid }}" -b
           xcrun simctl install booted build/Build/Products/Debug-iphonesimulator/App.app
-          # --console captures the app's stdout, where Capacitor prints WebView console messages.
-          (xcrun simctl launch --console booted com.amisos.meowde > artifacts/simulator/console.txt 2>&1 &)
-          for i in $(seq 1 24); do grep -q "MEOWDE_SELFTEST done\|MEOWDE_SELFTEST failed" artifacts/simulator/console.txt && break; sleep 5; done
+          # --console-pty captures the app's stdout, where Capacitor prints WebView console messages.
+          nohup xcrun simctl launch --console-pty --terminate-running-process booted com.amisos.meowde > artifacts/simulator/console.txt 2>&1 &
+          for i in $(seq 1 24); do grep -qE "MEOWDE_SELFTEST (done|failed)" artifacts/simulator/console.txt && break; sleep 5; done
           xcrun simctl io booted screenshot artifacts/simulator/home.png
-          echo "---- app console ----"; grep -E "MEOWDE_SELFTEST|\[error\]|Loading app" artifacts/simulator/console.txt || true
-          grep -q "MEOWDE_SELFTEST done ok" artifacts/simulator/console.txt
-          xcrun simctl spawn booted log show --last 2m --predicate 'process == "App"' --style compact > artifacts/simulator/app-log.txt || true
-          grep -iE "error|failed|exception" artifacts/simulator/app-log.txt | head -n 40 || true
+          xcrun simctl spawn booted log show --last 3m --predicate 'process == "App"' --style compact > artifacts/simulator/app-log.txt || true
+          echo "---- app console (last 60 lines) ----"; tail -n 60 artifacts/simulator/console.txt || true
+          echo "---- self-check lines in system log ----"; grep -E "MEOWDE_SELFTEST" artifacts/simulator/app-log.txt | tail -n 20 || true
+          cat artifacts/simulator/console.txt artifacts/simulator/app-log.txt | grep -q "MEOWDE_SELFTEST done ok"
       - name: Upload simulator evidence
         if: always()
         uses: actions/upload-artifact@v4
