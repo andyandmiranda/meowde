@@ -114,7 +114,7 @@ jobs:
           xcrun simctl spawn booted log show --last 3m --predicate 'process == "App"' --style compact > artifacts/simulator/app-log.txt || true
           echo "---- app console (last 60 lines) ----"; tail -n 60 artifacts/simulator/console.txt || true
           echo "---- self-check lines in system log ----"; grep -E "MEOWDE_SELFTEST" artifacts/simulator/app-log.txt | tail -n 20 || true
-          cat artifacts/simulator/console.txt artifacts/simulator/app-log.txt | grep -q "MEOWDE_SELFTEST done ok"
+          grep -q "MEOWDE_SELFTEST done ok" artifacts/simulator/console.txt artifacts/simulator/app-log.txt
       - name: Upload simulator evidence
         if: always()
         uses: actions/upload-artifact@v4
