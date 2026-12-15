@@ -134,8 +134,22 @@
     else if (node.textContent === "Records are saved in this browser.") node.textContent = "Records are saved on this device.";
   }
 
+  // The app shows only subjects people can study now; unfinished ones stay on the website.
+  var PENDING = /준비 중|coming soon/i;
+  function hidePending(root) {
+    root.querySelectorAll("select option[disabled]").forEach(function (option) {
+      if (PENDING.test(option.textContent)) option.remove();
+    });
+    root.querySelectorAll(".course.pending").forEach(function (card) { card.remove(); });
+    root.querySelectorAll(".meowde-subject-page > p").forEach(function (node) {
+      if (node.textContent.indexOf("아직 없는 수업은 준비 중이라고 표시해요") !== -1) node.textContent = "과목을 골라 바로 배워요. 과목을 이동해도 기존 진도는 따로 유지돼요.";
+      else if (node.textContent.indexOf("준비 중인 과목은 시작 버튼이 없으며") !== -1) node.textContent = "학습 기록은 과목별로 이 기기에 저장돼요.";
+    });
+  }
+
   function scan(root) {
     if (!root || root.nodeType !== 1) return;
+    hidePending(root);
     if (root.matches(".feedback")) feedbackHaptic(root);
     root.querySelectorAll(".feedback").forEach(feedbackHaptic);
     var settings = root.matches("details.my-settings") ? root : root.querySelector("details.my-settings");

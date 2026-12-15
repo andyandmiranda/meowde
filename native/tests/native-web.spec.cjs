@@ -17,7 +17,7 @@ function nativeBridgeStub(){
 // Store screenshots may load the web font the installed app also loads when online.
 async function offline(page,allow=[]){
  const blocked=[];
- await page.route('**/*',route=>{const url=new URL(route.request().url());if(url.hostname==='127.0.0.1'||allow.includes(url.hostname))return route.continue();blocked.push(url.hostname);return route.abort();});
+ await page.route('**/*',route=>{const url=new URL(route.request().url());if(url.hostname==='127.0.0.1'||allow.includes(url.hostname))return route.continue();blocked.push(url.href);return route.abort();});
  return blocked;
 }
 
@@ -57,7 +57,8 @@ test.describe('bundled iOS content',()=>{
   await page.locator('#code-editor').fill('print("야옹")');
   await page.locator('.lesson-foot .btn').click();
   await expect(page.locator('.feedback.ok')).toBeVisible({timeout:90000});
-  expect(blocked.filter(host=>host.includes('jsdelivr'))).toEqual([]);
+  // Fonts may fall back offline; the Python runtime must never come from the network.
+  expect(blocked.filter(url=>url.includes('pyodide'))).toEqual([]);
  });
 
  test('Python Lab packages load offline',async({page})=>{
@@ -92,6 +93,21 @@ test.describe('bundled iOS content',()=>{
   await expect(page.locator('#link')).toHaveValue('https://meowde.vercel.app/together.html?invite=1');
   await page.locator('#share').click();
   expect(await page.evaluate(()=>window.__native.shared.url)).toBe('https://meowde.vercel.app/together.html?invite=1');
+ });
+
+ test('unfinished subjects are hidden in the app',async({page})=>{
+  await page.addInitScript(nativeBridgeStub);
+  await offline(page);
+  await openApp(page);
+  await expect(page.locator('.meowde-root-subject option')).not.toHaveCount(0);
+  await expect(page.locator('select option',{hasText:'준비 중'})).toHaveCount(0);
+  await page.goto('/subjects.html');
+  await expect(page.locator('.course').first()).toBeVisible();
+  await expect(page.locator('.course.pending')).toHaveCount(0);
+  await expect(page.locator('main')).not.toContainText('준비 중');
+  await page.goto('/python-lab.html');
+  await expect(page.locator('.meowde-shell-subject option')).not.toHaveCount(0);
+  await expect(page.locator('select option',{hasText:'준비 중'})).toHaveCount(0);
  });
 });
 
