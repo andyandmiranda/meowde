@@ -142,6 +142,11 @@ async function build({ withWheels }) {
     }
     if (text !== before) fs.writeFileSync(file, text);
   }
+  if (process.env.MEOWDE_NATIVE_SELFTEST === '1') {
+    fs.copyFileSync(path.join(ROOT, 'native', 'native-selftest.js'), path.join(OUT, 'assets', 'native-selftest.js'));
+    const appShell = path.join(OUT, APP_SHELL);
+    fs.writeFileSync(appShell, replaceOnce(fs.readFileSync(appShell, 'utf8'), SHELL_SCRIPT, SHELL_SCRIPT + '<script src="/assets/native-selftest.js"></script>', APP_SHELL));
+  }
   if (cdnRewrites < 3) throw new Error(`Expected at least 3 Pyodide CDN references to rewrite, found ${cdnRewrites}`);
   stampBuild(path.join(OUT, 'assets', 'tester-report.js'));
   const pyodide = await bundlePyodide(withWheels);

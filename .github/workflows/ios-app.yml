@@ -76,7 +76,9 @@ jobs:
           version: 11.25.0
       - name: Install pinned dependencies
         run: pnpm install --frozen-lockfile --ignore-scripts
-      - name: Build the app bundle and sync the Xcode project
+      - name: Build the app bundle with the CI self-check and sync the Xcode project
+        env:
+          MEOWDE_NATIVE_SELFTEST: "1"
         run: pnpm native:sync
       - name: Show Xcode version
         run: xcodebuild -version
@@ -105,9 +107,12 @@ jobs:
           xcrun simctl boot "${{ steps.sim.outputs.udid }}"
           xcrun simctl bootstatus "${{ steps.sim.outputs.udid }}" -b
           xcrun simctl install booted build/Build/Products/Debug-iphonesimulator/App.app
-          xcrun simctl launch booted com.amisos.meowde
-          sleep 25
+          # --console captures the app's stdout, where Capacitor prints WebView console messages.
+          (xcrun simctl launch --console booted com.amisos.meowde > artifacts/simulator/console.txt 2>&1 &)
+          for i in $(seq 1 24); do grep -q "MEOWDE_SELFTEST done\|MEOWDE_SELFTEST failed" artifacts/simulator/console.txt && break; sleep 5; done
           xcrun simctl io booted screenshot artifacts/simulator/home.png
+          echo "---- app console ----"; grep -E "MEOWDE_SELFTEST|\[error\]|Loading app" artifacts/simulator/console.txt || true
+          grep -q "MEOWDE_SELFTEST done ok" artifacts/simulator/console.txt
           xcrun simctl spawn booted log show --last 2m --predicate 'process == "App"' --style compact > artifacts/simulator/app-log.txt || true
           grep -iE "error|failed|exception" artifacts/simulator/app-log.txt | head -n 40 || true
       - name: Upload simulator evidence

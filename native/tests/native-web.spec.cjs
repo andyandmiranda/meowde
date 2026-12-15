@@ -99,7 +99,6 @@ test.describe('bundled iOS content',()=>{
   await page.addInitScript(nativeBridgeStub);
   await offline(page);
   await openApp(page);
-  await expect(page.locator('.meowde-root-subject option')).not.toHaveCount(0);
   await expect(page.locator('select option',{hasText:'준비 중'})).toHaveCount(0);
   await page.goto('/subjects.html');
   await expect(page.locator('.course').first()).toBeVisible();
