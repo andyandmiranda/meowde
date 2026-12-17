@@ -234,22 +234,5 @@
   document.title='Meowde v4.13 — Mobile UX Refresh';
   window.__MEOWDE_VERSION__='4.13-coach-learning-styles';
   if(S.screen==='lesson'&&hasLessonProgress())renderLesson();
-  // Leave the screen this page load opened (?tab=my or ?tab=map) as it is: repainting Home here made My and Learn flash Home first,
-  // and repainting My or the map here showed a half-enhanced screen that the release loader then redraws.
-  else if(S.screen==='room'||S.screen==='map'){
-    // The release loader draws the requested tab once the core enhancements are in ("core-ready").
-    // Until then, later scripts redraw My or the map with half-loaded data, so keep #app hidden; a timer makes sure it always shows.
-    const root=document.documentElement;
-    if(root.dataset.enhancementLoader!=='core-ready'&&!document.getElementById('meowde-entry-pending-style')){
-      const style=document.createElement('style');style.id='meowde-entry-pending-style';
-      style.textContent='html[data-entry-pending="1"] #app{visibility:hidden}';
-      document.head.appendChild(style);
-      root.dataset.entryPending='1';
-      const reveal=()=>{delete root.dataset.entryPending;observer.disconnect();};
-      const observer=new MutationObserver(()=>{if(root.dataset.enhancementLoader==='core-ready')reveal();});
-      observer.observe(root,{attributes:true,attributeFilter:['data-enhancement-loader']});
-      setTimeout(reveal,4000);
-    }
-  }
   else renderHome();
 })();
