@@ -37,28 +37,35 @@ load();render();$('again').onclick=()=>{const previous=[state.current,state.stag
 </script><script>
 (function(){
  const q=new URLSearchParams(location.search),requested=units.findIndex(u=>u.id===q.get('unit'));
+ // Tab screens follow the saved Python language, the same rule the shared shell uses. Lesson text inside a unit is still Korean.
+ const en=(()=>{try{return JSON.parse(localStorage.getItem('meowde-v410-state')||'{}').lang==='en'}catch{return false}})(),tr=(ko,english)=>en?english:ko;
+ const titleEn={map:'The big picture',tensor:'Data and tensors',network:'Neural networks and neurons',activation:'Activation functions',forward:'Forward pass and prediction',loss:'Loss functions',backprop:'Gradients and backpropagation',optimizer:'Optimizers and learning rate',loop:'Training loop',batch:'Batches and epochs',split:'Train, validation and test',overfit:'Overfitting and underfitting',gpu:'CPU and GPU',colab:'Colab GPU setup',save:'Why save a model',load:'Save, load and predict again',drive:'Keeping work in Google Drive'};
+ const unitTitle=u=>en&&titleEn[u.id]?titleEn[u.id]:u.title,progressText=()=>tr($('progress-label').textContent,state.completed.size+' / '+units.length+' units done');
  const tab=['home','learn','deepen','my'].includes(q.get('tab'))?q.get('tab'):(q.has('unit')?'learn':'home');
  const lesson=$('lesson'),finish=$('finish'),map=$('units').parentElement;
  if(tab==='learn'&&requested>=0){
   if(state.current!==requested){state.current=requested;state.stage=state.completed.has(units[requested].id)?3:0;render();}
   map.hidden=true;
-  const back=el('a','secondary','← 학습 지도로');back.href='/deep-learning.html?tab=learn';lesson.before(back);
+  const back=el('a','secondary',tr('← 학습 지도로','← Back to learning map'));back.href='/deep-learning.html?tab=learn';lesson.before(back);
   return;
  }
  lesson.hidden=true;finish.hidden=true;
  if(tab==='learn'){
-  document.querySelector('main>h1').textContent='딥러닝 학습 지도';
+  if(en)document.documentElement.lang='en';
+  document.querySelector('main>h1').textContent=tr('딥러닝 학습 지도','Deep learning map');
+  if(en){const sub=document.querySelector('main>h1+p');if(sub)sub.textContent='The big picture → Tensors → Neural networks → Training loop → GPU and Colab → Save and predict again · 17 units. Lessons are in Korean for now.';}
   map.classList.remove('card');
   $('units').className='md-path-host';
-  $('units').innerHTML=MeowdeSurface.path(units.map((u,i)=>({title:u.title,number:i+1,done:state.completed.has(u.id),current:!state.completed.has(u.id)&&i===state.current,ariaLabel:u.title+(state.legacyDone.has(u.id)&&!state.completed.has(u.id)?' · 기존 기록':''),href:'/deep-learning.html?tab=learn&unit='+encodeURIComponent(u.id)})));
+  $('units').innerHTML=MeowdeSurface.path(units.map((u,i)=>({title:unitTitle(u),number:i+1,done:state.completed.has(u.id),current:!state.completed.has(u.id)&&i===state.current,ariaLabel:unitTitle(u)+(state.legacyDone.has(u.id)&&!state.completed.has(u.id)?tr(' · 기존 기록',' · earlier record'):''),href:'/deep-learning.html?tab=learn&unit='+encodeURIComponent(u.id)})));
   return;
  }
  map.hidden=true;
+ if(en)document.documentElement.lang='en';
  const panel=el('section','md-subject-overview');
  const title=document.querySelector('main>h1'),description=document.querySelector('main>h1+p');if(title)title.hidden=true;if(description)description.hidden=true;
- if(tab==='home')panel.innerHTML=MeowdeSurface.home({today:'오늘 학습',title:units[state.current].title,copy:'17개 입문 단원을 이해·적용·회상으로 공부해요.',primary:{label:'학습 이어하기 →',href:'/deep-learning.html?tab=learn&unit='+encodeURIComponent(units[state.current].id)},map:{label:'학습 지도 보기',href:'/deep-learning.html?tab=learn'},course:{kicker:'현재 과정',title:'딥러닝 첫걸음',copy:$('progress-label').textContent,progress:{done:state.completed.size,total:units.length},actions:[{label:'학습 지도',href:'/deep-learning.html?tab=learn'}]},practice:{kicker:'준비 중',title:'심화 학습',copy:'실제 모델 훈련과 심화 실습은 아직 제공하지 않아요.'}});
- else if(tab==='my')panel.innerHTML=MeowdeSurface.my({title:'마이',copy:'딥러닝 학습 기록',progress:{title:'학습 진도',copy:$('progress-label').textContent,progress:{done:state.completed.size,total:units.length},actions:[{label:'학습 지도 보기 →',href:'/deep-learning.html?tab=learn'}]}});
- else panel.innerHTML=MeowdeSurface.deepen({title:'딥러닝 심화',copy:'실제 모델 훈련과 심화 실습은 아직 제공하지 않아요.',resume:{title:'딥러닝 첫걸음',copy:'기존 17개 입문 단원을 학습할 수 있어요.',actions:[{label:'학습 지도 보기 →',href:'/deep-learning.html?tab=learn'}]}});
+ if(tab==='home')panel.innerHTML=MeowdeSurface.home({today:tr('오늘 학습','Today'),title:unitTitle(units[state.current]),copy:tr('17개 입문 단원을 이해·적용·회상으로 공부해요.','Study 17 intro units by understanding, applying and recalling each one. Lessons are in Korean for now.'),primary:{label:tr('학습 이어하기 →','Resume learning →'),href:'/deep-learning.html?tab=learn&unit='+encodeURIComponent(units[state.current].id)},map:{label:tr('학습 지도 보기','View learning map'),href:'/deep-learning.html?tab=learn'},course:{kicker:tr('현재 과정','Current course'),title:tr('딥러닝 첫걸음','Deep Learning First Steps'),copy:progressText(),progress:{done:state.completed.size,total:units.length},actions:[{label:tr('학습 지도','Learning map'),href:'/deep-learning.html?tab=learn'}]},practice:{kicker:tr('준비 중','Coming soon'),title:tr('심화 학습','Deepen learning'),copy:tr('실제 모델 훈련과 심화 실습은 아직 제공하지 않아요.','Real model training and advanced practice are not available yet.')}});
+ else if(tab==='my')panel.innerHTML=MeowdeSurface.my({title:tr('마이','My'),copy:tr('딥러닝 학습 기록','Your deep learning records'),progress:{title:tr('학습 진도','Progress'),copy:progressText(),progress:{done:state.completed.size,total:units.length},actions:[{label:tr('학습 지도 보기 →','View learning map →'),href:'/deep-learning.html?tab=learn'}]}});
+ else panel.innerHTML=MeowdeSurface.deepen({title:tr('딥러닝 심화','Deep Learning Deepen'),copy:tr('실제 모델 훈련과 심화 실습은 아직 제공하지 않아요.','Real model training and advanced practice are not available yet.'),resume:{title:tr('딥러닝 첫걸음','Deep Learning First Steps'),copy:tr('기존 17개 입문 단원을 학습할 수 있어요.','You can study the existing 17 intro units.'),actions:[{label:tr('학습 지도 보기 →','View learning map →'),href:'/deep-learning.html?tab=learn'}]}});
  map.before(panel);
 })();
 </script><script src="/assets/app-shell-icons.js?v=1"></script><script src="/assets/meowde-subject-selector.js?v=2"></script><script src="/assets/meowde-unified-app-shell.js?v=7"></script></body></html>
