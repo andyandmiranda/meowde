@@ -72,8 +72,8 @@ test("Five global tabs keep the same physical order on every screen",async({page
   await page.goto(base+"/");
   await page.waitForFunction(()=>document.documentElement.dataset.enhancementLoader==="ordered");
   for(const tab of ["홈","학습"]){
-    await page.getByRole("button",{name:tab,exact:true}).last().click();
-    const labels=await page.locator(".tabbar[data-phase1-navigation='five-tabs'] button").evaluateAll(nodes=>nodes.map(el=>el.getAttribute("aria-label")));
+    await page.getByRole("navigation",{name:"메인 메뉴"}).getByRole("link",{name:tab,exact:true}).click();
+    const labels=await page.locator(".meowde-unified-tabs .meowde-unified-tab").evaluateAll(nodes=>nodes.map(el=>el.getAttribute("aria-label")));
     expect(labels).toEqual(expected);
   }
   await page.goto(base+"/python-lab.html#values/challenge");
