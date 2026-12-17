@@ -5,8 +5,8 @@ test.use({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
 test("focused 12-unit lesson from home through graded levels, saved resume and completion",async({page})=>{
  const errors=[];page.on("pageerror",e=>errors.push(e.message));
  await page.goto(base+"/linux-home.html");
- await expect(page.locator(".linux-home-card .primary")).toHaveCount(1);
- const entry=page.locator(".linux-home-card .primary");
+ await expect(page.locator(".md-hero .md-action-primary")).toHaveCount(1);
+ const entry=page.locator(".md-hero .md-action-primary");
  await expect(entry).toBeVisible();
  await expect(entry).toHaveAttribute("href","/linux-course.html?unit=1");
  await entry.click();

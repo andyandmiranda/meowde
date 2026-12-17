@@ -62,7 +62,7 @@ test("Canonical Home, Learn and Review do not inject duplicate Python lab CTA",a
   await page.goto(base+"/");
   await page.waitForFunction(()=>document.documentElement.dataset.enhancementLoader==="ordered");
   for(const tab of ["홈","학습"]){
-    await page.getByRole("button",{name:tab,exact:true}).last().click();
+    await page.getByRole("navigation",{name:"메인 메뉴"}).getByRole("link",{name:tab,exact:true}).click();
     await expect(page.locator("#python-lab-entry")).toHaveCount(0);
     await expect(page.locator(".meowde-unified-tabs [aria-label='심화']")).toHaveCount(1);
   }
