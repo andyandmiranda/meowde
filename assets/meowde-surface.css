@@ -46,3 +46,5 @@ main.md-overview-host>.md-subject-overview{margin:0;padding:0}
 .md-practice-row{display:grid;grid-template-columns:36px minmax(0,1fr) auto;align-items:center;gap:10px;padding:10px;border:1px solid #eee7ec;border-radius:15px;background:#fff;color:#38343a}
 .md-practice-row>span{font-weight:800;color:#80556a}.md-practice-row strong,.md-practice-row small{display:block}.md-practice-row small{color:#716877;font-size:12px}.md-practice-row .md-action{display:grid;place-items:center;min-height:44px;min-width:44px;border-radius:12px;color:#80556a;text-decoration:none;background:#faf5f7}
 .md-deepen details{padding:12px 14px;border:1px solid #eee7ec;border-radius:15px}.md-deepen details nav{display:grid;gap:8px;padding:8px 0}.md-deepen details a{min-height:44px;display:flex;align-items:center;color:#80556a}
+
+.md-home-links{display:flex;justify-content:center;margin:14px 0 4px}.md-home-links a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;color:#80556a;font:750 14px/1.35 system-ui,-apple-system,sans-serif;text-decoration:none}
