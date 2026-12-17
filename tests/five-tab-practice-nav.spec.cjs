@@ -270,7 +270,7 @@ test('Linux corrupt practice session is preserved instead of overwritten',async(
 });
 
 test('Linux quiz feedback explains an error and keeps retry in the same flow',async({page})=>{
- await page.goto(base+'/linux-crash-course.html');await page.getByRole('button',{name:'예제 보기 →'}).click();await page.getByRole('button',{name:'직접 연습하기 →'}).click();const input=page.getByRole('textbox',{name:'연습 명령어'});await input.fill(await input.getAttribute('placeholder'));await page.getByRole('button',{name:'명령어 확인'}).click();await page.getByRole('button',{name:'도전 문제 풀기 →'}).click();await page.locator('#lesson .answers button').nth(1).click();
+ await page.goto(base+'/linux-crash-course.html');await page.getByRole('button',{name:'예제 보기 →'}).click();await page.getByRole('button',{name:'직접 연습하기 →'}).click();const input=page.getByRole('textbox',{name:'연습 명령어'});await input.fill(await input.getAttribute('placeholder'));await page.getByRole('button',{name:'명령어 확인'}).click();await page.getByRole('button',{name:'도전 문제 풀기 →'}).click();await page.locator('#lesson .answers').getByRole('button',{name:'ps',exact:true}).click();
  await expect(page.locator('.linux-feedback.bad')).toContainText('ps는');await expect(page.locator('#lesson .answers button').first()).toBeEnabled();
 });
 

@@ -62,12 +62,12 @@ test('release scope: ML storage quota denial cannot mark completed until success
   window.__restoreML=()=>{Storage.prototype.setItem=original};
   Storage.prototype.setItem=function(name,value){if(name===k)throw new DOMException('quota','QuotaExceededError');return original.call(this,name,value)};
  },key);
- await page.locator('#lesson .choices button').nth(1).click();
+ await page.locator('#lesson .choices button').nth(await page.evaluate(()=>window.MeowdeMLFoundations.units[0].answer)).click();
  await expect(page.locator('#storage-status')).toContainText('저장 공간');
  await expect(page.locator('#units button').first()).not.toContainText('✓');
  expect(await page.evaluate(k=>localStorage.getItem(k),key)).toBeNull();
  await page.evaluate(()=>window.__restoreML());
- await page.locator('#lesson .choices button').nth(1).click();
+ await page.locator('#lesson .choices button').nth(await page.evaluate(()=>window.MeowdeMLFoundations.units[0].answer)).click();
  await expect(page.locator('#units button').first()).toContainText('✓');
  expect(await page.evaluate(k=>JSON.parse(localStorage.getItem(k)).done,key)).toEqual(['linear']);
 });
@@ -76,7 +76,7 @@ test('release scope: ML corrupt saved JSON is not overwritten by a correct answe
  await page.addInitScript(({key,broken})=>localStorage.setItem(key,broken),{key,broken});
  await page.goto(base+'/ml-foundations.html');
  await expect(page.locator('#storage-status')).toContainText('원본을 덮어쓰지 않습니다');
- await page.locator('#lesson .choices button').nth(1).click();
+ await page.locator('#lesson .choices button').nth(await page.evaluate(()=>window.MeowdeMLFoundations.units[0].answer)).click();
  expect(await page.evaluate(k=>localStorage.getItem(k),key)).toBe(broken);
  await expect(page.locator('#units button').first()).not.toContainText('✓');
 });
