@@ -101,6 +101,8 @@
   }
 
   function isStandalone() {
+    // The iOS app shell is already installed, so it never shows web install prompts.
+    if (window.Capacitor && typeof window.Capacitor.isNativePlatform === "function" && window.Capacitor.isNativePlatform()) return true;
     return window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
   }
 

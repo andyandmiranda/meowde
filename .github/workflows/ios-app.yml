@@ -1,0 +1,177 @@
+name: iOS app
+
+# Builds the Meowde iOS app shell (Capacitor) from the same web files.
+# - native-web: offline bundle checks in Chromium and App Store screenshots.
+# - ios-simulator: compiles the Xcode project with no signing and opens the app
+#   in an iOS Simulator to prove the bundled content loads in WebKit.
+# - testflight: manual only. Uploads a signed build to App Store Connect when the
+#   owner has added the App Store Connect API key secrets. It never submits for review.
+
+on:
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+    inputs:
+      upload_to_testflight:
+        description: "Upload a signed build to TestFlight (needs App Store Connect secrets)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ios-app-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  native-web:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11.25.0
+      - name: Install pinned dependencies
+        run: pnpm install --frozen-lockfile --ignore-scripts
+      - name: Check the native bundle builder
+        run: pnpm validate:native
+      - name: Build the offline app bundle with Python Lab packages
+        run: node tools/native/build-native-web.cjs
+      - name: Install Chromium and Korean fonts
+        run: |
+          pnpm exec playwright install --with-deps chromium
+          sudo apt-get install -y fonts-noto-cjk
+      - name: Verify the bundled app works with no network
+        env:
+          MEOWDE_NATIVE_WHEELS: "1"
+        run: pnpm test:native
+      - name: Capture App Store screenshots (6.9-inch, Korean and English)
+        env:
+          MEOWDE_STORE_SCREENSHOTS: "1"
+        run: pnpm test:native
+      - name: Upload screenshots and diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: app-store-screenshots
+          path: artifacts/
+          retention-days: 14
+
+  ios-simulator:
+    runs-on: macos-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11.25.0
+      - name: Install pinned dependencies
+        run: pnpm install --frozen-lockfile --ignore-scripts
+      - name: Build the app bundle with the CI self-check and sync the Xcode project
+        env:
+          MEOWDE_NATIVE_SELFTEST: "1"
+        run: pnpm native:sync
+      - name: Show Xcode version
+        run: xcodebuild -version
+      - name: Pick an iPhone simulator
+        id: sim
+        shell: bash
+        run: |
+          UDID=$(xcrun simctl list devices available -j | python3 -c '
+          import json,sys
+          devices=json.load(sys.stdin)["devices"]
+          phones=[d for runtime,items in devices.items() if "iOS" in runtime for d in items if d["name"].startswith("iPhone")]
+          phones.sort(key=lambda d:("Pro Max" not in d["name"],d["name"]),reverse=False)
+          print(phones[0]["udid"])')
+          echo "udid=$UDID" >> "$GITHUB_OUTPUT"
+          xcrun simctl list devices | grep "$UDID"
+      - name: Compile for the simulator (no signing)
+        run: |
+          xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Debug \
+            -destination "id=${{ steps.sim.outputs.udid }}" -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO build | tail -n 40
+          test -d build/Build/Products/Debug-iphonesimulator/App.app
+      - name: Launch in the simulator and take screenshots
+        shell: bash
+        run: |
+          mkdir -p artifacts/simulator
+          xcrun simctl boot "${{ steps.sim.outputs.udid }}"
+          xcrun simctl bootstatus "${{ steps.sim.outputs.udid }}" -b
+          xcrun simctl install booted build/Build/Products/Debug-iphonesimulator/App.app
+          # --console-pty captures the app's stdout, where Capacitor prints WebView console messages.
+          nohup xcrun simctl launch --console-pty --terminate-running-process booted com.amisos.meowde > artifacts/simulator/console.txt 2>&1 &
+          for i in $(seq 1 24); do grep -qE "MEOWDE_SELFTEST (done|failed)" artifacts/simulator/console.txt && break; sleep 5; done
+          xcrun simctl io booted screenshot artifacts/simulator/home.png
+          xcrun simctl spawn booted log show --last 3m --predicate 'process == "App"' --style compact > artifacts/simulator/app-log.txt || true
+          echo "---- app console (last 60 lines) ----"; tail -n 60 artifacts/simulator/console.txt || true
+          echo "---- self-check lines in system log ----"; grep -E "MEOWDE_SELFTEST" artifacts/simulator/app-log.txt | tail -n 20 || true
+          grep -q "MEOWDE_SELFTEST done ok" artifacts/simulator/console.txt artifacts/simulator/app-log.txt
+      - name: Upload simulator evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ios-simulator
+          path: artifacts/simulator/
+          retention-days: 14
+
+  testflight:
+    if: github.event_name == 'workflow_dispatch' && inputs.upload_to_testflight
+    needs: [native-web, ios-simulator]
+    runs-on: macos-latest
+    timeout-minutes: 45
+    env:
+      ASC_KEY_ID: ${{ secrets.APP_STORE_CONNECT_KEY_ID }}
+      ASC_ISSUER_ID: ${{ secrets.APP_STORE_CONNECT_ISSUER_ID }}
+      ASC_KEY_P8: ${{ secrets.APP_STORE_CONNECT_API_KEY_P8 }}
+      TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+    steps:
+      - name: Check App Store Connect secrets
+        shell: bash
+        run: |
+          for name in ASC_KEY_ID ASC_ISSUER_ID ASC_KEY_P8 TEAM_ID; do
+            if [ -z "${!name}" ]; then echo "Missing secret for $name. See docs/app-store/release-checklist.md"; exit 1; fi
+          done
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11.25.0
+      - name: Install pinned dependencies
+        run: pnpm install --frozen-lockfile --ignore-scripts
+      - name: Build the app bundle and sync the Xcode project
+        run: pnpm native:sync
+      - name: Archive and upload to App Store Connect
+        shell: bash
+        run: |
+          KEY_PATH="$RUNNER_TEMP/AuthKey.p8"
+          printf '%s' "$ASC_KEY_P8" > "$KEY_PATH"
+          cat > "$RUNNER_TEMP/ExportOptions.plist" <<PLIST
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0"><dict>
+            <key>method</key><string>app-store-connect</string>
+            <key>destination</key><string>upload</string>
+            <key>teamID</key><string>${TEAM_ID}</string>
+            <key>signingStyle</key><string>automatic</string>
+          </dict></plist>
+          PLIST
+          AUTH=(-allowProvisioningUpdates -authenticationKeyPath "$KEY_PATH" -authenticationKeyID "$ASC_KEY_ID" -authenticationKeyIssuerID "$ASC_ISSUER_ID")
+          xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Release \
+            -destination "generic/platform=iOS" -archivePath "$RUNNER_TEMP/Meowde.xcarchive" \
+            DEVELOPMENT_TEAM="$TEAM_ID" CURRENT_PROJECT_VERSION="${{ github.run_number }}" \
+            "${AUTH[@]}" archive | tail -n 40
+          xcodebuild -exportArchive -archivePath "$RUNNER_TEMP/Meowde.xcarchive" \
+            -exportOptionsPlist "$RUNNER_TEMP/ExportOptions.plist" -exportPath "$RUNNER_TEMP/export" \
+            "${AUTH[@]}" | tail -n 40
+          rm -f "$KEY_PATH"

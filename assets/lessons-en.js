@@ -41,12 +41,12 @@ window.MEOWDE_LESSONS_EN = [
         "prompt": "What order will these two lines print in?",
         "code": "print(\"first\")\nprint(\"second\")",
         "choices": [
-          "first\nsecond",
           "second\nfirst",
           "firstsecond",
+          "first\nsecond",
           "Error"
         ],
-        "answer": 0,
+        "answer": 2,
         "output": "first\nsecond",
         "hint": "Python runs from top to bottom.",
         "explain": "The first line runs before the second line."
@@ -117,12 +117,12 @@ window.MEOWDE_LESSONS_EN = [
         "prompt": "What will this code print?",
         "code": "print(\"Meow\")\nprint(\"de\")",
         "choices": [
-          "Meow\nde",
           "Meowde",
           "de\nMeow",
-          "Error"
+          "Error",
+          "Meow\nde"
         ],
-        "answer": 0,
+        "answer": 3,
         "output": "Meow\nde",
         "hint": "Two print calls create two lines.",
         "explain": "The first print and second print appear on separate lines."
@@ -304,11 +304,11 @@ window.MEOWDE_LESSONS_EN = [
         "code": "print(\"milk)",
         "choices": [
           "It prints milk",
-          "Error",
           "No output",
-          "It prints True"
+          "It prints True",
+          "Error"
         ],
-        "answer": 1,
+        "answer": 3,
         "output": "SyntaxError",
         "hint": "The closing quote is missing.",
         "explain": "The string never ends, so Python raises a syntax error."
@@ -319,12 +319,12 @@ window.MEOWDE_LESSONS_EN = [
         "prompt": "What will this code print?",
         "code": "print('cat')",
         "choices": [
-          "cat",
           "'cat'",
           "Error",
+          "cat",
           "CAT"
         ],
-        "answer": 0,
+        "answer": 2,
         "output": "cat",
         "hint": "Single quotes can make strings too.",
         "explain": "The quotes disappear when the string is printed."
@@ -396,12 +396,12 @@ window.MEOWDE_LESSONS_EN = [
         "prompt": "What will this code print?",
         "code": "print(3 + 4)",
         "choices": [
-          "7",
           "3 + 4",
           "34",
+          "7",
           "Error"
         ],
-        "answer": 0,
+        "answer": 2,
         "output": "7",
         "hint": "Without quotes, the expression is calculated.",
         "explain": "3 + 4 becomes 7 before it is printed."
@@ -489,12 +489,12 @@ window.MEOWDE_LESSONS_EN = [
         "prompt": "What will this code print?",
         "code": "print(2 + 3 * 4)",
         "choices": [
-          "14",
           "20",
+          "14",
           "24",
           "Error"
         ],
-        "answer": 0,
+        "answer": 1,
         "output": "14",
         "hint": "Multiply first.",
         "explain": "3 * 4 = 12, then 2 + 12 = 14."
@@ -582,12 +582,12 @@ window.MEOWDE_LESSONS_EN = [
         "prompt": "What will this code print?",
         "code": "name = \"Codenyang\"\nprint(name)",
         "choices": [
-          "Codenyang",
           "name",
           "\"Codenyang\"",
+          "Codenyang",
           "Error"
         ],
-        "answer": 0,
+        "answer": 2,
         "output": "Codenyang",
         "hint": "print(name) prints the value inside name.",
         "explain": "The string Codenyang is stored in name."
@@ -598,12 +598,12 @@ window.MEOWDE_LESSONS_EN = [
         "prompt": "What is the output?",
         "code": "city = \"Seoul\"\nprint(city)",
         "choices": [
-          "Seoul",
           "city",
           "서울",
+          "Seoul",
           "Error"
         ],
-        "answer": 0,
+        "answer": 2,
         "output": "Seoul",
         "hint": "Look at the stored value, not the variable name.",
         "explain": "city stores Seoul."
@@ -674,12 +674,12 @@ window.MEOWDE_LESSONS_EN = [
         "prompt": "What will this code print?",
         "code": "level = 1\nlevel = 3\nprint(level)",
         "choices": [
-          "3",
           "1",
           "4",
-          "Error"
+          "Error",
+          "3"
         ],
-        "answer": 0,
+        "answer": 3,
         "output": "3",
         "hint": "The same variable is assigned twice.",
         "explain": "level's latest value is 3."
@@ -690,12 +690,12 @@ window.MEOWDE_LESSONS_EN = [
         "prompt": "What is the output?",
         "code": "score = 10\nscore = score + 5\nprint(score)",
         "choices": [
-          "15",
           "10",
           "5",
-          "score"
+          "score",
+          "15"
         ],
-        "answer": 0,
+        "answer": 3,
         "output": "15",
         "hint": "The score on the right is the old value.",
         "explain": "Python adds 5 to the old score and stores the result again."
@@ -767,12 +767,12 @@ window.MEOWDE_LESSONS_EN = [
         "prompt": "What will this code print?",
         "code": "cat_age = 3\nprint(cat_age)",
         "choices": [
-          "3",
           "cat_age",
+          "3",
           "cat age",
           "Error"
         ],
-        "answer": 0,
+        "answer": 1,
         "output": "3",
         "hint": "It prints the stored value.",
         "explain": "cat_age stores the number 3."
@@ -783,12 +783,12 @@ window.MEOWDE_LESSONS_EN = [
         "prompt": "What happens here?",
         "code": "cat_age = 3\nprint(catage)",
         "choices": [
-          "Error",
           "3",
+          "Error",
           "catage",
           "None"
         ],
-        "answer": 0,
+        "answer": 1,
         "output": "NameError",
         "hint": "cat_age and catage are different names.",
         "explain": "Python cannot find a variable named catage."
@@ -859,12 +859,12 @@ window.MEOWDE_LESSONS_EN = [
         "prompt": "What will this code print?",
         "code": "name = \"Amy\"\nprint(\"Hi \" + name)",
         "choices": [
-          "Hi Amy",
           "HiAmy",
+          "Hi Amy",
           "Amy Hi",
           "Error"
         ],
-        "answer": 0,
+        "answer": 1,
         "output": "Hi Amy",
         "hint": "Notice the space inside \"Hi \".",
         "explain": "The string \"Hi \" is joined with the value of name."
@@ -967,12 +967,12 @@ window.MEOWDE_LESSONS_EN = [
         "prompt": "Where does the space come from?",
         "code": "name = \"Jieun\"\nprint(\"Hello\" + name)",
         "choices": [
-          "HelloJieun",
           "Hello Jieun",
+          "HelloJieun",
           "Hello name",
           "Error"
         ],
-        "answer": 0,
+        "answer": 1,
         "output": "HelloJieun",
         "hint": "No automatic space is added.",
         "explain": "The string Hello has no trailing space."
@@ -1044,11 +1044,11 @@ window.MEOWDE_LESSONS_EN = [
         "code": "print(\"hello)",
         "choices": [
           "Print hello",
-          "SyntaxError",
           "Print True",
+          "SyntaxError",
           "No output"
         ],
-        "answer": 1,
+        "answer": 2,
         "output": "SyntaxError",
         "hint": "The string never closes.",
         "explain": "The closing quote is missing."
@@ -1137,11 +1137,11 @@ window.MEOWDE_LESSONS_EN = [
         "code": "score = 10\nprint(scroe)",
         "choices": [
           "10",
-          "NameError",
           "scroe",
-          "No output"
+          "No output",
+          "NameError"
         ],
-        "answer": 1,
+        "answer": 3,
         "output": "NameError",
         "hint": "score and scroe differ.",
         "explain": "scroe was never created."
@@ -1152,12 +1152,12 @@ window.MEOWDE_LESSONS_EN = [
         "prompt": "What will this print?",
         "code": "Score = 7\nprint(Score)",
         "choices": [
-          "7",
           "Score",
           "score",
+          "7",
           "NameError"
         ],
-        "answer": 0,
+        "answer": 2,
         "output": "7",
         "hint": "The created and used names match.",
         "explain": "Score stores 7."
@@ -1228,12 +1228,12 @@ window.MEOWDE_LESSONS_EN = [
         "prompt": "What will this print?",
         "code": "print(5 > 2)",
         "choices": [
-          "True",
           "False",
           "5 > 2",
+          "True",
           "Error"
         ],
-        "answer": 0,
+        "answer": 2,
         "output": "True",
         "hint": "5 is greater than 2.",
         "explain": "The comparison is true."
@@ -1244,12 +1244,12 @@ window.MEOWDE_LESSONS_EN = [
         "prompt": "What is the result of this not-equal check?",
         "code": "print(3 != 3)",
         "choices": [
-          "False",
           "True",
           "3",
-          "Error"
+          "Error",
+          "False"
         ],
-        "answer": 0,
+        "answer": 3,
         "output": "False",
         "hint": "!= asks whether values differ.",
         "explain": "3 and 3 are not different."
@@ -1321,12 +1321,12 @@ window.MEOWDE_LESSONS_EN = [
         "prompt": "What will this print?",
         "code": "score = 90\nif score >= 80:\n    print(\"Pass\")",
         "choices": [
-          "Pass",
           "No output",
           "False",
-          "Error"
+          "Error",
+          "Pass"
         ],
-        "answer": 0,
+        "answer": 3,
         "output": "Pass",
         "hint": "90 >= 80 is True.",
         "explain": "The indented print runs."
@@ -1337,12 +1337,12 @@ window.MEOWDE_LESSONS_EN = [
         "prompt": "What happens when the condition is False?",
         "code": "score = 50\nif score >= 80:\n    print(\"Pass\")",
         "choices": [
-          "No output",
           "Pass",
           "50",
+          "No output",
           "Error"
         ],
-        "answer": 0,
+        "answer": 2,
         "output": "",
         "hint": "There is no else block.",
         "explain": "The condition is false, so nothing prints."
@@ -1414,12 +1414,12 @@ window.MEOWDE_LESSONS_EN = [
         "prompt": "What will this print?",
         "code": "score = 50\nif score >= 80:\n    print(\"Pass\")\nelse:\n    print(\"Try again\")",
         "choices": [
-          "Try again",
           "Pass",
+          "Try again",
           "Both",
           "Error"
         ],
-        "answer": 0,
+        "answer": 1,
         "output": "Try again",
         "hint": "50 >= 80 is False.",
         "explain": "The else block runs."
@@ -1430,12 +1430,12 @@ window.MEOWDE_LESSONS_EN = [
         "prompt": "If score is 90, what prints?",
         "code": "score = 90\nif score >= 80:\n    print(\"Pass\")\nelse:\n    print(\"Try again\")",
         "choices": [
-          "Pass",
           "Try again",
           "Both",
-          "Nothing"
+          "Nothing",
+          "Pass"
         ],
-        "answer": 0,
+        "answer": 3,
         "output": "Pass",
         "hint": "When if runs, else is skipped.",
         "explain": "Only the if block runs."
@@ -1524,12 +1524,12 @@ window.MEOWDE_LESSONS_EN = [
         "prompt": "What happens after the first True condition?",
         "code": "score = 95\nif score >= 90:\n    print(\"A\")\nelif score >= 80:\n    print(\"B\")",
         "choices": [
-          "A",
           "B",
+          "A",
           "A and B",
           "Nothing"
         ],
-        "answer": 0,
+        "answer": 1,
         "output": "A",
         "hint": "Only the first True block runs.",
         "explain": "The elif is skipped."
@@ -1602,12 +1602,12 @@ window.MEOWDE_LESSONS_EN = [
         "prompt": "What will this print?",
         "code": "age = 12\nhas_ticket = True\nif age >= 10 and has_ticket:\n    print(\"Enter\")",
         "choices": [
-          "Enter",
           "Nothing",
+          "Enter",
           "False",
           "Error"
         ],
-        "answer": 0,
+        "answer": 1,
         "output": "Enter",
         "hint": "Both sides are True.",
         "explain": "The whole and condition is True."
@@ -1618,12 +1618,12 @@ window.MEOWDE_LESSONS_EN = [
         "prompt": "What happens with or?",
         "code": "is_weekend = False\nis_holiday = True\nif is_weekend or is_holiday:\n    print(\"Day off\")",
         "choices": [
-          "Day off",
           "Nothing",
           "False",
+          "Day off",
           "Error"
         ],
-        "answer": 0,
+        "answer": 2,
         "output": "Day off",
         "hint": "or needs one True side.",
         "explain": "is_holiday is True."
@@ -1712,12 +1712,12 @@ window.MEOWDE_LESSONS_EN = [
         "prompt": "What happens without indentation?",
         "code": "ready = True\nif ready:\nprint(\"Go\")",
         "choices": [
-          "IndentationError",
           "Go",
           "Nothing",
+          "IndentationError",
           "False"
         ],
-        "answer": 0,
+        "answer": 2,
         "output": "IndentationError",
         "hint": "The line after if must be indented.",
         "explain": "Python cannot find the if block."
@@ -1789,12 +1789,12 @@ window.MEOWDE_LESSONS_EN = [
         "prompt": "What will this print?",
         "code": "items = [\"keyboard\", \"mouse\", \"laptop\"]\nprint(items[0])",
         "choices": [
-          "keyboard",
           "mouse",
+          "keyboard",
           "laptop",
           "0"
         ],
-        "answer": 0,
+        "answer": 1,
         "output": "keyboard",
         "hint": "Index 0 means the first item.",
         "explain": "items[0] pulls keyboard."
@@ -1805,12 +1805,12 @@ window.MEOWDE_LESSONS_EN = [
         "prompt": "What is the second item?",
         "code": "pets = [\"cat\", \"dog\", \"bird\"]\nprint(pets[1])",
         "choices": [
-          "dog",
           "cat",
           "bird",
-          "1"
+          "1",
+          "dog"
         ],
-        "answer": 0,
+        "answer": 3,
         "output": "dog",
         "hint": "Indexes start at 0.",
         "explain": "pets[1] is dog."
@@ -1882,12 +1882,12 @@ window.MEOWDE_LESSONS_EN = [
         "prompt": "Index check: What will this code print?",
         "code": "pets = [\"cat\", \"dog\", \"bird\"]\nprint(pets[1])",
         "choices": [
-          "dog",
           "No output",
+          "dog",
           "Error",
           "True"
         ],
-        "answer": 0,
+        "answer": 1,
         "output": "dog",
         "hint": "Indexes start at 0, so [1] is the second item.",
         "explain": "This code finally prints 'dog'."
@@ -1958,12 +1958,12 @@ window.MEOWDE_LESSONS_EN = [
         "prompt": "Append check: What will this code print?",
         "code": "snacks = []\nsnacks.append(\"milk\")\nprint(snacks[0])",
         "choices": [
-          "milk",
           "No output",
           "Error",
-          "True"
+          "True",
+          "milk"
         ],
-        "answer": 0,
+        "answer": 3,
         "output": "milk",
         "hint": "append() adds a value to the end of the list.",
         "explain": "This code finally prints 'milk'."
@@ -2035,12 +2035,12 @@ window.MEOWDE_LESSONS_EN = [
         "prompt": "For check: What will this code print?",
         "code": "for n in [1, 2, 3]:\n    print(n)",
         "choices": [
-          "1\n2\n3",
           "No output",
+          "1\n2\n3",
           "Error",
           "True"
         ],
-        "answer": 0,
+        "answer": 1,
         "output": "1\n2\n3",
         "hint": "for takes each value in the list one by one.",
         "explain": "This code finally prints '1\\n2\\n3'."
@@ -2111,12 +2111,12 @@ window.MEOWDE_LESSONS_EN = [
         "prompt": "Range check: What will this code print?",
         "code": "for n in range(3):\n    print(n)",
         "choices": [
-          "0\n1\n2",
           "No output",
           "Error",
-          "True"
+          "True",
+          "0\n1\n2"
         ],
-        "answer": 0,
+        "answer": 3,
         "output": "0\n1\n2",
         "hint": "range(3) produces 0, 1, 2 in order.",
         "explain": "This code finally prints '0\\n1\\n2'."
@@ -2342,12 +2342,12 @@ window.MEOWDE_LESSONS_EN = [
         "prompt": "Parameters check: What will this code print?",
         "code": "def hi(name):\n    print(\"Hi \" + name)\nhi(\"Mina\")",
         "choices": [
-          "Hi Mina",
           "No output",
           "Error",
-          "True"
+          "True",
+          "Hi Mina"
         ],
-        "answer": 0,
+        "answer": 3,
         "output": "Hi Mina",
         "hint": "Parameters in the parentheses pass values into the function.",
         "explain": "This code finally prints 'Hi Mina'."
@@ -2419,12 +2419,12 @@ window.MEOWDE_LESSONS_EN = [
         "prompt": "Return check: What will this code print?",
         "code": "def double(x):\n    return x * 2\nprint(double(4))",
         "choices": [
-          "8",
           "No output",
+          "8",
           "Error",
           "True"
         ],
-        "answer": 0,
+        "answer": 1,
         "output": "8",
         "hint": "return sends the result back out of the function.",
         "explain": "This code finally prints '8'."
@@ -2496,12 +2496,12 @@ window.MEOWDE_LESSONS_EN = [
         "prompt": "Project check: What will this code print?",
         "code": "name = \"Codenyang\"\nlevel = 3\nprint(name + \" Lv.\" + str(level))",
         "choices": [
-          "Codenyang Lv.3",
           "No output",
           "Error",
+          "Codenyang Lv.3",
           "True"
         ],
-        "answer": 0,
+        "answer": 2,
         "output": "Codenyang Lv.3",
         "hint": "Combine variables, string joining, and print in order.",
         "explain": "This code finally prints 'Codenyang Lv.3'."
@@ -2573,12 +2573,12 @@ window.MEOWDE_LESSONS_EN = [
         "prompt": "Boss check: What will this code print?",
         "code": "score = 100\nif score == 100:\n    print(\"CLEAR\")",
         "choices": [
-          "CLEAR",
           "No output",
+          "CLEAR",
           "Error",
           "True"
         ],
-        "answer": 0,
+        "answer": 1,
         "output": "CLEAR",
         "hint": "Check the condition, indentation, and parentheses one by one.",
         "explain": "This code finally prints 'CLEAR'."
