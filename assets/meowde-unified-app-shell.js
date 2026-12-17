@@ -56,11 +56,13 @@
     root.location.assign(route(next,next==='deep'&&t==='together'?'learn':t));return true;
   }
   const tabEn={home:'Home',learn:'Learn',deepen:'Practice',together:'Together',my:'My'};
+  // The subject select is 112-126px wide, so the selected English label stays short.
+  const subjectOptionEn={ml:'ML'};
   const subjectEn={ml:'Machine learning',deep:'Deep learning',data:'Data analysis · Coming soon',robotics:'AI robotics · Coming soon'};
   function headerMarkup(s,t){
     const en=language(s)==='en',currentLang=en?'EN':'KO';
     const label=en?(subjectEn[s]||subjectLabels[s]):subjectLabels[s];
-    const options=subjects.map(([id,name,enabled])=>`<option value="${id}"${enabled?'':' disabled'}${id===s?' selected':''}>${en?(subjectEn[id]||name):name}</option>`).join('');
+    const options=subjects.map(([id,name,enabled])=>`<option value="${id}"${enabled?'':' disabled'}${id===s?' selected':''}>${en?(subjectOptionEn[id]||subjectEn[id]||name):name}</option>`).join('');
     const languageIsActionable=(s==='python'&&['home','my'].includes(t)&&typeof root.langSheet==='function')||(s==='ml'&&root.location.pathname.endsWith('/ml-foundations.html'));
     return `<a class="meowde-unified-brand" href="${route(s,'home')}" aria-label="MEOWDE ${label}"><img src="/assets/meowde-approved-base.svg?v=450" width="42" height="42" alt=""><span><strong>Meowde</strong><small>${label} · ${en?tabEn[t]:tabs.find(x=>x[0]===t)?.[1]||'학습'}</small></span></a><div class="meowde-unified-actions"><label class="meowde-unified-select-label"><span class="sr-only">${en?'Learning subject':'과목 선택'}</span><select class="meowde-unified-subject" data-subject-navigation data-shared-subjects="1" aria-label="${en?'Learning subject':'과목 선택'}">${options}</select></label><button class="meowde-unified-ko" type="button"${languageIsActionable?'':' disabled'} aria-label="${en?'Display language':'표시 언어'}">${currentLang}</button></div>`;
   }
