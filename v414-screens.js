@@ -96,5 +96,6 @@
   document.title='Meowde — Simplified Learning';
   window.__MEOWDE_VERSION__='4.14-phase5-review';
   if(S.screen==='review')renderReview();
+  else if(S.screen==='room'||S.screen==='map'){}
   else if(S.screen==='home'||!hasLessonProgress())renderHome();
 })();
