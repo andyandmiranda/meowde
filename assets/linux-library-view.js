@@ -26,6 +26,7 @@ const sets=[
 practiceHub.innerHTML='<h2>원본 Exercise · E5~E10</h2><p class="sub">원본 자료는 그대로 보존하고, 필요한 세트만 펼쳐 확인해요.</p><div class="linux-source-list">'+sets.map(([id,title,meta],index)=>'<details class="linux-source-card"'+(index===0?' open':'')+'><summary><b>'+id+'</b> · '+title+'</summary><p><small>'+meta+'</small></p><em>원본 실습 세트</em></details>').join("")+'</div><p class="sub" style="margin-top:14px">가상 터미널·조건문·Bash 실습은 아래 심화 메뉴에서 선택할 수 있어요.</p>';
 
 const modes={
+ overview:["심화 학습","overview"],
  concept:["심화 학습","concept"],
  terminal:["가상 터미널 미션","terminal"],
  condition:["조건문 이해 실습","condition"],
@@ -44,15 +45,23 @@ if(mode==="terminal"&&terminal)terminal.hidden=false;
 if(mode==="condition"&&condition)condition.hidden=false;
 if(mode==="bash"&&bash)bash.hidden=false;
 if(mode==="source")practiceHub.hidden=false;
+if(mode==="overview"){
+ const panel=document.createElement("section");
+ panel.className="md-subject-overview";
+ panel.innerHTML=MeowdeSurface.deepen({title:"Linux 심화 학습",copy:"개념부터 터미널·Bash 실습까지 내 속도로 학습해요.",resume:{title:"심화 학습 이어가기",copy:"기존 개념 학습 및 실습 기록을 그대로 사용해요.",actions:[{label:"개념 학습 열기",href:"/linux-crash-course.html?view=concept"}]},entries:Object.entries(modes).filter(([value])=>value!=="overview").map(([value,[title]])=>({title,href:"/linux-crash-course.html?view="+value}))});
+ practiceHub.before(panel);
+ more.hidden=true;
+}
 
 const picker=document.createElement("details");picker.className="practice-picker";
 const summary=document.createElement("summary");summary.textContent="다른 Linux 심화 실습 보기";
 const links=document.createElement("nav");links.setAttribute("aria-label","다른 Linux 심화 실습");
 Object.entries(modes).forEach(([value,[title]])=>{if(value===mode)return;const link=document.createElement("a");link.href="/linux-crash-course.html?view="+value;link.textContent=title;links.append(link);});
-picker.append(summary,links);more.after(picker);
+picker.append(summary,links);more.after(picker);if(mode==="overview")picker.hidden=true;
 
 const title=document.querySelector(".app>h1"),sub=document.querySelector(".app>p.sub");
-if(title)title.textContent=modes[mode][0];
+if(title){title.textContent=modes[mode][0];if(mode==="overview")title.hidden=true;}
+if(sub&&mode==="overview")sub.hidden=true;
 if(sub)sub.textContent=mode==="concept"?"짧게 보고 바로 해본 뒤, 혼자 해결까지 이어가요.":mode==="source"?"원본 자료는 필요할 때만 펼쳐 확인해요.":"정식 학습에서 배운 개념을 실제 문제 형태로 적용해 봐요.";
 
 window.MeowdeOpenPractice=function(value){if(!Object.prototype.hasOwnProperty.call(modes,value))return;location.href="/linux-crash-course.html?view="+value;};

@@ -10,7 +10,7 @@ test('hidden character and coach preferences survive reload without changing lea
  await page.goto(base+'/');
  await page.waitForFunction(()=>document.documentElement.dataset.enhancementLoader==='ordered');
  const before=await page.evaluate(()=>{const s=JSON.parse(localStorage.getItem('meowde-v410-state'));return {done:s.done,xp:s.xp,mistakes:s.mistakes,next:s.next}});
- await page.getByRole('button',{name:'마이',exact:true}).last().click();
+ await page.getByRole('navigation',{name:'메인 메뉴'}).getByRole('link',{name:'마이',exact:true}).click();
  await expect(page.getByRole('heading',{name:'마이',exact:true})).toBeVisible();
  await expect(page.getByRole('group',{name:'캐릭터 모습 선택',exact:true})).toHaveCount(0);
  await expect(page.getByText('LAYRN 게스트 고양이',{exact:true})).toHaveCount(0);

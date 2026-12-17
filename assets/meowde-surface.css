@@ -1,0 +1,50 @@
+/* Shared Python-derived presentation primitives. No legacy course class aliases. */
+.md-page{box-sizing:border-box;width:100%;max-width:430px;margin-inline:auto}
+main.md-page{margin:0 auto;padding:12px 16px 104px}
+main.md-overview-host,main.md-page:has(> .md-deepen, > .md-subject-overview > .md-deepen){padding-inline:0}
+main.md-overview-host>.md-subject-overview{margin:0;padding:0}
+.md-home,.md-my,.md-deepen{display:grid;gap:12px;padding:0 16px 20px;box-sizing:border-box;color:#38343a;font:400 14px/1.55 system-ui,-apple-system,sans-serif}
+.md-home .md-kicker,.md-card .md-kicker{margin:0;color:#80556a;font-size:12px;font-weight:750}
+.md-hero,.md-card{box-sizing:border-box;border:1px solid #eee7ec;border-radius:22px;background:#fff;padding:16px;min-width:0}
+.md-hero{display:block;background:linear-gradient(145deg,#fff,#faf5f7)}
+.md-hero-main{display:grid;grid-template-columns:84px minmax(0,1fr);gap:14px;align-items:center}
+.md-hero img{display:block;width:84px;height:84px;object-fit:contain}
+.md-hero h2,.md-card h2,.md-heading h2{margin:0 0 6px;font:800 20px/1.3 system-ui,-apple-system,sans-serif;letter-spacing:-.025em;color:#38343a}
+.md-hero p,.md-card p,.md-heading p{margin:0 0 9px;color:#716877;line-height:1.55;font-size:14px}
+.md-hero .md-actions{margin-top:14px}
+.md-home-secondary .md-action{display:block;text-align:center;color:#80556a;font-weight:750;font-size:13px;text-decoration:none;padding:10px;min-height:44px}
+.md-compact-unit,.md-compact-practice{border:1px solid #eee7ec;border-radius:22px;background:#fff;overflow:hidden;box-shadow:0 8px 20px rgba(68,49,36,.06)}
+.md-compact-unit>a,.md-compact-practice>a,.md-compact-practice>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(48px,72px) auto;align-items:center;gap:8px;padding:14px 15px;min-height:80px;text-decoration:none;color:#38343a}
+.md-compact-practice>a,.md-compact-practice>div{grid-template-columns:minmax(0,1fr) auto}
+.md-compact-unit b,.md-compact-practice b{display:block;font-size:14px;line-height:1.4}
+.md-compact-unit small,.md-compact-practice small{display:block;font-size:11.5px;color:#716877;line-height:1.4}
+.md-mini-progress,.md-my-track{height:8px;border-radius:999px;background:#F0E5EB;overflow:hidden}
+.md-mini-progress i,.md-my-track i{display:block;height:100%;background:#B77F94;border-radius:inherit}
+.md-my-progress-head{display:flex;justify-content:space-between;align-items:center;gap:12px}.md-my-progress-head h3{font-size:15px;margin:0}.md-my-progress-head strong{font-size:24px}.md-my-progress-head small{font-size:12px;font-weight:500;color:#716877}.md-my-track{margin:16px 0 18px}
+.md-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.md-actions .md-action{display:flex;align-items:center;justify-content:center;flex:1 1 120px;box-sizing:border-box;min-height:48px;border:1px solid #d9a7b9;border-radius:15px;background:#f5dde5;color:#38343a;padding:10px 12px;font:750 14px/1.35 system-ui,-apple-system,sans-serif;text-decoration:none;text-align:center;cursor:pointer}
+.md-actions .md-action-secondary{background:#fff;border-color:#eee7ec;color:#80556a}
+.md-progress{display:block;width:100%;height:8px;accent-color:#b77f94;margin:8px 0 0}
+.md-path{box-sizing:border-box;display:block;width:100%;margin:4px 0 22px;padding:20px 0 8px;border:1px solid #eee7ec;border-radius:26px;background:linear-gradient(180deg,#fff,#faf5f7);overflow:hidden}
+.md-path-row{position:relative;box-sizing:border-box;min-height:112px;padding:4px 0 16px}
+.md-path-row .md-path-stop{position:relative;left:var(--md-x);top:0;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:7px;box-sizing:border-box;width:min(110px,36%);min-height:94px;padding:0;border:0;border-radius:12px;background:transparent;color:#38343a;font:800 12px/1.25 system-ui,-apple-system,sans-serif;text-align:center;text-decoration:none;cursor:pointer;z-index:1;touch-action:manipulation}
+.md-path-stop .md-path-ball{box-sizing:border-box;display:grid;place-items:center;flex:none;width:62px;height:62px;border:3px solid #ded8e3;border-radius:50%;background:#fff;color:#38343a;font:900 17px/1 system-ui,-apple-system,sans-serif;box-shadow:0 5px 0 #e8e2e8}
+.md-path-stop[data-md-state="current"] .md-path-ball{width:72px;height:72px;background:#f5dde5;border-color:#b77f94;box-shadow:0 5px 0 #eadce2,0 0 0 4px #fbf3dd}
+.md-path-stop[data-md-state="done"] .md-path-ball{background:#80556a;border-color:#80556a;color:#fff}
+.md-path-stop[data-md-state="locked"] .md-path-ball{background:#f7f4f6;color:#827480}
+.md-path-stop .md-path-label{display:block;width:100%;overflow-wrap:anywhere}
+.md-path-connector{position:absolute;top:36px;left:0;width:100%;height:100%;pointer-events:none}
+.md-path-connector path{fill:none;stroke:#e5cbd8;stroke-width:3;stroke-dasharray:5 5}
+.md-path-stop:focus-visible,.md-action:focus-visible{outline:3px solid #80556a;outline-offset:3px}
+.md-path-host{display:block;width:100%;min-width:0}
+#app .md-path{width:calc(100% - 32px);margin-inline:16px}
+#app .scroll.md-overview-host{padding-top:12px}
+.md-path-host>.md-path{width:100%;margin-inline:0}
+@media(max-width:359px){.md-home,.md-my,.md-deepen{padding-inline:12px}.md-path-row .md-path-stop{width:min(104px,36%)}.md-path-stop .md-path-label{font-size:11px}}
+
+.md-practice-list{display:grid;gap:8px}
+.md-practice-row{display:grid;grid-template-columns:36px minmax(0,1fr) auto;align-items:center;gap:10px;padding:10px;border:1px solid #eee7ec;border-radius:15px;background:#fff;color:#38343a}
+.md-practice-row>span{font-weight:800;color:#80556a}.md-practice-row strong,.md-practice-row small{display:block}.md-practice-row small{color:#716877;font-size:12px}.md-practice-row .md-action{display:grid;place-items:center;min-height:44px;min-width:44px;border-radius:12px;color:#80556a;text-decoration:none;background:#faf5f7}
+.md-deepen details{padding:12px 14px;border:1px solid #eee7ec;border-radius:15px}.md-deepen details nav{display:grid;gap:8px;padding:8px 0}.md-deepen details a{min-height:44px;display:flex;align-items:center;color:#80556a}
+
+.md-home-links{display:flex;justify-content:center;margin:14px 0 4px}.md-home-links a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;color:#80556a;font:750 14px/1.35 system-ui,-apple-system,sans-serif;text-decoration:none}

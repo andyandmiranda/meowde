@@ -1,0 +1,5 @@
+const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs');
+const css=fs.readFileSync('assets/meowde-surface.css','utf8'),shared=fs.readFileSync('assets/shared-five-tab-shell.css','utf8');
+const dl=fs.readFileSync('deep-learning.html','utf8'),ml=fs.readFileSync('assets/ml-shell-view.js','utf8');
+test('ML and DL use the common connected circular map, not the old two-column grid',()=>{assert.match(css,/\.md-path-stop \.md-path-ball\{/);assert.match(css,/width:62px;height:62px/);assert.match(css,/\.md-path-connector/);for(const s of [dl,ml]){assert.match(s,/MeowdeSurface\.path\(/);assert.doesNotMatch(s,/classList.add\('meowde-node-grid'\)/);}});
+test('ML map cannot show a lesson, but unit URL permits existing grading engine',()=>{assert.match(ml,/classList.add\('ml-map-only'\)/);assert.match(ml,/classList.add\('ml-lesson-only'\)/);assert.match(shared,/body.ml-map-only #lesson/);assert.match(shared,/body.ml-lesson-only #units/);assert.match(ml,/mlUrl\('learn'\)\+'&unit='/);});

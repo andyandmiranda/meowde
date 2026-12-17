@@ -72,8 +72,11 @@ test("Linux navigation uses the approved five-tab product structure",()=>{
  for(const label of ["홈","학습","심화","함께","마이"])assert.match(source,new RegExp("'"+label+"'"));
  assert.doesNotMatch(source,/\['practice','실습'/);
  assert.doesNotMatch(source,/\['review','복습'/);
- for(const route of ['/linux-home.html?tab=home','/linux-home.html?tab=learn','/linux-crash-course.html?view=concept','/together.html?subject=linux','/linux-home.html?tab=my'])assert.ok(source.includes(route),'missing subject-aware tab '+route);
+ for(const route of ['/linux-home.html?tab=home','/linux-home.html?tab=learn','/linux-crash-course.html?view=overview','/together.html?subject=linux','/linux-home.html?tab=my'])assert.ok(source.includes(route),'missing subject-aware tab '+route);
  assert.doesNotMatch(source,/\['my','마이','♧','\/\?tab=my'\]/);
+ // The deepen tab opens the shared overview hub; the concept course stays one tap away from it.
+ const library=fs.readFileSync(path.join(root,"assets/linux-library-view.js"),"utf8");
+ assert.ok(library.includes('href:"/linux-crash-course.html?view=concept"'),'overview hub must link to concept lessons');
  assert.match(source,/previous=\{\.\.\.previous,version:1/);
  const pathSource=fs.readFileSync(path.join(root,"assets/linux-course-path.js"),"utf8");
  assert.match(pathSource,/const next=\{\.\.\.saved,index,done,stageByLesson:stages\}/);

@@ -5,9 +5,9 @@ test('compact My stays learning-first and preserves records without character ga
  await page.goto(base+'/');
  await page.waitForFunction(()=>document.documentElement.dataset.enhancementLoader==='ordered');
  const before=await page.evaluate(()=>{const s=JSON.parse(localStorage.getItem('meowde-v410-state'));return {xp:s.xp,done:s.done,mistakes:s.mistakes,next:s.next}});
- await page.getByRole('button',{name:'마이',exact:true}).last().click();
+ await page.getByRole('navigation',{name:'메인 메뉴'}).getByRole('link',{name:'마이',exact:true}).click();
  await expect(page.getByRole('heading',{name:'마이',exact:true})).toBeVisible();
- expect(await page.locator('.tabbar button').evaluateAll(nodes=>nodes.map(n=>n.getAttribute('aria-label')))).toEqual(['홈','학습','심화','함께','마이']);
+ expect(await page.locator('.meowde-unified-tabs .meowde-unified-tab').evaluateAll(nodes=>nodes.map(n=>n.getAttribute('aria-label')))).toEqual(['홈','학습','심화','함께','마이']);
  await expect(page.locator('.my-progress-card')).toBeVisible();
  await expect(page.getByRole('heading',{name:'최근 7일',exact:true})).toBeVisible();
  await expect(page.locator('.my-records')).toBeVisible();

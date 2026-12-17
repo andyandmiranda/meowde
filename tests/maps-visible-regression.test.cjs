@@ -1,0 +1,4 @@
+const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs');
+const dl=fs.readFileSync('deep-learning.html','utf8'),ml=fs.readFileSync('assets/ml-shell-view.js','utf8'),css=fs.readFileSync('assets/meowde-surface.css','utf8');
+test('DL keeps the 17-unit curriculum and uses the shared connected map',()=>{const data=JSON.parse(dl.match(/const units=(\[[^\n]+\]);/)[1]);assert.equal(data.length,17);assert.equal(new Set(data.map(x=>x.id)).size,17);assert.match(dl,/tab==='learn'/);assert.match(dl,/MeowdeSurface\.path\(units\.map/);assert.match(css,/\.md-path-connector/);});
+test('ML map has visible shared nodes and direct-link navigation',()=>{assert.match(ml,/MeowdeSurface\.path\(units\.map/);assert.match(ml,/mlUrl\('learn'\)\+'&unit='/);assert.match(css,/\.md-path-ball/);assert.match(css,/min-height:94px/);});

@@ -29,7 +29,18 @@ jobs:
         run: pnpm install --frozen-lockfile --ignore-scripts
       - name: Install Chromium
         run: pnpm exec playwright install --with-deps chromium
+      - name: Serve the frozen Python baseline (eab31c4) locally
+        # The frozen-visual spec compares against eab31c4. Its Vercel deployment needs a login,
+        # so serve that commit from this runner instead.
+        run: |
+          git fetch --no-tags --depth=1 origin eab31c4a10d88d6a0385bac414f604f664fe19f3
+          git worktree add --detach "$RUNNER_TEMP/python-baseline" eab31c4a10d88d6a0385bac414f604f664fe19f3
+          PORT=4174 nohup node "$RUNNER_TEMP/python-baseline/tools/serve-preview.cjs" > "$RUNNER_TEMP/python-baseline.log" 2>&1 &
+          for i in $(seq 1 30); do curl -fsS -o /dev/null http://127.0.0.1:4174/ && exit 0; sleep 1; done
+          cat "$RUNNER_TEMP/python-baseline.log"; exit 1
       - name: Verify learning, resume, storage and navigation in Chromium
+        env:
+          MEOWDE_PYTHON_BASELINE_URL: http://127.0.0.1:4174
         run: pnpm test:browser
       - name: Upload browser diagnostics
         if: always()

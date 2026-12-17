@@ -134,7 +134,7 @@ for(const denyRead of [false,true]){
     },key);
     await page.reload();
     await page.waitForFunction(()=>document.documentElement.dataset.enhancementLoader==='ordered');
-    await page.getByRole('button',{name:'학습',exact:true}).click();
+    await page.getByRole('navigation',{name:'메인 메뉴'}).getByRole('link',{name:'학습',exact:true}).click();
     await page.locator('.learn-review-entry button').click();
     const card=page.locator('.v417-smart-card');
     await expect(card).toContainText('원본을 보존');
@@ -142,7 +142,7 @@ for(const denyRead of [false,true]){
     await page.evaluate(()=>startSmartReview());
     expect(await page.evaluate(()=>({xp:S.xp,churu:S.churu,done:S.done.slice(),next:S.next}))).toEqual(before);
     expect(await page.evaluate(key=>window.__qaReadReview?window.__qaReadReview():localStorage.getItem(key),key)).toBe(raw);
-    await page.locator('.tabbar button[aria-label="홈"]').click();
+    await page.locator('.meowde-unified-tabs [aria-label="홈"]').click();
     await page.getByRole('button',{name:'학습 시작하기'}).click();
     await expect(page.locator('.lesson-top')).toBeVisible();
     expect(await page.evaluate(key=>window.__qaReadReview?window.__qaReadReview():localStorage.getItem(key),key)).toBe(raw);

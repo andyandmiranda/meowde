@@ -41,12 +41,12 @@ window.MEOWDE_LESSONS_KO = [
         "prompt": "두 줄 코드는 어떤 순서로 출력될까요?",
         "code": "print(\"첫째\")\nprint(\"둘째\")",
         "choices": [
-          "첫째\n둘째",
           "둘째\n첫째",
           "첫째둘째",
+          "첫째\n둘째",
           "에러"
         ],
-        "answer": 0,
+        "answer": 2,
         "output": "첫째\n둘째",
         "hint": "파이썬은 위에서 아래로 실행해요.",
         "explain": "첫 줄이 먼저, 다음 줄이 나중에 실행돼요."
@@ -117,12 +117,12 @@ window.MEOWDE_LESSONS_KO = [
         "prompt": "아래 코드는 무엇을 출력할까요?",
         "code": "print(\"Meow\")\nprint(\"de\")",
         "choices": [
-          "Meow\nde",
           "Meowde",
           "de\nMeow",
-          "에러"
+          "에러",
+          "Meow\nde"
         ],
-        "answer": 0,
+        "answer": 3,
         "output": "Meow\nde",
         "hint": "print 두 개는 두 줄을 만들어요.",
         "explain": "첫 번째 print와 두 번째 print가 각각 한 줄씩 출력돼요."
@@ -304,11 +304,11 @@ window.MEOWDE_LESSONS_KO = [
         "code": "print(\"milk)",
         "choices": [
           "milk 출력",
-          "에러",
           "아무것도 안 함",
-          "True 출력"
+          "True 출력",
+          "에러"
         ],
-        "answer": 1,
+        "answer": 3,
         "output": "SyntaxError",
         "hint": "닫는 따옴표가 없어요.",
         "explain": "문자열이 끝나지 않아서 문법 오류가 나요."
@@ -319,12 +319,12 @@ window.MEOWDE_LESSONS_KO = [
         "prompt": "아래 코드는 무엇을 출력할까요?",
         "code": "print('cat')",
         "choices": [
-          "cat",
           "'cat'",
           "에러",
+          "cat",
           "CAT"
         ],
-        "answer": 0,
+        "answer": 2,
         "output": "cat",
         "hint": "작은따옴표도 문자열을 만들 수 있어요.",
         "explain": "작은따옴표로 감싼 문자열도 출력될 때 따옴표는 사라져요."
@@ -396,12 +396,12 @@ window.MEOWDE_LESSONS_KO = [
         "prompt": "아래 코드는 무엇을 출력할까요?",
         "code": "print(3 + 4)",
         "choices": [
-          "7",
           "3 + 4",
           "34",
+          "7",
           "에러"
         ],
-        "answer": 0,
+        "answer": 2,
         "output": "7",
         "hint": "따옴표가 없으면 계산해요.",
         "explain": "3 + 4는 7로 계산된 뒤 출력돼요."
@@ -489,12 +489,12 @@ window.MEOWDE_LESSONS_KO = [
         "prompt": "아래 코드는 무엇을 출력할까요?",
         "code": "print(2 + 3 * 4)",
         "choices": [
-          "14",
           "20",
+          "14",
           "24",
           "에러"
         ],
-        "answer": 0,
+        "answer": 1,
         "output": "14",
         "hint": "곱셈을 먼저 계산하세요.",
         "explain": "3 * 4 = 12, 2 + 12 = 14예요."
@@ -582,12 +582,12 @@ window.MEOWDE_LESSONS_KO = [
         "prompt": "아래 코드는 무엇을 출력할까요?",
         "code": "name = \"코드냥\"\nprint(name)",
         "choices": [
-          "코드냥",
           "name",
           "\"코드냥\"",
+          "코드냥",
           "에러"
         ],
-        "answer": 0,
+        "answer": 2,
         "output": "코드냥",
         "hint": "print(name)은 변수 안의 값을 출력해요.",
         "explain": "name에 저장된 문자열 코드냥이 출력돼요."
@@ -598,12 +598,12 @@ window.MEOWDE_LESSONS_KO = [
         "prompt": "아래 코드의 출력은?",
         "code": "city = \"Seoul\"\nprint(city)",
         "choices": [
-          "Seoul",
           "city",
           "서울",
+          "Seoul",
           "에러"
         ],
-        "answer": 0,
+        "answer": 2,
         "output": "Seoul",
         "hint": "변수 이름이 아니라 안에 담긴 값을 보세요.",
         "explain": "city 변수에는 Seoul이 저장되어 있어요."
@@ -674,12 +674,12 @@ window.MEOWDE_LESSONS_KO = [
         "prompt": "아래 코드는 무엇을 출력할까요?",
         "code": "level = 1\nlevel = 3\nprint(level)",
         "choices": [
-          "3",
           "1",
           "4",
-          "에러"
+          "에러",
+          "3"
         ],
-        "answer": 0,
+        "answer": 3,
         "output": "3",
         "hint": "같은 변수에 두 번 저장했어요.",
         "explain": "level의 마지막 값은 3이에요."
@@ -690,12 +690,12 @@ window.MEOWDE_LESSONS_KO = [
         "prompt": "아래 코드의 출력은?",
         "code": "score = 10\nscore = score + 5\nprint(score)",
         "choices": [
-          "15",
           "10",
           "5",
-          "score"
+          "score",
+          "15"
         ],
-        "answer": 0,
+        "answer": 3,
         "output": "15",
         "hint": "오른쪽의 score는 기존 값이에요.",
         "explain": "기존 10에 5를 더해 다시 score에 저장해요."
@@ -767,12 +767,12 @@ window.MEOWDE_LESSONS_KO = [
         "prompt": "아래 코드는 무엇을 출력할까요?",
         "code": "cat_age = 3\nprint(cat_age)",
         "choices": [
-          "3",
           "cat_age",
+          "3",
           "cat age",
           "에러"
         ],
-        "answer": 0,
+        "answer": 1,
         "output": "3",
         "hint": "변수 안의 값을 출력해요.",
         "explain": "cat_age에는 숫자 3이 저장되어 있어요."
@@ -783,12 +783,12 @@ window.MEOWDE_LESSONS_KO = [
         "prompt": "아래 코드는 어떻게 될까요?",
         "code": "cat_age = 3\nprint(catage)",
         "choices": [
-          "에러",
           "3",
+          "에러",
           "catage",
           "None"
         ],
-        "answer": 0,
+        "answer": 1,
         "output": "NameError",
         "hint": "cat_age와 catage는 달라요.",
         "explain": "변수 이름을 다르게 부르면 찾을 수 없어요."
@@ -859,12 +859,12 @@ window.MEOWDE_LESSONS_KO = [
         "prompt": "아래 코드는 무엇을 출력할까요?",
         "code": "name = \"Amy\"\nprint(\"Hi \" + name)",
         "choices": [
-          "Hi Amy",
           "HiAmy",
+          "Hi Amy",
           "Amy Hi",
           "에러"
         ],
-        "answer": 0,
+        "answer": 1,
         "output": "Hi Amy",
         "hint": "따옴표 안 공백을 확인하세요.",
         "explain": "\"Hi \" 뒤에 name 값이 붙어요."
@@ -967,12 +967,12 @@ window.MEOWDE_LESSONS_KO = [
         "prompt": "문자열과 변수 사이 공백은 어디에서 올까요?",
         "code": "name = \"Jieun\"\nprint(\"Hello\" + name)",
         "choices": [
-          "HelloJieun",
           "Hello Jieun",
+          "HelloJieun",
           "Hello name",
           "에러"
         ],
-        "answer": 0,
+        "answer": 1,
         "output": "HelloJieun",
         "hint": "문자열 안에 공백이 없으면 자동으로 생기지 않아요.",
         "explain": "\"Hello\" 뒤에 공백이 없어서 바로 붙어요."
@@ -1044,11 +1044,11 @@ window.MEOWDE_LESSONS_KO = [
         "code": "print(\"hello)",
         "choices": [
           "hello 출력",
-          "SyntaxError",
           "True 출력",
+          "SyntaxError",
           "아무것도 안 함"
         ],
-        "answer": 1,
+        "answer": 2,
         "output": "SyntaxError",
         "hint": "문자열이 시작됐지만 닫히지 않았어요.",
         "explain": "닫는 따옴표가 없어서 실행 전에 문법 오류가 나요."
@@ -1137,11 +1137,11 @@ window.MEOWDE_LESSONS_KO = [
         "code": "score = 10\nprint(scroe)",
         "choices": [
           "10 출력",
-          "NameError",
           "scroe 출력",
-          "아무것도 안 함"
+          "아무것도 안 함",
+          "NameError"
         ],
-        "answer": 1,
+        "answer": 3,
         "output": "NameError",
         "hint": "score와 scroe의 철자가 달라요.",
         "explain": "만든 적 없는 scroe를 출력하려 해서 이름 오류가 나요."
@@ -1152,12 +1152,12 @@ window.MEOWDE_LESSONS_KO = [
         "prompt": "아래 코드의 출력은?",
         "code": "Score = 7\nprint(Score)",
         "choices": [
-          "7",
           "Score",
           "score",
+          "7",
           "NameError"
         ],
-        "answer": 0,
+        "answer": 2,
         "output": "7",
         "hint": "만든 이름과 부른 이름이 정확히 같아요.",
         "explain": "Score라는 변수에 7이 저장되어 있어요."
@@ -1228,12 +1228,12 @@ window.MEOWDE_LESSONS_KO = [
         "prompt": "아래 코드는 무엇을 출력할까요?",
         "code": "print(5 > 2)",
         "choices": [
-          "True",
           "False",
           "5 > 2",
+          "True",
           "에러"
         ],
-        "answer": 0,
+        "answer": 2,
         "output": "True",
         "hint": "5는 2보다 커요.",
         "explain": "비교 결과가 참이라서 True가 출력돼요."
@@ -1244,12 +1244,12 @@ window.MEOWDE_LESSONS_KO = [
         "prompt": "같지 않음을 묻는 비교식의 결과는?",
         "code": "print(3 != 3)",
         "choices": [
-          "False",
           "True",
           "3",
-          "에러"
+          "에러",
+          "False"
         ],
-        "answer": 0,
+        "answer": 3,
         "output": "False",
         "hint": "!= 는 서로 다르냐고 묻는 기호예요.",
         "explain": "3과 3은 같으므로 '다르다'는 말은 False예요."
@@ -1321,12 +1321,12 @@ window.MEOWDE_LESSONS_KO = [
         "prompt": "아래 코드는 무엇을 출력할까요?",
         "code": "score = 90\nif score >= 80:\n    print(\"통과\")",
         "choices": [
-          "통과",
           "아무것도 출력하지 않음",
           "False",
-          "에러"
+          "에러",
+          "통과"
         ],
-        "answer": 0,
+        "answer": 3,
         "output": "통과",
         "hint": "90 >= 80은 True예요.",
         "explain": "조건이 참이라서 들여쓴 print가 실행돼요."
@@ -1337,12 +1337,12 @@ window.MEOWDE_LESSONS_KO = [
         "prompt": "조건이 False면 어떻게 될까요?",
         "code": "score = 50\nif score >= 80:\n    print(\"통과\")",
         "choices": [
-          "아무것도 출력하지 않음",
           "통과",
           "50",
+          "아무것도 출력하지 않음",
           "에러"
         ],
-        "answer": 0,
+        "answer": 2,
         "output": "",
         "hint": "else가 없으면 대신 실행할 코드가 없어요.",
         "explain": "조건이 거짓이고 else도 없어서 출력이 없어요."
@@ -1414,12 +1414,12 @@ window.MEOWDE_LESSONS_KO = [
         "prompt": "아래 코드는 무엇을 출력할까요?",
         "code": "score = 50\nif score >= 80:\n    print(\"통과\")\nelse:\n    print(\"다시\")",
         "choices": [
-          "다시",
           "통과",
+          "다시",
           "둘 다 출력",
           "에러"
         ],
-        "answer": 0,
+        "answer": 1,
         "output": "다시",
         "hint": "50 >= 80은 False예요.",
         "explain": "if가 거짓이므로 else 블록이 실행돼요."
@@ -1430,12 +1430,12 @@ window.MEOWDE_LESSONS_KO = [
         "prompt": "score가 90이면 출력은?",
         "code": "score = 90\nif score >= 80:\n    print(\"통과\")\nelse:\n    print(\"다시\")",
         "choices": [
-          "통과",
           "다시",
           "둘 다 출력",
-          "아무것도 없음"
+          "아무것도 없음",
+          "통과"
         ],
-        "answer": 0,
+        "answer": 3,
         "output": "통과",
         "hint": "조건이 참이면 else는 건너뛰어요.",
         "explain": "if 블록만 실행되고 else는 실행되지 않아요."
@@ -1524,12 +1524,12 @@ window.MEOWDE_LESSONS_KO = [
         "prompt": "처음 True가 되면 아래 조건은 어떻게 될까요?",
         "code": "score = 95\nif score >= 90:\n    print(\"A\")\nelif score >= 80:\n    print(\"B\")",
         "choices": [
-          "A",
           "B",
+          "A",
           "A와 B",
           "아무것도 없음"
         ],
-        "answer": 0,
+        "answer": 1,
         "output": "A",
         "hint": "95는 두 조건을 모두 만족하지만, 처음 True 하나만 실행돼요.",
         "explain": "if가 실행되면 elif는 확인하지 않아요."
@@ -1602,12 +1602,12 @@ window.MEOWDE_LESSONS_KO = [
         "prompt": "아래 코드는 무엇을 출력할까요?",
         "code": "age = 12\nhas_ticket = True\nif age >= 10 and has_ticket:\n    print(\"입장\")",
         "choices": [
-          "입장",
           "아무것도 없음",
+          "입장",
           "False",
           "에러"
         ],
-        "answer": 0,
+        "answer": 1,
         "output": "입장",
         "hint": "and 양쪽이 모두 True예요.",
         "explain": "나이 조건도 참이고 티켓도 있어서 입장이 출력돼요."
@@ -1618,12 +1618,12 @@ window.MEOWDE_LESSONS_KO = [
         "prompt": "or 조건에서는 무엇이 출력될까요?",
         "code": "is_weekend = False\nis_holiday = True\nif is_weekend or is_holiday:\n    print(\"쉬는 날\")",
         "choices": [
-          "쉬는 날",
           "아무것도 없음",
           "False",
+          "쉬는 날",
           "에러"
         ],
-        "answer": 0,
+        "answer": 2,
         "output": "쉬는 날",
         "hint": "or는 하나만 True여도 True예요.",
         "explain": "is_holiday가 True라서 전체 조건이 True예요."
@@ -1712,12 +1712,12 @@ window.MEOWDE_LESSONS_KO = [
         "prompt": "들여쓰기가 없으면 어떻게 될까요?",
         "code": "ready = True\nif ready:\nprint(\"출발\")",
         "choices": [
-          "IndentationError",
           "출발",
           "아무것도 없음",
+          "IndentationError",
           "False"
         ],
-        "answer": 0,
+        "answer": 2,
         "output": "IndentationError",
         "hint": "if 다음 줄은 들여써야 해요.",
         "explain": "조건문 아래 블록이 들여쓰기 되지 않아 오류가 나요."
@@ -1789,12 +1789,12 @@ window.MEOWDE_LESSONS_KO = [
         "prompt": "아래 코드는 무엇을 출력할까요?",
         "code": "items = [\"키보드\", \"마우스\", \"노트북\"]\nprint(items[0])",
         "choices": [
-          "키보드",
           "마우스",
+          "키보드",
           "노트북",
           "0"
         ],
-        "answer": 0,
+        "answer": 1,
         "output": "키보드",
         "hint": "인덱스 0은 첫 번째 값이에요.",
         "explain": "items[0]은 리스트의 첫 번째 값 키보드를 꺼내요."
@@ -1805,12 +1805,12 @@ window.MEOWDE_LESSONS_KO = [
         "prompt": "두 번째 값을 꺼내면?",
         "code": "pets = [\"cat\", \"dog\", \"bird\"]\nprint(pets[1])",
         "choices": [
-          "dog",
           "cat",
           "bird",
-          "1"
+          "1",
+          "dog"
         ],
-        "answer": 0,
+        "answer": 3,
         "output": "dog",
         "hint": "인덱스는 0부터 시작해요.",
         "explain": "pets[1]은 두 번째 값 dog예요."
@@ -1882,12 +1882,12 @@ window.MEOWDE_LESSONS_KO = [
         "prompt": "인덱스 문제: 아래 코드를 실행하면 무엇이 출력될까요?",
         "code": "pets = [\"cat\", \"dog\", \"bird\"]\nprint(pets[1])",
         "choices": [
-          "dog",
           "아무것도 출력되지 않음",
+          "dog",
           "에러",
           "True"
         ],
-        "answer": 0,
+        "answer": 1,
         "output": "dog",
         "hint": "인덱스는 0부터 시작해요. [1]은 두 번째 값이에요.",
         "explain": "이 코드는 최종적으로 'dog' 값을 출력해요."
@@ -1958,12 +1958,12 @@ window.MEOWDE_LESSONS_KO = [
         "prompt": "추가 문제: 아래 코드를 실행하면 무엇이 출력될까요?",
         "code": "snacks = []\nsnacks.append(\"milk\")\nprint(snacks[0])",
         "choices": [
-          "milk",
           "아무것도 출력되지 않음",
           "에러",
-          "True"
+          "True",
+          "milk"
         ],
-        "answer": 0,
+        "answer": 3,
         "output": "milk",
         "hint": "append()는 리스트 맨 뒤에 값을 추가해요.",
         "explain": "이 코드는 최종적으로 'milk' 값을 출력해요."
@@ -2035,12 +2035,12 @@ window.MEOWDE_LESSONS_KO = [
         "prompt": "for 문제: 아래 코드를 실행하면 무엇이 출력될까요?",
         "code": "for n in [1, 2, 3]:\n    print(n)",
         "choices": [
-          "1\n2\n3",
           "아무것도 출력되지 않음",
+          "1\n2\n3",
           "에러",
           "True"
         ],
-        "answer": 0,
+        "answer": 1,
         "output": "1\n2\n3",
         "hint": "for는 리스트의 값을 하나씩 꺼내 반복해요.",
         "explain": "이 코드는 최종적으로 '1\\n2\\n3' 값을 출력해요."
@@ -2111,12 +2111,12 @@ window.MEOWDE_LESSONS_KO = [
         "prompt": "range 문제: 아래 코드를 실행하면 무엇이 출력될까요?",
         "code": "for n in range(3):\n    print(n)",
         "choices": [
-          "0\n1\n2",
           "아무것도 출력되지 않음",
           "에러",
-          "True"
+          "True",
+          "0\n1\n2"
         ],
-        "answer": 0,
+        "answer": 3,
         "output": "0\n1\n2",
         "hint": "range(3)은 0, 1, 2를 차례로 만들어요.",
         "explain": "이 코드는 최종적으로 '0\\n1\\n2' 값을 출력해요."
@@ -2342,12 +2342,12 @@ window.MEOWDE_LESSONS_KO = [
         "prompt": "파라미터 문제: 아래 코드를 실행하면 무엇이 출력될까요?",
         "code": "def hi(name):\n    print(\"Hi \" + name)\nhi(\"Mina\")",
         "choices": [
-          "Hi Mina",
           "아무것도 출력되지 않음",
           "에러",
-          "True"
+          "True",
+          "Hi Mina"
         ],
-        "answer": 0,
+        "answer": 3,
         "output": "Hi Mina",
         "hint": "괄호 안 파라미터로 함수에 값을 전달해요.",
         "explain": "이 코드는 최종적으로 'Hi Mina' 값을 출력해요."
@@ -2419,12 +2419,12 @@ window.MEOWDE_LESSONS_KO = [
         "prompt": "return 문제: 아래 코드를 실행하면 무엇이 출력될까요?",
         "code": "def double(x):\n    return x * 2\nprint(double(4))",
         "choices": [
-          "8",
           "아무것도 출력되지 않음",
+          "8",
           "에러",
           "True"
         ],
-        "answer": 0,
+        "answer": 1,
         "output": "8",
         "hint": "return은 계산 결과를 함수 밖으로 돌려줘요.",
         "explain": "이 코드는 최종적으로 '8' 값을 출력해요."
@@ -2496,12 +2496,12 @@ window.MEOWDE_LESSONS_KO = [
         "prompt": "프로젝트 문제: 아래 코드를 실행하면 무엇이 출력될까요?",
         "code": "name = \"코드냥\"\nlevel = 3\nprint(name + \" Lv.\" + str(level))",
         "choices": [
-          "코드냥 Lv.3",
           "아무것도 출력되지 않음",
           "에러",
+          "코드냥 Lv.3",
           "True"
         ],
-        "answer": 0,
+        "answer": 2,
         "output": "코드냥 Lv.3",
         "hint": "변수, 문자열 연결, print를 순서대로 조합해 보세요.",
         "explain": "이 코드는 최종적으로 '코드냥 Lv.3' 값을 출력해요."
@@ -2573,12 +2573,12 @@ window.MEOWDE_LESSONS_KO = [
         "prompt": "보스 문제: 아래 코드를 실행하면 무엇이 출력될까요?",
         "code": "score = 100\nif score == 100:\n    print(\"CLEAR\")",
         "choices": [
-          "CLEAR",
           "아무것도 출력되지 않음",
+          "CLEAR",
           "에러",
           "True"
         ],
-        "answer": 0,
+        "answer": 1,
         "output": "CLEAR",
         "hint": "조건, 들여쓰기, 괄호를 차례로 점검해 보세요.",
         "explain": "이 코드는 최종적으로 'CLEAR' 값을 출력해요."

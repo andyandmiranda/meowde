@@ -35,7 +35,7 @@ if(brand&&!header.querySelector('.meowde-compact-subject')){
 /* Preserve the original back link, but use the same top-row hierarchy as Python. */
 if(header&&brand&&!header.querySelector('.meowde-linux-mark')){
  const back=header.querySelector('a:not(.meowde-linux-title)');
- if(back){back.classList.add('meowde-linux-back');header.insertAdjacentElement('afterend',back);}
+ if(back){if(path.endsWith('/linux-home.html'))back.remove();else{back.classList.add('meowde-linux-back');header.insertAdjacentElement('afterend',back);}}
  Array.from(brand.childNodes).filter(node=>node.nodeType===3).forEach(node=>node.remove());
  const mark=document.createElement('img');mark.className='meowde-linux-mark';mark.src='/assets/meowde-approved-base.svg?v=450';mark.alt='';
  const name=document.createElement('span');name.className='meowde-linux-name';
@@ -52,7 +52,7 @@ if(!document.querySelector('link[href^="/assets/subject-surface-canonical.css"]'
 
 let active=path.endsWith('/linux-home.html')&&params.get('tab')==='my'?'my':library||path.endsWith('/linux-review.html')?'deepen':path.endsWith('/linux-start.html')||path.endsWith('/linux-course.html')?'learn':path.endsWith('/linux-home.html')&&params.get('tab')==='learn'?'learn':'home';
 const nav=document.createElement('nav');nav.className='linux-tabbar';nav.setAttribute('aria-label','메인 메뉴');
-const tabs=[['home','홈','⌂','/linux-home.html?tab=home'],['learn','학습','◫','/linux-home.html?tab=learn'],['deepen','심화','‹/›','/linux-crash-course.html?view=concept'],['together','함께','✧','/together.html?subject=linux'],['my','마이','♧','/linux-home.html?tab=my']];
+const tabs=[['home','홈','⌂','/linux-home.html?tab=home'],['learn','학습','◫','/linux-home.html?tab=learn'],['deepen','심화','‹/›','/linux-crash-course.html?view=overview'],['together','함께','✧','/together.html?subject=linux'],['my','마이','♧','/linux-home.html?tab=my']];
 for(const [id,label,icon,href] of tabs){const a=document.createElement('a');a.href=href;a.dataset.tab=id;a.setAttribute('aria-label',label);const symbol=document.createElement('span');symbol.textContent=icon;symbol.setAttribute('aria-hidden','true');a.append(symbol,document.createTextNode(label));nav.append(a);}
 document.body.append(nav);document.body.classList.add('linux-five-tabs');
 const sharedSubjects=document.createElement('script');sharedSubjects.src='/assets/meowde-subject-selector.js?v=3';document.body.append(sharedSubjects);
@@ -67,7 +67,7 @@ if(active==='my'&&path.endsWith('/linux-home.html')){
   count=Object.keys(quiz.done||{}).filter(k=>/^[0-8]$/.test(k)&&quiz.done[k]===true).length;
   summary=guided.state.step===4?'완료':guided.state.step===0?'학습 전':'진행 중';
  }catch{summary='기록을 읽지 못했어요';}
- section.innerHTML='<h1>마이</h1><p class="muted">Linux 학습 기록과 설정을 확인해요.</p><section class="lesson-card linux-my-card"><span class="meta">학습 진도</span><h2>개념 퀴즈 '+count+' / 9 완료</h2><p class="muted">첫 폴더 만들기 · '+summary+'</p><a class="primary" href="/linux-home.html?tab=learn">학습 이어하기 →</a></section><section class="lesson-card linux-my-card"><span class="meta">최근 기록</span><h2>Linux 학습</h2><a class="secondary" href="/robotics.html">이전 학습 기록 보기</a></section><a class="secondary linux-settings-link" href="/?tab=my">공통 프로필·설정</a>';
+ section.innerHTML=MeowdeSurface.my({title:'마이',copy:'Linux 학습 기록과 설정을 확인해요.',progress:{title:'개념 퀴즈 '+count+' / 9 완료',copy:'첫 폴더 만들기 · '+summary,progress:{done:count,total:9},actions:[{label:'학습 이어하기 →',href:'/linux-home.html?tab=learn'}]},extra:MeowdeSurface.card({kicker:'최근 기록',title:'Linux 학습',actions:[{label:'이전 학습 기록 보기',href:'/robotics.html'}]})+'<a class="secondary linux-settings-link" href="/?tab=my">공통 프로필·설정</a>'});
  main.replaceChildren(header,section);
 }
 if(library){

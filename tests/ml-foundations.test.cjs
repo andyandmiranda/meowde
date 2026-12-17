@@ -28,6 +28,8 @@ test("ML learning storage is isolated and linked from Python lab",()=>{
  assert.match(fs.readFileSync(path.join(root,"assets/ml-foundations.js"),"utf8"),/if\(!writable\)\{[^}]*return false;/);
 });
 
+// The first unit's correct choice; its position is not fixed.
+function firstAnswer(){return load().units[0].answer;}
 function renderWithStorage({readError=false,writeError=false,record=null}={}){
  const elements=new Map();
  function element(tag){
@@ -45,24 +47,24 @@ function renderWithStorage({readError=false,writeError=false,record=null}={}){
 }
 test("ML quota failure does not grant completion, retry stores it once",()=>{
  const app=renderWithStorage({writeError:true});
- app.buttons()[1].onclick();
+ app.buttons()[firstAnswer()].onclick();
  assert.doesNotMatch(app.units.children[0].textContent,/✓/);
  assert.match(app.status.textContent,/저장/);
  assert.equal(app.stored,null);
- app.writeError=false;app.buttons()[1].onclick();
+ app.writeError=false;app.buttons()[firstAnswer()].onclick();
  assert.match(app.units.children[0].textContent,/✓/);
  assert.deepEqual(JSON.parse(app.stored).done,["linear"]);
 });
 test("ML unreadable record cannot be overwritten by answering correctly",()=>{
  const app=renderWithStorage({readError:true,record:"corrupted"});
- app.buttons()[1].onclick();
+ app.buttons()[firstAnswer()].onclick();
  assert.equal(app.stored,"corrupted");
  assert.doesNotMatch(app.units.children[0].textContent,/✓/);
  assert.match(app.status.textContent,/원본/);
 });
 test("ML completion preserves unknown fields and logistic snippet imports math",()=>{
  const app=renderWithStorage({record:JSON.stringify({done:[],futureField:{version:42}})});
- app.buttons()[1].onclick();
+ app.buttons()[firstAnswer()].onclick();
  assert.deepEqual(JSON.parse(app.stored).futureField,{version:42});
  const logistic=load().units.find(x=>x.id==="logistic");
  assert.match(logistic.code,/^import math\n/);

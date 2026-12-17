@@ -1,5 +1,8 @@
 const {test,expect}=require("playwright/test");
 const base=process.env.MEOWDE_BASE_URL||"http://127.0.0.1:4173";
+
+// Correct choice of the current linux-course question; positions vary per question.
+async function courseCorrect(page){return page.evaluate(()=>U[state.unit][4][state.step-1][3]);}
 test.use({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
 async function start(page,origin=base){await page.goto(origin+"/linux-start.html");await page.locator("#lesson-action").click();await page.locator("#lesson-action").click();}
 async function submit(page,command){await page.locator("#lesson-input").fill(command);await page.locator("#lesson-action").click();}
@@ -11,7 +14,7 @@ test("a correct answer cannot make later wrong input pass",async({page})=>{
 test("partial input, verified answer, transfer and completion survive return",async({page})=>{
  await start(page);await page.locator("#lesson-input").fill("mkdir trai");await page.reload();await expect(page.locator("#lesson-input")).toHaveValue("mkdir trai");
  await submit(page,"mkdir ./training");await page.reload();await expect(page.locator("#lesson-action")).toContainText("새 문제");await page.locator("#lesson-action").click();
- await page.locator("#lesson-input").fill("mkdir tra");await page.goto(base+"/linux-home.html");await expect(page.locator(".linux-home-actions .primary")).toHaveAttribute("href","/linux-course.html?unit=1");
+ await page.locator("#lesson-input").fill("mkdir tra");await page.goto(base+"/linux-home.html");await expect(page.locator(".md-hero .md-action-primary")).toHaveAttribute("href","/linux-course.html?unit=1");
  // The guided lesson is now a preserved legacy route, not the Home primary CTA.
  await page.goto(base+"/linux-start.html");await expect(page.locator("#lesson-input")).toHaveValue("mkdir tra");
  await submit(page,"mkdir -p travel");await page.locator("#lesson-action").click();await page.reload();await expect(page.locator("#step-label")).toHaveText("레슨 완료");
@@ -57,7 +60,7 @@ test("Python subject navigation preserves an unfinished lesson and Linux records
  const before=await page.evaluate(()=>JSON.parse(localStorage.getItem("meowde-v410-state")));
  const linux=await page.evaluate(()=>{const raw='{"version":1,"step":2,"input":"mkdir draft","solutions":{"training":"mkdir training"},"hints":{"training":0,"travel":0}}';localStorage.setItem("meowde-linux-guided-v1",raw);return raw;});
  await page.getByRole("combobox",{name:"학습 과목"}).selectOption("linux");await expect(page).toHaveURL(/linux-home.html/);
- const linuxEntry=page.locator(".linux-home-actions .primary");await expect(linuxEntry).toHaveAttribute("href","/linux-course.html?unit=1");await linuxEntry.click();await expect(page).toHaveURL(/linux-course.html\?unit=1/);await expect(page.locator("#lesson-card")).toBeVisible();
+ const linuxEntry=page.locator(".md-hero .md-action-primary");await expect(linuxEntry).toHaveAttribute("href","/linux-course.html?unit=1");await linuxEntry.click();await expect(page).toHaveURL(/linux-course.html\?unit=1/);await expect(page.locator("#lesson-card")).toBeVisible();
  await page.goto(base+"/");await page.waitForFunction(()=>document.documentElement.dataset.enhancementLoader==="ordered");
  const after=await page.evaluate(()=>JSON.parse(localStorage.getItem("meowde-v410-state")));
  expect(after.done).toEqual(before.done);expect(after.xp).toEqual(before.xp);expect(after.inProgress).toEqual(before.inProgress);
@@ -149,9 +152,9 @@ for(const width of [320,375,390,768])test("Python navigation and editor fit view
  await page.getByRole("button",{name:"학습 시작하기"}).click();await expect(page.getByRole("combobox",{name:"학습 과목"})).toBeVisible();expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
 });
 test("keyboard-only Linux entry and task focus; review screenshots",async({page},testInfo)=>{
- await page.goto(base+"/linux-home.html");const entry=page.locator(".linux-home-actions .primary");await entry.focus();await page.keyboard.press("Enter");await expect(page).toHaveURL(/linux-course.html\?unit=1/);await expect(page.locator("#lesson-card h2")).toContainText("Linux와 Ubuntu");
+ await page.goto(base+"/linux-home.html");const entry=page.locator(".md-hero .md-action-primary");await entry.focus();await page.keyboard.press("Enter");await expect(page).toHaveURL(/linux-course.html\?unit=1/);await expect(page.locator("#lesson-card h2")).toContainText("Linux와 Ubuntu");
  await page.screenshot({path:testInfo.outputPath("linux-concept.png"),fullPage:true});
- await page.locator("#start-q").focus();await page.keyboard.press("Enter");const answer=page.locator("#lesson-card [data-answer]").first();await answer.focus();await page.keyboard.press("Enter");const feedback=page.locator("#feedback");await expect(feedback).toContainText("정답");await expect.poll(async()=>{const fb=await feedback.boundingBox(),nav=await page.locator(".linux-tabbar").boundingBox();return !!fb&&!!nav&&fb.y+fb.height<=nav.y;}).toBe(true);
+ await page.locator("#start-q").focus();await page.keyboard.press("Enter");const answer=page.locator('#lesson-card [data-answer="'+(await courseCorrect(page))+'"]');await answer.focus();await page.keyboard.press("Enter");const feedback=page.locator("#feedback");await expect(feedback).toContainText("정답");await expect.poll(async()=>{const fb=await feedback.boundingBox(),nav=await page.locator(".meowde-unified-tabs").boundingBox();return !!fb&&!!nav&&fb.y+fb.height<=nav.y;}).toBe(true);
  await page.screenshot({path:testInfo.outputPath("linux-answer.png"),fullPage:true});
 });
 test("Python first lesson reaches actual browser Python execution",async({page})=>{
@@ -163,7 +166,7 @@ test("Python first lesson reaches actual browser Python execution",async({page})
   const type=await page.evaluate(()=>cur().type);
   if(type==="concept")await page.getByRole("button",{name:"알겠어요"}).click();
   else{
-   if(type==="predict")await page.locator(".choice").first().click();
+   if(type==="predict")await page.locator(".choice").nth(await page.evaluate(()=>cur().answer)).click();
    if(type==="fill")await page.getByRole("button",{name:"print",exact:true}).click();
    if(type==="bughunt")await page.locator(".linebtn").nth(1).click();
    if(!(await page.locator(".feedback.ok").count()))await page.locator(".lesson-foot .btn").click();await expect(page.locator(".feedback.ok")).toBeVisible();await page.locator(".feedback .btn").click();

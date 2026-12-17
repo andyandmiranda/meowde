@@ -2,7 +2,7 @@
   function safeSave(){
     const state={lang:S.lang,done:S.done,next:S.next,xp:S.xp,churu:S.churu,streak:S.streak,milk:S.milk,cat:S.cat,unit:S.unit};
     if(hasLessonProgress()){
-      state.inProgress={lang:S.lang,lessonIndex:S.lessonIndex,idx:S.idx,queue:S.queue,combo:S.combo,maxCombo:S.maxCombo,firstTotal:S.firstTotal,firstCorrect:S.firstCorrect,xpEarned:S.xpEarned,daily:S.daily,sel:S.sel,fill:S.fill,checked:S.checked,correct:S.correct,hint:S.hint,output:S.output||'',write:S.write||''};
+      state.inProgress={lang:S.lang,lessonIndex:S.lessonIndex,idx:S.idx,queue:S.queue,combo:S.combo,maxCombo:S.maxCombo,firstTotal:S.firstTotal,firstCorrect:S.firstCorrect,xpEarned:S.xpEarned,daily:S.daily,sel:S.sel,fill:S.fill,checked:S.checked,correct:S.correct,hint:S.hint,output:S.output||'',write:S.write||'',mode:S.v414Mode||'',dailyKey:S.v414DailyKey||'',mistakeId:S.v414MistakeId||'',resumeKey:S.v414ResumeKey||'',stdinExerciseId:S.stdinExerciseId||'',stdinValue:typeof S.stdinValue==='string'?S.stdinValue:''};
     }
     if(typeof storageReadProblem!=='undefined'&&storageReadProblem)return false;
     const next=Object.assign({},typeof rawState==='object'&&rawState?rawState:{},state);
@@ -21,10 +21,19 @@
     pyLoading=true;
     runtimePromise=(async()=>{try{
       // The root now loads Pyodide lazily; this override must honor that loader.
-      if(typeof ensurePyodideLoader==='function')await ensurePyodideLoader();
-      if(typeof loadPyodide==='undefined')throw new Error('Pyodide loader is unavailable');
-      pyodide=await loadPyodide({indexURL:'https://cdn.jsdelivr.net/pyodide/v0.28.0/full/'});
-      pyReady=true;
+      let timer;
+      try{
+        const initialize=async()=>{
+          if(typeof ensurePyodideLoader==='function')await ensurePyodideLoader();
+          if(typeof loadPyodide==='undefined')throw new Error('Pyodide loader is unavailable');
+          return loadPyodide({indexURL:'https://cdn.jsdelivr.net/pyodide/v0.28.0/full/'});
+        };
+        // Assign only the winning result; a late initialization cannot replace it.
+        pyodide=await Promise.race([initialize(),new Promise((_,reject)=>{
+          timer=setTimeout(()=>reject(new Error('Python initialization timed out')),30000);
+        })]);
+        pyReady=true;
+      }finally{clearTimeout(timer)}
     }catch(error){
       pyodide=null;
       pyReady=false;

@@ -33,7 +33,7 @@ test("Five-tab navigation preserves progress and practice drafts; review stays i
     await expect(page).toHaveURL(new RegExp("tab="+tab));
     await page.waitForFunction(()=>document.documentElement.dataset.enhancementLoader==="ordered");
     await expect(page.locator(surface)).toBeVisible();
-    await expect(page.locator(".tabbar button.on")).toHaveAttribute("aria-label",label);
+    await expect(page.locator(".meowde-unified-tabs [aria-current=page]")).toHaveAttribute("aria-label",label);
     expect(await progress()).toEqual(before);
     expect(await page.evaluate(()=>localStorage.getItem("meowde-v419-achievements"))).toBe(achievements);
     await page.goto(base+"/python-lab.html#function-slots/practice");
@@ -55,16 +55,16 @@ test("Unknown entry tabs leave the default home screen usable",async({page})=>{
   await page.goto(base+"/?tab=constructor");
   await page.waitForFunction(()=>document.documentElement.dataset.enhancementLoader==="ordered");
   await expect(page.locator(".phase1-home")).toBeVisible();
-  await page.getByRole("button",{name:"학습",exact:true}).click();
+  await page.getByRole("navigation",{name:"메인 메뉴"}).getByRole("link",{name:"학습",exact:true}).click();
   await expect(page.locator("[data-learn-path=canonical]")).toBeVisible();
 });
 test("Canonical Home, Learn and Review do not inject duplicate Python lab CTA",async({page})=>{
   await page.goto(base+"/");
   await page.waitForFunction(()=>document.documentElement.dataset.enhancementLoader==="ordered");
   for(const tab of ["홈","학습"]){
-    await page.getByRole("button",{name:tab,exact:true}).last().click();
+    await page.getByRole("navigation",{name:"메인 메뉴"}).getByRole("link",{name:tab,exact:true}).click();
     await expect(page.locator("#python-lab-entry")).toHaveCount(0);
-    await expect(page.locator(".tabbar button[aria-label='심화']")).toHaveCount(1);
+    await expect(page.locator(".meowde-unified-tabs [aria-label='심화']")).toHaveCount(1);
   }
 });
 test("Five global tabs keep the same physical order on every screen",async({page})=>{
@@ -72,8 +72,8 @@ test("Five global tabs keep the same physical order on every screen",async({page
   await page.goto(base+"/");
   await page.waitForFunction(()=>document.documentElement.dataset.enhancementLoader==="ordered");
   for(const tab of ["홈","학습"]){
-    await page.getByRole("button",{name:tab,exact:true}).last().click();
-    const labels=await page.locator(".tabbar[data-phase1-navigation='five-tabs'] button").evaluateAll(nodes=>nodes.map(el=>el.getAttribute("aria-label")));
+    await page.getByRole("navigation",{name:"메인 메뉴"}).getByRole("link",{name:tab,exact:true}).click();
+    const labels=await page.locator(".meowde-unified-tabs .meowde-unified-tab").evaluateAll(nodes=>nodes.map(el=>el.getAttribute("aria-label")));
     expect(labels).toEqual(expected);
   }
   await page.goto(base+"/python-lab.html#values/challenge");
@@ -270,7 +270,7 @@ test('Linux corrupt practice session is preserved instead of overwritten',async(
 });
 
 test('Linux quiz feedback explains an error and keeps retry in the same flow',async({page})=>{
- await page.goto(base+'/linux-crash-course.html');await page.getByRole('button',{name:'예제 보기 →'}).click();await page.getByRole('button',{name:'직접 연습하기 →'}).click();const input=page.getByRole('textbox',{name:'연습 명령어'});await input.fill(await input.getAttribute('placeholder'));await page.getByRole('button',{name:'명령어 확인'}).click();await page.getByRole('button',{name:'도전 문제 풀기 →'}).click();await page.locator('#lesson .answers button').nth(1).click();
+ await page.goto(base+'/linux-crash-course.html');await page.getByRole('button',{name:'예제 보기 →'}).click();await page.getByRole('button',{name:'직접 연습하기 →'}).click();const input=page.getByRole('textbox',{name:'연습 명령어'});await input.fill(await input.getAttribute('placeholder'));await page.getByRole('button',{name:'명령어 확인'}).click();await page.getByRole('button',{name:'도전 문제 풀기 →'}).click();await page.locator('#lesson .answers').getByRole('button',{name:'ps',exact:true}).click();
  await expect(page.locator('.linux-feedback.bad')).toContainText('ps는');await expect(page.locator('#lesson .answers button').first()).toBeEnabled();
 });
 
@@ -290,7 +290,7 @@ test("Learn tab opens roadmap with unfinished lesson and preserves explicit resu
   await expect(page).toHaveURL(/tab=map/);
   await expect(page.locator("[data-learn-path=canonical]")).toBeVisible();
   await page.waitForFunction(()=>document.documentElement.dataset.enhancementLoader==="ordered");
-  await expect(page.locator(".tabbar button.on")).toHaveAttribute("aria-label","학습");
+  await expect(page.locator(".meowde-unified-tabs [aria-current=page]")).toHaveAttribute("aria-label","학습");
   expect(await snapshot()).toEqual(previous);
   await page.reload();
   await page.waitForFunction(()=>document.documentElement.dataset.enhancementLoader==="ordered");

@@ -1,12 +1,18 @@
 const {test,expect}=require("playwright/test");
 const base=process.env.MEOWDE_BASE_URL||"http://127.0.0.1:4173";
+
+// Correct choice of the current linux-course question; positions vary per question.
+async function courseCorrect(page){return page.evaluate(()=>U[state.unit][4][state.step-1][3]);}
+
+// Correct choice of the visible Linux concept quiz; positions vary per question.
+async function linuxCorrect(page){const texts=(await page.locator('#lesson .answers button').allTextContents()).map(t=>t.trim());const i=await page.evaluate(t=>{const l=LESSONS.find(x=>x.choices.length===t.length&&x.choices.every((c,j)=>c===t[j]));return l?l.answer:-1;},texts);if(i<0)throw new Error('unknown Linux quiz: '+texts.join(' | '));return i;}
 async function openChallenge(page){await page.getByRole("button",{name:"예제 보기 →"}).click();await page.getByRole("button",{name:"직접 연습하기 →"}).click();const input=page.getByRole("textbox",{name:"연습 명령어"});await input.fill(await input.getAttribute("placeholder"));await page.getByRole("button",{name:"명령어 확인"}).click();await page.getByRole("button",{name:"도전 문제 풀기 →"}).click();}
 test.use({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
 test("focused 12-unit lesson from home through graded levels, saved resume and completion",async({page})=>{
  const errors=[];page.on("pageerror",e=>errors.push(e.message));
  await page.goto(base+"/linux-home.html");
- await expect(page.locator(".linux-home-card .primary")).toHaveCount(1);
- const entry=page.locator(".linux-home-card .primary");
+ await expect(page.locator(".md-hero .md-action-primary")).toHaveCount(1);
+ const entry=page.locator(".md-hero .md-action-primary");
  await expect(entry).toBeVisible();
  await expect(entry).toHaveAttribute("href","/linux-course.html?unit=1");
  await entry.click();
@@ -18,17 +24,17 @@ test("focused 12-unit lesson from home through graded levels, saved resume and c
  await page.locator("#start-q").click();
  await expect(page.locator("#lesson-card")).toContainText("Lv1");
  // A wrong answer must explain the correction and never advance.
- await page.locator('#lesson-card [data-answer="1"]').click();
+ {const c=await courseCorrect(page);await page.locator('#lesson-card [data-answer="'+((c+1)%(await page.locator('#lesson-card [data-answer]').count()))+'"]').click();}
  await expect(page.locator("#feedback")).toContainText("정답:");
  await expect(page.locator("#lesson-card")).toContainText("Lv1");
  await page.getByRole("button",{name:"이 문제 다시 풀기"}).click();
- await page.locator('#lesson-card [data-answer="0"]').click();
+ await page.locator('#lesson-card [data-answer="'+(await courseCorrect(page))+'"]').click();
  await expect(page.locator("#feedback")).toContainText("정답!");
  await page.reload();
  await expect(page.locator("#lesson-card")).toContainText("Lv1");
  await expect(page.locator("#feedback")).toContainText("정답!");
  for(const level of [1,2,3]){
-  if(level>1){await expect(page.locator("#lesson-card")).toContainText("Lv"+level);await page.locator('#lesson-card [data-answer="0"]').click();await expect(page.locator("#feedback")).toContainText("정답!");}
+  if(level>1){await expect(page.locator("#lesson-card")).toContainText("Lv"+level);await page.locator('#lesson-card [data-answer="'+(await courseCorrect(page))+'"]').click();await expect(page.locator("#feedback")).toContainText("정답!");}
   await page.getByRole("button",{name:level<3?"다음 난이도 →":"단원 완료 →"}).click();
  }
  await expect(page.locator("#lesson-card")).toContainText("단원 완료");
@@ -62,7 +68,7 @@ test("library shows one tool at a time and grades search results",async({page})=
  await page.goto(base+"/linux-crash-course.html?view=bash");await expect(page.locator("#sim-input")).toBeHidden();await expect(page.locator("#bash-source")).toBeVisible();
 });
 test("quiz progress survives reload and opens the selected practice tool",async({page})=>{
- await page.goto(base+"/linux-crash-course.html");await openChallenge(page);await page.locator("#lesson .answers button").first().click();await page.reload();await expect(page.locator("#progress")).toContainText("1 / 9");
+ await page.goto(base+"/linux-crash-course.html");await openChallenge(page);await page.locator("#lesson .answers button").nth(await linuxCorrect(page)).click();await page.reload();await expect(page.locator("#progress")).toContainText("1 / 9");
  await page.goto(base+"/linux-crash-course.html?view=terminal");await expect(page.locator("#sim-input")).toBeVisible();await expect(page.locator("#lesson")).toBeHidden();
 });
 test("four-module map keeps the selected module through lesson return and reload",async({page})=>{

@@ -1,5 +1,5 @@
 const CACHE_PREFIX = "meowde-";
-const CACHE_NAME = "meowde-v491-learning-overview";
+const CACHE_NAME = "meowde-v499-common-shell";
 
 const REQUIRED_ASSETS = [
   "/assets/meowde-pink-unified.css",
@@ -147,11 +147,34 @@ const REQUIRED_ASSETS = [
   "/assets/linux-library-view.js",
   "/assets/linux-condition-practice.js",
   "/assets/linux-bash-practice.js",
-  "/assets/subject-navigation.js"
+  "/assets/subject-navigation.js",
+  "/assets/meowde-subject-selector.js",
+  "/assets/ml-foundations.js",
+  "/assets/ml-shell-view.js",
+  "/assets/meowde-unified-app-shell.js",
+  "/assets/meowde-unified-app-shell.css",
+  "/assets/meowde-surface.js",
+  "/assets/meowde-surface.css",
+  "/assets/learning-surface-ui.css",
+  "/assets/practice-theme-unified.css",
+  "/assets/linux-learning-map.js",
+  "/assets/linux-home-view.js",
+  "/assets/subject-surface-canonical.css",
+  "/assets/shared-five-tab-shell.css",
+  "/assets/ml-shell-view.css",
+  "/assets/app-shell-icons.js",
+  "/ml-foundations.html",
+  "/deep-learning.html",
+  "/together.html",
+  "/linux-course.html"
 ];
 
 self.addEventListener("install", event => {
-  event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(REQUIRED_ASSETS)).then(() => self.skipWaiting()));
+  event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(REQUIRED_ASSETS.map(asset =>
+    asset === "/" || /\.(html|js|css)$/.test(asset)
+      ? new Request(new URL(asset, self.location.origin), { cache: "reload" })
+      : asset
+  ))).then(() => self.skipWaiting()));
 });
 
 self.addEventListener("activate", event => {
@@ -184,9 +207,9 @@ self.addEventListener("fetch", event => {
           return response;
         })
         .catch(async () =>
-          (await caches.match(request, { ignoreSearch: true })) ||
-          (await caches.match("/v412.html")) ||
-          (await caches.match("/index.html")) ||
+          (await (await caches.open(CACHE_NAME)).match(request, { ignoreSearch: true })) ||
+          (await (await caches.open(CACHE_NAME)).match("/v412.html")) ||
+          (await (await caches.open(CACHE_NAME)).match("/index.html")) ||
           Response.error()
         )
     );
@@ -194,7 +217,7 @@ self.addEventListener("fetch", event => {
   }
 
   event.respondWith(
-    caches.match(request, { ignoreSearch: true }).then(cached => {
+    caches.open(CACHE_NAME).then(cache => cache.match(request, { ignoreSearch: true })).then(cached => {
       if (cached) return cached;
       return fetch(request).then(response => {
         if (!response || !response.ok) return response;

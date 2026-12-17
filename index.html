@@ -36,7 +36,7 @@
 .meowde-coach-choice:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 .meowde-coach-section{padding:8px 18px 12px}.meowde-coach-section h3{font-size:16px}.meowde-coach-styles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:0 18px 24px}.meowde-coach-style{display:grid;gap:5px;padding:14px 12px;text-align:left;border:2px solid var(--line);border-radius:16px;background:#fff}.meowde-coach-style.selected{border-color:var(--mint);background:var(--mint2)}.meowde-coach-style small{font-size:11px;line-height:1.5;color:var(--muted)}.meowde-character-image{display:block;width:100%;height:132px;object-fit:contain}.meowde-lesson-character{width:68px;height:78px;flex-shrink:0}.meowde-coach-style:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 </style>
-<link rel="stylesheet" href="/assets/meowde-pink-unified.css?v=1"></head>
+<link rel="stylesheet" href="/assets/meowde-pink-unified.css?v=1"><link rel="stylesheet" href="/assets/meowde-unified-app-shell.css?v=7"></head>
 <body><div class="app" id="app"><div class="meowde-boot" role="status" aria-live="polite"><img src="/assets/meowde-approved-base.svg?v=450" alt="" width="58" height="68"><strong>Meowde</strong><span>준비 중</span></div></div>
 <script src="/assets/lessons-ko.js?v=423"></script>
 <script src="/assets/lessons-en.js?v=423"></script>
@@ -96,7 +96,7 @@ try{
 }catch(error){storageReadProblem=error instanceof SyntaxError||error.message==='invalid learning record'?'corrupt':'unreadable'}
 const S=Object.assign({lang:'ko',screen:'home',unit:0,done:[],next:0,xp:0,churu:120,streak:1,milk:5,cat:'a',idx:0,queue:[],lessonIndex:0,combo:0,maxCombo:0,firstTotal:0,firstCorrect:0,xpEarned:0,daily:false,sel:null,fill:null,checked:false,correct:false,loading:false,hint:false,output:'',write:''}, rawState);
 function hasLessonProgress(){return Array.isArray(S.queue)&&S.queue.length>0&&S.idx>=0&&S.idx<S.queue.length&&Number.isInteger(S.lessonIndex)}
-function restoreLessonProgress(){const p=rawState.inProgress;if(!p||!Array.isArray(p.queue)||!p.queue.length)return;S.lang=DATA[p.lang]?p.lang:S.lang;S.lessonIndex=Math.max(0,Math.min(Number(p.lessonIndex)||0,lessons().length-1));S.queue=p.queue;S.idx=Math.max(0,Math.min(Number(p.idx)||0,S.queue.length-1));S.combo=Number(p.combo)||0;S.maxCombo=Number(p.maxCombo)||0;S.firstTotal=Number(p.firstTotal)||S.queue.filter(e=>e.type!=='concept').length;S.firstCorrect=Number(p.firstCorrect)||0;S.xpEarned=Number(p.xpEarned)||0;S.daily=!!p.daily;S.sel=p.sel??null;S.fill=p.fill??null;S.checked=!!p.checked;S.correct=!!p.correct;S.hint=!!p.hint;S.output=p.output||'';S.write=p.write||'';S.loading=false}
+function restoreLessonProgress(){const p=rawState.inProgress;if(!p||!Array.isArray(p.queue)||!p.queue.length)return;S.lang=DATA[p.lang]?p.lang:S.lang;S.lessonIndex=Math.max(0,Math.min(Number(p.lessonIndex)||0,lessons().length-1));S.queue=p.queue;S.idx=Math.max(0,Math.min(Number(p.idx)||0,S.queue.length-1));S.combo=Number(p.combo)||0;S.maxCombo=Number(p.maxCombo)||0;S.firstTotal=Number(p.firstTotal)||S.queue.filter(e=>e.type!=='concept').length;S.firstCorrect=Number(p.firstCorrect)||0;S.xpEarned=Number(p.xpEarned)||0;S.daily=!!p.daily;S.sel=p.sel??null;S.fill=p.fill??null;S.checked=!!p.checked;S.correct=!!p.correct;S.hint=!!p.hint;S.output=p.output||'';S.write=p.write||'';S.v414Mode=p.mode||'';S.v414DailyKey=p.dailyKey||'';S.v414MistakeId=p.mistakeId||'';S.v414ResumeKey=p.resumeKey||'';S.stdinExerciseId=p.stdinExerciseId||'';S.stdinValue=typeof p.stdinValue==='string'?p.stdinValue:'';S.loading=false}
 restoreLessonProgress();
 function preserveDeferredLessonState(state){
  // The base shell has only 30 lessons. Keep later sessions intact on disk until
@@ -111,7 +111,7 @@ function save(transform){
  // Never replace an unreadable or malformed learner record with fresh defaults.
  if(storageReadProblem){lessonSaveFailed=true;return false}
  const state=Object.assign({},rawState,{lang:S.lang,done:S.done,next:S.next,xp:S.xp,churu:S.churu,streak:S.streak,milk:S.milk,cat:S.cat,unit:S.unit});
- if(hasLessonProgress())state.inProgress={lang:S.lang,lessonIndex:S.lessonIndex,idx:S.idx,queue:S.queue,combo:S.combo,maxCombo:S.maxCombo,firstTotal:S.firstTotal,firstCorrect:S.firstCorrect,xpEarned:S.xpEarned,daily:S.daily,sel:S.sel,fill:S.fill,checked:S.checked,correct:S.correct,hint:S.hint,output:S.output||'',write:S.write||''};
+ if(hasLessonProgress())state.inProgress={lang:S.lang,lessonIndex:S.lessonIndex,idx:S.idx,queue:S.queue,combo:S.combo,maxCombo:S.maxCombo,firstTotal:S.firstTotal,firstCorrect:S.firstCorrect,xpEarned:S.xpEarned,daily:S.daily,sel:S.sel,fill:S.fill,checked:S.checked,correct:S.correct,hint:S.hint,output:S.output||'',write:S.write||'',mode:S.v414Mode||'',dailyKey:S.v414DailyKey||'',mistakeId:S.v414MistakeId||'',resumeKey:S.v414ResumeKey||'',stdinExerciseId:S.stdinExerciseId||'',stdinValue:typeof S.stdinValue==='string'?S.stdinValue:''};
  else delete state.inProgress; // Completing a lesson must clear ordinary pending progress.
  try{
   const next=preserveDeferredLessonState(state);
@@ -213,8 +213,10 @@ function ensurePyodideLoader(){
   if(script)script.remove();
   script=document.createElement('script');script.id='meowde-pyodide-loader';
   script.src='https://cdn.jsdelivr.net/pyodide/v0.28.0/full/pyodide.js';script.async=true;
-  const failed=()=>{script.remove();reject(new Error('Pyodide loader unavailable'))};
-  script.addEventListener('load',()=>typeof loadPyodide!=='undefined'?resolve():failed(),{once:true});
+  let timer;
+  const failed=()=>{clearTimeout(timer);script.remove();reject(new Error('Pyodide loader unavailable'))};
+  script.addEventListener('load',()=>{clearTimeout(timer);if(typeof loadPyodide!=='undefined')resolve();else failed()},{once:true});
+  timer=setTimeout(failed,15000);
   script.addEventListener('error',failed,{once:true});
   document.head.append(script);
  });
@@ -274,4 +276,4 @@ function openRequestedLesson(){
  return true;
 }
 const app=document.getElementById('app');const initialEntryTab=new URLSearchParams(location.search).get('tab');if(openRequestedLesson()){}else if(initialEntryTab==='map')renderMap();else if(initialEntryTab==='home')renderHome();else if(initialEntryTab==='my')renderRoom();else if(hasLessonProgress())renderLesson();else renderHome();try{if(!localStorage.getItem('meowde-v410-seen')){localStorage.setItem('meowde-v410-seen','1');setTimeout(()=>langSheet(),300)}}catch{setTimeout(()=>langSheet(),300)}
-</script><script src="/assets/meowde-subject-hub.js"></script><script>if(window.MeowdeSubjectHub){const mountSubjectHub=()=>window.MeowdeSubjectHub.mount("python");mountSubjectHub();const appRoot=document.getElementById("app");if(appRoot&&window.MutationObserver){new MutationObserver(()=>{const slot=document.getElementById("meowde-subject-overview");if(slot&&!slot.firstChild)mountSubjectHub();}).observe(appRoot,{childList:true});}}</script><script src="/assets/tester-report.js"></script><script defer src="/assets/lesson-qa-report.js"></script><script defer src="/assets/lesson-learning-polish.js"></script><script src="/assets/meowde-subject-selector.js?v=1"></script></body></html>
+</script><script src="/assets/meowde-subject-hub.js"></script><script>if(window.MeowdeSubjectHub){const mountSubjectHub=()=>window.MeowdeSubjectHub.mount("python");mountSubjectHub();const appRoot=document.getElementById("app");if(appRoot&&window.MutationObserver){new MutationObserver(()=>{const slot=document.getElementById("meowde-subject-overview");if(slot&&!slot.firstChild)mountSubjectHub();}).observe(appRoot,{childList:true});}}</script><script src="/assets/tester-report.js"></script><script defer src="/assets/lesson-qa-report.js"></script><script defer src="/assets/lesson-learning-polish.js"></script><script src="/assets/meowde-subject-selector.js?v=1"></script><script src="/assets/meowde-unified-app-shell.js?v=7"></script></body></html>
