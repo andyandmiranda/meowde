@@ -18,7 +18,7 @@ test('Python focus pilot keeps the original miss through concept, similar, appli
  expect(await page.evaluate(()=>cur().focusStage)).toBe('missed');
  await page.locator('#code-editor').fill('print("야옹")');await page.locator('.lesson-foot .btn').click();await expect(page.locator('.feedback.ok')).toBeVisible();await page.locator('.feedback .btn').click();
  await expect(page.locator('.card')).toContainText('코드');await page.locator('.lesson-foot .btn').click();
- await page.locator('.choice').first().click();await expect(page.locator('.feedback.ok')).toBeVisible();await page.locator('.feedback .btn').click();
+ await page.locator('.choice').nth(await page.evaluate(()=>cur().answer)).click();await expect(page.locator('.feedback.ok')).toBeVisible();await page.locator('.feedback .btn').click();
  await page.reload();await page.waitForFunction(()=>document.documentElement.dataset.enhancementLoader==='ordered');expect(await page.evaluate(()=>cur().focusStage)).toBe('application');
  await page.locator('#code-editor').fill('print("Hello")');await page.locator('.lesson-foot .btn').click();await expect(page.locator('.feedback.no')).toBeVisible({timeout:60000});await expect(page.locator('[data-focus-answer]')).toContainText('MEOWDE');await page.locator('.feedback .btn').click();
  await page.getByRole('button',{name:'print',exact:true}).click();await page.locator('.lesson-foot .btn').click();await page.locator('.feedback .btn').click();

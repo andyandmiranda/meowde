@@ -1,5 +1,8 @@
 const {test,expect}=require("playwright/test");
 const base=process.env.MEOWDE_BASE_URL||"http://127.0.0.1:4173";
+
+// Correct choice of the current linux-course question; positions vary per question.
+async function courseCorrect(page){return page.evaluate(()=>U[state.unit][4][state.step-1][3]);}
 test.use({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
 async function start(page,origin=base){await page.goto(origin+"/linux-start.html");await page.locator("#lesson-action").click();await page.locator("#lesson-action").click();}
 async function submit(page,command){await page.locator("#lesson-input").fill(command);await page.locator("#lesson-action").click();}
@@ -151,7 +154,7 @@ for(const width of [320,375,390,768])test("Python navigation and editor fit view
 test("keyboard-only Linux entry and task focus; review screenshots",async({page},testInfo)=>{
  await page.goto(base+"/linux-home.html");const entry=page.locator(".md-hero .md-action-primary");await entry.focus();await page.keyboard.press("Enter");await expect(page).toHaveURL(/linux-course.html\?unit=1/);await expect(page.locator("#lesson-card h2")).toContainText("Linux와 Ubuntu");
  await page.screenshot({path:testInfo.outputPath("linux-concept.png"),fullPage:true});
- await page.locator("#start-q").focus();await page.keyboard.press("Enter");const answer=page.locator("#lesson-card [data-answer]").first();await answer.focus();await page.keyboard.press("Enter");const feedback=page.locator("#feedback");await expect(feedback).toContainText("정답");await expect.poll(async()=>{const fb=await feedback.boundingBox(),nav=await page.locator(".meowde-unified-tabs").boundingBox();return !!fb&&!!nav&&fb.y+fb.height<=nav.y;}).toBe(true);
+ await page.locator("#start-q").focus();await page.keyboard.press("Enter");const answer=page.locator('#lesson-card [data-answer="'+(await courseCorrect(page))+'"]');await answer.focus();await page.keyboard.press("Enter");const feedback=page.locator("#feedback");await expect(feedback).toContainText("정답");await expect.poll(async()=>{const fb=await feedback.boundingBox(),nav=await page.locator(".meowde-unified-tabs").boundingBox();return !!fb&&!!nav&&fb.y+fb.height<=nav.y;}).toBe(true);
  await page.screenshot({path:testInfo.outputPath("linux-answer.png"),fullPage:true});
 });
 test("Python first lesson reaches actual browser Python execution",async({page})=>{
@@ -163,7 +166,7 @@ test("Python first lesson reaches actual browser Python execution",async({page})
   const type=await page.evaluate(()=>cur().type);
   if(type==="concept")await page.getByRole("button",{name:"알겠어요"}).click();
   else{
-   if(type==="predict")await page.locator(".choice").first().click();
+   if(type==="predict")await page.locator(".choice").nth(await page.evaluate(()=>cur().answer)).click();
    if(type==="fill")await page.getByRole("button",{name:"print",exact:true}).click();
    if(type==="bughunt")await page.locator(".linebtn").nth(1).click();
    if(!(await page.locator(".feedback.ok").count()))await page.locator(".lesson-foot .btn").click();await expect(page.locator(".feedback.ok")).toBeVisible();await page.locator(".feedback .btn").click();
