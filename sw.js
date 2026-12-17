@@ -1,5 +1,5 @@
 const CACHE_PREFIX = "meowde-";
-const CACHE_NAME = "meowde-v502-map-english";
+const CACHE_NAME = "meowde-v503-telemetry";
 
 const REQUIRED_ASSETS = [
   "/assets/meowde-pink-unified.css",
@@ -152,6 +152,7 @@ const REQUIRED_ASSETS = [
   "/assets/ml-foundations.js",
   "/assets/ml-shell-view.js",
   "/assets/meowde-unified-app-shell.js",
+  "/assets/meowde-telemetry.js",
   "/assets/meowde-unified-app-shell.css",
   "/assets/meowde-surface.js",
   "/assets/meowde-surface.css",
