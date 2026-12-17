@@ -1,5 +1,5 @@
 const CACHE_PREFIX = "meowde-";
-const CACHE_NAME = "meowde-v500-launch-fixes";
+const CACHE_NAME = "meowde-v501-shell-language";
 
 const REQUIRED_ASSETS = [
   "/assets/meowde-pink-unified.css",

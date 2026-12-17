@@ -39,7 +39,7 @@
   function language(s){
     if(s==='ml'&&subject()==='ml'){const value=new URLSearchParams(root.location.search).get('lang');if(value==='ko'||value==='en')return value;}
     if(s==='python'&&typeof S!=='undefined'&&S.lang)return S.lang==='en'?'en':'ko';
-    if(s!=='python'&&s!=='ml')return 'ko';
+    // Linux and deep learning follow the language saved in Python settings, so the shared top bar and tabs match their English tab screens.
     try{return JSON.parse(root.localStorage.getItem('meowde-v410-state')||'{}').lang==='en'?'en':'ko';}catch{return 'ko';}
   }
   function route(s,t){
