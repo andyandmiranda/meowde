@@ -234,8 +234,8 @@
   document.title='Meowde v4.13 — Mobile UX Refresh';
   window.__MEOWDE_VERSION__='4.13-coach-learning-styles';
   if(S.screen==='lesson'&&hasLessonProgress())renderLesson();
-  // Keep the screen this page load opened (?tab=my or ?tab=map); repainting Home here made My and Learn flash Home first.
-  else if(S.screen==='room'&&typeof renderRoom==='function')renderRoom();
-  else if(S.screen==='map'&&typeof renderMap==='function')renderMap();
+  // Leave the screen this page load opened (?tab=my or ?tab=map) as it is: repainting Home here made My and Learn flash Home first,
+  // and repainting My or the map here showed a half-enhanced screen that the release loader then redraws.
+  else if(S.screen==='room'||S.screen==='map'){}
   else renderHome();
 })();
