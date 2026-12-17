@@ -50,6 +50,7 @@ load();render();$('again').onclick=()=>{const previous=[state.current,state.stag
   return;
  }
  lesson.hidden=true;finish.hidden=true;
+ if(en){const h=map.querySelector('h3');if(h)h.textContent='Units';$('units').setAttribute('aria-label','Learning units');$('progress-label').textContent=progressText();if(!state.warning)$('storage-status').textContent='Each unit is done once you pass understanding, applying and recalling.';const f=document.querySelector('p.footer');if(f)f.innerHTML='Deep learning concepts course · saved as its own subject<br>Your Python, Linux and ML records, XP and Churu stay the same';}
  if(tab==='learn'){
   if(en)document.documentElement.lang='en';
   document.querySelector('main>h1').textContent=tr('딥러닝 학습 지도','Deep learning map');
