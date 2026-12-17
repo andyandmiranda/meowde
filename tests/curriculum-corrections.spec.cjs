@@ -1,5 +1,8 @@
 const {test,expect}=require('playwright/test');
 const base=process.env.MEOWDE_BASE_URL||'http://127.0.0.1:4173';
+
+// Correct choice of the visible Linux concept quiz; positions vary per question.
+async function linuxCorrect(page){const texts=(await page.locator('#lesson .answers button').allTextContents()).map(t=>t.trim());const i=await page.evaluate(t=>{const l=LESSONS.find(x=>x.choices.length===t.length&&x.choices.every((c,j)=>c===t[j]));return l?l.answer:-1;},texts);if(i<0)throw new Error('unknown Linux quiz: '+texts.join(' | '));return i;}
 async function openLinuxChallenge(page){await page.getByRole('button',{name:'예제 보기 →'}).click();await page.getByRole('button',{name:'직접 연습하기 →'}).click();const input=page.getByRole('textbox',{name:'연습 명령어'});await input.fill(await input.getAttribute('placeholder'));await page.getByRole('button',{name:'명령어 확인'}).click();await page.getByRole('button',{name:'도전 문제 풀기 →'}).click();}
 
 for(const lang of ['ko','en']){
@@ -106,7 +109,7 @@ test('Linux bottom tab opens practice and quizzes disclose theory-only units',as
  await page.goto(base+'/linux-crash-course.html');
  await page.evaluate(()=>document.querySelectorAll('#nav button')[1].click());
  await openLinuxChallenge(page);
- await page.locator('#lesson .answers button').first().click();
+ await page.locator('#lesson .answers button').nth(await linuxCorrect(page)).click();
  await page.goto(base+'/linux-crash-course.html?view=terminal');
  await page.locator('#sim-missions button').nth(4).click();
  await expect(page.locator('#sim-goal')).toContainText('마지막 두 줄');
@@ -134,7 +137,7 @@ test('unreadable Python and Linux quiz progress is preserved after opening or an
  expect(await page.evaluate(()=>localStorage.getItem('meowde-v425-state-backup'))).toBe('existing backup');
  await page.goto(base+'/linux-crash-course.html');
  await page.locator('#more-learning > summary').click();
- await page.locator('#lesson .answers button').first().click();
+ await page.locator('#lesson .answers button').nth(await linuxCorrect(page)).click();
  await expect(page.locator('#library-storage-status')).toContainText('원본은 보존');
  expect(await page.evaluate(()=>localStorage.getItem('meowde-linux-cram-v1'))).toBe(raw);
  expect(await page.evaluate(()=>localStorage.getItem('meowde-v410-state'))).toBe(raw);

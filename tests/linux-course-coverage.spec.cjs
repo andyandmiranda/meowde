@@ -1,13 +1,17 @@
 const {test,expect}=require('playwright/test');
 const base=process.env.MEOWDE_BASE_URL||'http://127.0.0.1:4173';
+// Correct choice of the visible Linux concept quiz; positions vary per question.
+async function linuxCorrect(page){const texts=(await page.locator('#lesson .answers button').allTextContents()).map(t=>t.trim());const i=await page.evaluate(t=>{const l=LESSONS.find(x=>x.choices.length===t.length&&x.choices.every((c,j)=>c===t[j]));return l?l.answer:-1;},texts);if(i<0)throw new Error('unknown Linux quiz: '+texts.join(' | '));return i;}
+
 async function openChallenge(page){await page.getByRole('button',{name:'예제 보기 →'}).click();await page.getByRole('button',{name:'직접 연습하기 →'}).click();const input=page.getByRole('textbox',{name:/^(연습 명령어|Bash 조건문 연습 코드)$/});const label=await input.getAttribute('aria-label');const sample=label==='Bash 조건문 연습 코드'?['if [ "$battery" -lt 30 ]; then','echo "충전이 필요해요"','else','echo "계속 사용할 수 있어요"','fi'].join('\n'):await input.getAttribute('placeholder');await input.fill(sample);await page.getByRole('button',{name:'명령어 확인'}).click();await page.getByRole('button',{name:'도전 문제 풀기 →'}).click();}
 
 test('all nine Linux concept quizzes reject a distractor and retain completion after reload',async({page})=>{
  await page.goto(base+'/linux-crash-course.html');
  for(let i=0;i<9;i++){
   await openChallenge(page);
-  await page.locator('#lesson .answers button').nth(1).click();await expect(page.locator('#lesson [role="status"]')).toContainText('아직 아니');
-  await page.locator('#lesson .answers button').first().click();await expect(page.locator('#lesson [role="status"]')).toContainText('정답이에요');
+  const correct=await linuxCorrect(page),count=await page.locator('#lesson .answers button').count();
+  await page.locator('#lesson .answers button').nth((correct+1)%count).click();await expect(page.locator('#lesson [role="status"]')).toContainText('아직 아니');
+  await page.locator('#lesson .answers button').nth(correct).click();await expect(page.locator('#lesson [role="status"]')).toContainText('정답이에요');
   if(i<8)await page.getByRole('button',{name:'다음 단원 →'}).click();
  }
  await page.reload();await expect(page.locator('#progress')).toContainText('9 / 9');
