@@ -46,9 +46,13 @@ if(mode==="condition"&&condition)condition.hidden=false;
 if(mode==="bash"&&bash)bash.hidden=false;
 if(mode==="source")practiceHub.hidden=false;
 if(mode==="overview"){
+ // The Deepen hub follows the saved Python language like the shared shell; the practice screens it opens are still Korean.
+ const en=(()=>{try{return JSON.parse(localStorage.getItem("meowde-v410-state")||"{}").lang==="en"}catch{return false}})(),tr=(ko,english)=>en?english:ko;
+ const entryEn={concept:"Concept lessons",terminal:"Virtual terminal missions",condition:"Conditional statements practice",bash:"Write Bash yourself",source:"Original exercises"};
+ if(en)document.documentElement.lang="en";
  const panel=document.createElement("section");
  panel.className="md-subject-overview";
- panel.innerHTML=MeowdeSurface.deepen({title:"Linux 심화 학습",copy:"개념부터 터미널·Bash 실습까지 내 속도로 학습해요.",resume:{title:"심화 학습 이어가기",copy:"기존 개념 학습 및 실습 기록을 그대로 사용해요.",actions:[{label:"개념 학습 열기",href:"/linux-crash-course.html?view=concept"}]},entries:Object.entries(modes).filter(([value])=>value!=="overview").map(([value,[title]])=>({title,href:"/linux-crash-course.html?view="+value}))});
+ panel.innerHTML=MeowdeSurface.deepen({title:tr("Linux 심화 학습","Linux Deepen"),copy:tr("개념부터 터미널·Bash 실습까지 내 속도로 학습해요.","Learn at your own pace, from concepts to terminal and Bash practice. Practice screens are in Korean for now."),resume:{title:tr("심화 학습 이어가기","Continue deepening"),copy:tr("기존 개념 학습 및 실습 기록을 그대로 사용해요.","Your existing concept and practice records carry over."),actions:[{label:tr("개념 학습 열기","Open concept lessons"),href:"/linux-crash-course.html?view=concept"}]},entries:Object.entries(modes).filter(([value])=>value!=="overview").map(([value,[title]])=>({title:en?entryEn[value]:title,href:"/linux-crash-course.html?view="+value}))});
  practiceHub.before(panel);
  more.hidden=true;
 }

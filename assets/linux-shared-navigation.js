@@ -67,7 +67,12 @@ if(active==='my'&&path.endsWith('/linux-home.html')){
   count=Object.keys(quiz.done||{}).filter(k=>/^[0-8]$/.test(k)&&quiz.done[k]===true).length;
   summary=guided.state.step===4?'완료':guided.state.step===0?'학습 전':'진행 중';
  }catch{summary='기록을 읽지 못했어요';}
- section.innerHTML=MeowdeSurface.my({title:'마이',copy:'Linux 학습 기록과 설정을 확인해요.',progress:{title:'개념 퀴즈 '+count+' / 9 완료',copy:'첫 폴더 만들기 · '+summary,progress:{done:count,total:9},actions:[{label:'학습 이어하기 →',href:'/linux-home.html?tab=learn'}]},extra:MeowdeSurface.card({kicker:'최근 기록',title:'Linux 학습',actions:[{label:'이전 학습 기록 보기',href:'/robotics.html'}]})+'<a class="secondary linux-settings-link" href="/?tab=my">공통 프로필·설정</a>'});
+ // Count the same 12-unit course that Linux Home shows, so both tabs give one number; the older quiz count stays as a detail line.
+ let courseDone=0;
+ try{const raw=localStorage.getItem('meowde-linux-course-v1'),p=raw===null?null:JSON.parse(raw);if(p&&p.version===1&&p.done&&typeof p.done==='object'&&!Array.isArray(p.done))courseDone=Object.keys(p.done).filter(k=>p.done[k]===true).length;}catch{}
+ const en=(()=>{try{return JSON.parse(localStorage.getItem('meowde-v410-state')||'{}').lang==='en'}catch{return false}})(),tr=(ko,english)=>en?english:ko;
+ if(en){document.documentElement.lang='en';summary={'완료':'done','학습 전':'not started','진행 중':'in progress','기록을 읽지 못했어요':'records could not be read'}[summary]||summary;}
+ section.innerHTML=MeowdeSurface.my({title:tr('마이','My'),copy:tr('Linux 학습 기록과 설정을 확인해요.','Check your Linux learning records and settings.'),progress:{title:tr('Linux 기초 '+courseDone+' / 12단원 완료','Linux Basics '+courseDone+' / 12 units done'),copy:tr('개념 퀴즈 '+count+' / 9 · 첫 폴더 만들기 '+summary,'Concept quizzes '+count+' / 9 · First folder: '+summary),progress:{done:courseDone,total:12},actions:[{label:tr('학습 이어하기 →','Resume learning →'),href:'/linux-home.html?tab=learn'}]},extra:MeowdeSurface.card({kicker:tr('최근 기록','Recent records'),title:tr('Linux 학습','Linux learning'),actions:[{label:tr('이전 학습 기록 보기','View earlier learning records'),href:'/robotics.html'}]})+'<a class="secondary linux-settings-link" href="/?tab=my">'+tr('공통 프로필·설정','Shared profile and settings')+'</a>'});
  main.replaceChildren(header,section);
 }
 if(library){
