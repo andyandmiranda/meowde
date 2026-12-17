@@ -77,6 +77,13 @@
     if(!root.document.body)return;
     const s=subject(),t=tab();
     const host=root.document.getElementById('app')||root.document.querySelector('main')||root.document.body;
+    // Focused Python screens (lesson, result) render without a tab bar and own the whole viewport.
+    // Adding the shell there would cover the lesson's own footer button.
+    if(s==='python'&&host.id==='app'&&!host.querySelector('.tabbar,.meowde-unified-tabs')){
+      root.document.querySelectorAll('body > .meowde-unified-tabs').forEach(n=>n.remove());
+      root.document.body.classList.remove('meowde-unified-shell');
+      return;
+    }
     const oldHeader=root.document.querySelector('body > .meowde-unified-top, body > .meowde-shell-header')||host.querySelector('.meowde-unified-top')||host.querySelector('.top, .meowde-shell-header, .meowde-canonical-top');
     let header=oldHeader;
     if(!header){
@@ -106,7 +113,7 @@
       root.MeowdeSurface?.frame(content,t);
       if(content)content.classList.toggle('md-overview-host',!!content.querySelector('[data-md-layout="home"],[data-md-layout="my"]'));
     }
-    let nav=root.document.querySelector('.meowde-unified-tabs');
+    let nav=host.id==='app'?host.querySelector('.meowde-unified-tabs,.tabbar'):root.document.querySelector('.meowde-unified-tabs');
     if(!nav){
       nav=root.document.querySelector('.meowde-lab-tabbar,.linux-tabbar,.tabbar,.meowde-tabbar');
       if(!nav){nav=root.document.createElement('nav');root.document.body.append(nav);}
@@ -122,7 +129,7 @@
         // Preserve native in-place Python navigation, including its screen state and renderer.
         const p=root.location.pathname;
         if(s==='python'&&(p==='/'||p.endsWith('/index.html')||p.endsWith('/v412.html'))){
-          const fn={home:root.renderHome,learn:root.renderMap,my:root.renderRoom}[a.dataset.tab];if(typeof fn==='function'){e.preventDefault();fn();}
+          const fn={home:root.renderHome,learn:root.renderMap,my:root.renderProfile||root.renderRoom}[a.dataset.tab];if(typeof fn==='function'){e.preventDefault();fn();}
         }
       }));
     }

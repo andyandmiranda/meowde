@@ -2,7 +2,7 @@ const {test,expect}=require('playwright/test');
 const base=process.env.MEOWDE_BASE_URL||'http://127.0.0.1:4173';
 async function ready(page){await page.waitForFunction(()=>document.documentElement.dataset.enhancementLoader==='ordered');}
 async function select(page,index){
- await page.locator('.tabbar button').filter({hasText:/^(학습|Learn)$/}).click();
+ await page.locator('.meowde-unified-tabs .meowde-unified-tab').filter({hasText:/^(학습|Learn)$/}).click();
  await page.locator('.unit-tabs button').nth(Math.floor(index/10)).click();
  await page.locator(`button.node[data-lesson-index="${index}"]`).click();
  const guard=page.locator('.start-guard');if(await guard.count())await guard.locator('button').last().click();
@@ -125,7 +125,7 @@ test('switching a lesson around Smart Review preserves counters and grants its d
  }});
  await page.goto(base+'/');await ready(page);
  async function openSmart(){
-  await page.getByRole('button',{name:'학습',exact:true}).click();
+  await page.getByRole('navigation',{name:'메인 메뉴'}).getByRole('link',{name:'학습',exact:true}).click();
    await page.locator('.learn-review-entry button').click();
   await page.locator('.v417-smart-card .btn').click();
   if(await page.locator('.start-guard').count())await page.locator('.start-guard button').last().click();

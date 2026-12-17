@@ -59,7 +59,7 @@ for(const lang of ['ko','en'])test('all 60 '+lang+' lessons can be completed thr
    await page.locator('.lesson-foot .btn').click();
    if([9,29,49].includes(lesson)){
     await page.reload();await page.waitForFunction(()=>document.documentElement.dataset.enhancementLoader==='ordered');
-    expect(await page.evaluate(()=>S.done.length)).toBe(lesson+1);await page.locator('.tabbar button').nth(1).click();
+    expect(await page.evaluate(()=>S.done.length)).toBe(lesson+1);await page.locator('.meowde-unified-tabs .meowde-unified-tab').nth(1).click();
    }
    await page.locator('.unit-tabs button').nth(Math.floor((lesson+1)/10)).click();await page.locator('.node.current').click();
   }

@@ -33,7 +33,7 @@ test("Five-tab navigation preserves progress and practice drafts; review stays i
     await expect(page).toHaveURL(new RegExp("tab="+tab));
     await page.waitForFunction(()=>document.documentElement.dataset.enhancementLoader==="ordered");
     await expect(page.locator(surface)).toBeVisible();
-    await expect(page.locator(".tabbar button.on")).toHaveAttribute("aria-label",label);
+    await expect(page.locator(".meowde-unified-tabs [aria-current=page]")).toHaveAttribute("aria-label",label);
     expect(await progress()).toEqual(before);
     expect(await page.evaluate(()=>localStorage.getItem("meowde-v419-achievements"))).toBe(achievements);
     await page.goto(base+"/python-lab.html#function-slots/practice");
@@ -55,7 +55,7 @@ test("Unknown entry tabs leave the default home screen usable",async({page})=>{
   await page.goto(base+"/?tab=constructor");
   await page.waitForFunction(()=>document.documentElement.dataset.enhancementLoader==="ordered");
   await expect(page.locator(".phase1-home")).toBeVisible();
-  await page.getByRole("button",{name:"학습",exact:true}).click();
+  await page.getByRole("navigation",{name:"메인 메뉴"}).getByRole("link",{name:"학습",exact:true}).click();
   await expect(page.locator("[data-learn-path=canonical]")).toBeVisible();
 });
 test("Canonical Home, Learn and Review do not inject duplicate Python lab CTA",async({page})=>{
@@ -64,7 +64,7 @@ test("Canonical Home, Learn and Review do not inject duplicate Python lab CTA",a
   for(const tab of ["홈","학습"]){
     await page.getByRole("button",{name:tab,exact:true}).last().click();
     await expect(page.locator("#python-lab-entry")).toHaveCount(0);
-    await expect(page.locator(".tabbar button[aria-label='심화']")).toHaveCount(1);
+    await expect(page.locator(".meowde-unified-tabs [aria-label='심화']")).toHaveCount(1);
   }
 });
 test("Five global tabs keep the same physical order on every screen",async({page})=>{
@@ -290,7 +290,7 @@ test("Learn tab opens roadmap with unfinished lesson and preserves explicit resu
   await expect(page).toHaveURL(/tab=map/);
   await expect(page.locator("[data-learn-path=canonical]")).toBeVisible();
   await page.waitForFunction(()=>document.documentElement.dataset.enhancementLoader==="ordered");
-  await expect(page.locator(".tabbar button.on")).toHaveAttribute("aria-label","학습");
+  await expect(page.locator(".meowde-unified-tabs [aria-current=page]")).toHaveAttribute("aria-label","학습");
   expect(await snapshot()).toEqual(previous);
   await page.reload();
   await page.waitForFunction(()=>document.documentElement.dataset.enhancementLoader==="ordered");
