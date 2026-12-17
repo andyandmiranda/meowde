@@ -17,8 +17,8 @@
 .meowde-unified-tabs .meowde-unified-disabled{opacity:.4;cursor:not-allowed}
 .meowde-unified-shell main,.meowde-unified-shell #app{box-sizing:border-box}
 .meowde-unified-shell main{padding-bottom:max(96px,calc(88px + env(safe-area-inset-bottom)))}
-/* Python screens scroll inside .screen>.scroll while the shared tab bar is fixed over it, so the last item needs room above the bar. */
-.meowde-unified-shell #app .screen>.scroll{padding-bottom:max(96px,calc(88px + env(safe-area-inset-bottom)));scroll-padding-bottom:max(96px,calc(88px + env(safe-area-inset-bottom)))}
+/* Python screens scroll inside .screen>.scroll while the shared 72px tab bar is fixed over it. Keep Python's own 18px gap above the bar (72+18), so a screen that fit before does not gain a stray 1px scroll. */
+.meowde-unified-shell #app .screen>.scroll{padding-bottom:calc(90px + env(safe-area-inset-bottom));scroll-padding-bottom:calc(90px + env(safe-area-inset-bottom))}
 /* Bottom sheets (start guard, language, confirmations) open over the screen; keep their buttons above the fixed tab bar. */
 .meowde-unified-shell #app>.sheet{z-index:450}
 .meowde-unified-shell .meowde-course-home{max-width:430px;width:100%}

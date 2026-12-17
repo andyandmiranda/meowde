@@ -8,7 +8,7 @@ const frozen={
   "assets/learning-surface-ui.css": "954c20f7ebd4770b74b8e681c8008cc67d9ac0d6",
   "assets/practice-theme-unified.css": "7f29961087db61fe806f85584cd24c3830d55cd1",
   "v442-map-touch.js": "8f2e3ca79ba02ff7ef727f0b5509e8ea2ab2a19f",
-  "assets/meowde-unified-app-shell.css": "d97bb38d4f3c786b9c3635d942206001ddb74451"
+  "assets/meowde-unified-app-shell.css": "6bead9562552efd2a16de2e22900f590f4fd9b8c"
 };
 test('Python UI source blobs exactly match eab31c4',()=>{for(const [path,expected] of Object.entries(frozen)){const b=fs.readFileSync(path);const actual=crypto.createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex');assert.equal(actual,expected,path);}});
 test('Python entries do not load replacement surface',()=>{for(const path of ['index.html','python-lab.html'])assert.doesNotMatch(fs.readFileSync(path,'utf8'),/meowde-surface\.(?:js|css)/);});
