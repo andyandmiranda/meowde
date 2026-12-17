@@ -17,6 +17,8 @@
 .meowde-unified-tabs .meowde-unified-disabled{opacity:.4;cursor:not-allowed}
 .meowde-unified-shell main,.meowde-unified-shell #app{box-sizing:border-box}
 .meowde-unified-shell main{padding-bottom:max(96px,calc(88px + env(safe-area-inset-bottom)))}
+/* Python screens scroll inside .screen>.scroll while the shared tab bar is fixed over it, so the last item needs room above the bar. */
+.meowde-unified-shell #app .screen>.scroll{padding-bottom:max(96px,calc(88px + env(safe-area-inset-bottom)));scroll-padding-bottom:max(96px,calc(88px + env(safe-area-inset-bottom)))}
 .meowde-unified-shell .meowde-course-home{max-width:430px;width:100%}
 .meowde-unified-top .meowde-unified-subject:focus-visible,.meowde-unified-top .meowde-unified-ko:focus-visible,.meowde-unified-tabs .meowde-unified-tab:focus-visible{outline:3px solid #80556a;outline-offset:2px}
 .meowde-unified-top .sr-only{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
